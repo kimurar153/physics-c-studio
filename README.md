@@ -3,6 +3,8 @@
 A study app for AP Physics C (Mechanics and Electricity and Magnetism), built around a live
 circuit board. Change a value and watch the voltages, currents, and time curves respond.
 
+**Live site: https://kimurar153.github.io/physics-c-studio/**
+
 ![The circuit board running an RLC circuit](docs/screenshots/board.png)
 
 ## What it does
