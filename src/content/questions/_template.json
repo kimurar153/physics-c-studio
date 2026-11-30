@@ -1,0 +1,37 @@
+{
+  "unit": 11,
+  "questions": [
+    {
+      "id": "template-mc",
+      "type": "mc",
+      "prompt": "A multiple choice prompt. Math works here too: $y = 2x$ at $x = 3$ gives what?",
+      "choices": ["$y = 5$", "$y = 6$", "$y = 9$", "$y = 1.5$"],
+      "answer": 1,
+      "explanation": "Substitute $x = 3$: $y = 2(3) = 6$.",
+      "whyWrong": {
+        "0": "That adds 2 instead of multiplying by 2.",
+        "2": "That squares 3 instead of doubling it.",
+        "3": "That divides by 2 instead of multiplying."
+      }
+    },
+    {
+      "id": "template-numeric",
+      "type": "numeric",
+      "prompt": "A numeric prompt: what is $2 \\times 3.5$? Answer in metres. In JSON, write every TeX backslash twice.",
+      "answer": 7,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "$2 \\times 3.5 = 7$."
+    },
+    {
+      "id": "template-zero",
+      "type": "numeric",
+      "prompt": "A zero answer needs an absTolerance: what is $3 - 3$, in volts?",
+      "answer": 0,
+      "unit": "V",
+      "tolerance": 0.02,
+      "absTolerance": 0,
+      "explanation": "$3 - 3 = 0$."
+    }
+  ]
+}

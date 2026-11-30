@@ -1,0 +1,77 @@
+{
+  "unit": 4,
+  "questions": [
+    {
+      "id": "growing-push",
+      "type": "numeric",
+      "prompt": "A 0.25 kg hockey puck slides on frictionless ice at $6.0\\ \\text{m/s}$ in the $-x$ direction. Starting at $t = 0$, a stick pushes it in the $+x$ direction with a force $F(t) = bt^2$, where $b = 1500\\ \\text{N/s}^2$, until the push ends at $t = 0.20\\ \\text{s}$. No other horizontal force acts. What is the puck's velocity just after the push ends, in m/s? Use $+x$ as positive.",
+      "answer": 10,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "The force changes with time, so the impulse is the integral $J = \\int_0^{0.20} bt^2\\,dt = \\frac{b(0.20)^3}{3} = \\frac{(1500)(0.0080)}{3} = 4.0\\ \\text{N·s}$, in the $+x$ direction. Impulse equals the change in momentum: $p_f = p_i + J = (0.25)(-6.0) + 4.0 = -1.5 + 4.0 = 2.5\\ \\text{kg·m/s}$, so $v_f = \\frac{2.5}{0.25} = +10\\ \\text{m/s}$. The puck is turned around and leaves in the $+x$ direction. If you found 16 m/s, you left out the starting velocity: $\\frac{J}{m} = 16\\ \\text{m/s}$ is the change in velocity, not the final velocity. If you found 22 m/s, you added the starting speed without its minus sign. If you found 42 m/s, you multiplied the final force (60 N) by the whole time, which overstates the area under a curve that starts at zero."
+    },
+    {
+      "id": "clay-on-sled",
+      "type": "mc",
+      "prompt": "A 3.0 kg block slides at $2.0\\ \\text{m/s}$ across a level sheet of frictionless ice. A 1.0 kg lump of clay falls straight down onto the block, with no horizontal velocity, and sticks to it. What is the speed of the block and clay just after the clay lands?",
+      "choices": [
+        "$2.0\\ \\text{m/s}$",
+        "$1.5\\ \\text{m/s}$",
+        "$1.7\\ \\text{m/s}$",
+        "It cannot be found without knowing how fast the clay was falling."
+      ],
+      "answer": 1,
+      "explanation": "Take the block and clay as the system. While they collide, the ice pushes up hard on the block, so vertical momentum is not conserved. But no horizontal external force acts, because the ice is frictionless, so the horizontal momentum is conserved. Before: $(3.0)(2.0) + (1.0)(0) = 6.0\\ \\text{kg·m/s}$. After, they move together: $(3.0 + 1.0)v = 6.0$, so $v = 1.5\\ \\text{m/s}$. The clay's vertical velocity is removed by the ice and does not enter the horizontal equation.",
+      "whyWrong": {
+        "0": "The clay starts with no horizontal velocity, so the block has to speed it up. The block's push on the clay comes with an equal backward push on the block, which slows it.",
+        "2": "This uses kinetic energy conservation: $\\frac{1}{2}(3.0)(2.0)^2 = \\frac{1}{2}(4.0)v^2$ gives $v = 1.73\\ \\text{m/s}$. A collision where the objects stick is perfectly inelastic, so kinetic energy is lost. Use momentum.",
+        "3": "The falling speed only affects vertical momentum, which the ice's normal force changes anyway. In the horizontal direction no external force acts, and that is all you need for the speed along the ice."
+      }
+    },
+    {
+      "id": "magnet-gliders",
+      "type": "mc",
+      "prompt": "On a level air track with no friction, glider A (0.40 kg) moves at $+0.50\\ \\text{m/s}$ toward glider B (0.60 kg), which is at rest. Each glider carries a magnet, and the magnets repel, so the gliders slow and speed up without ever touching. What is the velocity of glider B at the moment the gap between the gliders is smallest?",
+      "choices": [
+        "$0$",
+        "$+0.50\\ \\text{m/s}$",
+        "$+0.40\\ \\text{m/s}$",
+        "$+0.20\\ \\text{m/s}$"
+      ],
+      "answer": 3,
+      "explanation": "While A is gaining on B the gap shrinks, and once B is faster the gap grows. So at the smallest gap the two gliders have the same velocity. The magnetic forces are internal to the pair and nothing outside pushes horizontally, so the total momentum stays $(0.40)(0.50) + (0.60)(0) = 0.20\\ \\text{kg·m/s}$. Moving together, $(0.40 + 0.60)v = 0.20$, so $v = +0.20\\ \\text{m/s}$. This is the center of mass velocity, which never changes. At that instant some of the kinetic energy is stored in the magnetic field, just as it is in a compressed spring.",
+      "whyWrong": {
+        "0": "B is at rest only at the start. The repulsion pushes B forward the whole time the magnets interact, so B is already moving at the smallest gap.",
+        "1": "If both gliders moved at 0.50 m/s, the total momentum would be $(1.00)(0.50) = 0.50\\ \\text{kg·m/s}$, more than the 0.20 kg·m/s the pair started with. A must slow down as B speeds up.",
+        "2": "This is B's velocity after the gliders have separated again, if no energy is lost: $v_B = 2v_{\\text{cm}} - 0 = 0.40\\ \\text{m/s}$. By then the gap has grown back. At the smallest gap B has gained only part of that speed."
+      }
+    },
+    {
+      "id": "spring-split",
+      "type": "numeric",
+      "prompt": "A 1.5 kg cart and a 0.50 kg cart are latched together with a compressed light spring between them. They roll together at $+0.30\\ \\text{m/s}$ along a level, frictionless track, and at $t = 0$ their center of mass is at $x = 2.0\\ \\text{m}$. At $t = 0$ the latch opens and the spring pushes the carts apart. At $t = 4.0\\ \\text{s}$ the center of the 0.50 kg cart is at $x = 5.6\\ \\text{m}$. Where is the center of the 1.5 kg cart at that moment, in m? Treat each cart as a point at its center. Neither cart has reached an end of the track.",
+      "answer": 2.4,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "The spring force is internal to the two cart system, and the track supplies no horizontal force, so the center of mass keeps moving at $+0.30\\ \\text{m/s}$ as if nothing happened. At $t = 4.0\\ \\text{s}$ it is at $x_{\\text{cm}} = 2.0 + (0.30)(4.0) = 3.2\\ \\text{m}$. Then $M x_{\\text{cm}} = m_1 x_1 + m_2 x_2$ gives $(2.0)(3.2) = 1.5\\,x_1 + (0.50)(5.6)$, so $6.4 = 1.5\\,x_1 + 2.8$ and $x_1 = \\frac{3.6}{1.5} = 2.4\\ \\text{m}$. If you found 0.80 m, you kept the center of mass at 2.0 m. It only stays put when the system starts at rest."
+    },
+    {
+      "id": "head-on-bounce",
+      "type": "mc",
+      "prompt": "Cart A (3.0 kg) moves at $+2.0\\ \\text{m/s}$ and cart B (1.0 kg) moves at $-2.0\\ \\text{m/s}$ on a level, frictionless track. They collide head on, and the collision is elastic. What is the velocity of cart B after the collision?",
+      "choices": [
+        "$+4.0\\ \\text{m/s}$",
+        "$+2.0\\ \\text{m/s}$",
+        "$+1.0\\ \\text{m/s}$",
+        "$+6.0\\ \\text{m/s}$"
+      ],
+      "answer": 0,
+      "explanation": "The total momentum is $(3.0)(2.0) + (1.0)(-2.0) = 4.0\\ \\text{kg·m/s}$, so $v_{\\text{cm}} = \\frac{4.0}{4.0} = 1.0\\ \\text{m/s}$. In an elastic collision in one dimension each cart's velocity reverses as seen from the center of mass, so $v_f = 2v_{\\text{cm}} - v_i$. For B: $v_{Bf} = 2(1.0) - (-2.0) = +4.0\\ \\text{m/s}$. For A: $v_{Af} = 2(1.0) - 2.0 = 0$. Check momentum: $(3.0)(0) + (1.0)(4.0) = 4.0\\ \\text{kg·m/s}$. Check kinetic energy: before, $\\frac{1}{2}(3.0)(2.0)^2 + \\frac{1}{2}(1.0)(2.0)^2 = 6.0 + 2.0 = 8.0\\ \\text{J}$, and after, $\\frac{1}{2}(1.0)(4.0)^2 = 8.0\\ \\text{J}$. Both are conserved, as an elastic collision requires.",
+      "whyWrong": {
+        "1": "This has each cart simply reverse, which is true only when the total momentum is zero. Here A would end at $-2.0\\ \\text{m/s}$, and the total would be $(3.0)(-2.0) + (1.0)(2.0) = -4.0\\ \\text{kg·m/s}$ instead of $+4.0$.",
+        "2": "This is the center of mass velocity, which both carts would share if they stuck together. In an elastic collision they separate as fast as they approached, 4.0 m/s apart.",
+        "3": "A does stop, but its 6.0 kg·m/s is not all that B ends with. B started with $-2.0\\ \\text{kg·m/s}$ of its own, so B ends with $6.0 - 2.0 = 4.0\\ \\text{kg·m/s}$. A speed of 6.0 m/s would also give 18 J of kinetic energy from 8 J."
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "unit": 3,
+  "questions": [
+    {
+      "id": "root-force-puck",
+      "type": "numeric",
+      "prompt": "A 0.50 kg puck rests at $x = 0$ on frictionless, level ice. A horizontal force in the $+x$ direction pushes it, with size $F(x) = b\\sqrt{x}$, where $b = 4.0\\ \\text{N}/\\text{m}^{1/2}$ and $x$ is in meters. No other horizontal force acts. What is the puck's speed when it reaches $x = 4.0\\ \\text{m}$, in m/s?",
+      "answer": 9.24,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "The force changes with position, so the work is an integral: $W = \\int_0^{4.0} b\\,x^{1/2}\\,dx = \\frac{2b}{3}x^{3/2}\\Big|_0^{4.0} = \\frac{2(4.0)}{3}(4.0)^{3/2} = \\frac{8.0}{3}(8.0) = 21.3\\ \\text{J}$. Gravity and the normal force are vertical, perpendicular to the motion, so they do no work, and the ice is frictionless. By the work-energy theorem, $W = \\frac{1}{2}mv^2 - 0$, so $v = \\sqrt{\\frac{2W}{m}} = \\sqrt{\\frac{2(21.33)}{0.50}} = \\sqrt{85.3} = 9.24\\ \\text{m/s}$. If you found 11.3 m/s, you used the force at the end, $F(4.0) = 8.0\\ \\text{N}$, times the full 4.0 m, which gives 32 J and treats the force as if it had been 8.0 N the whole way. It was smaller earlier, so the work is less than that."
+    },
+    {
+      "id": "cubic-equilibria",
+      "type": "mc",
+      "prompt": "A particle moves along the $x$ axis, and the only force on it is conservative, with potential energy $U(x) = (2.0\\ \\text{J/m}^2)\\,x^2 - (1.0\\ \\text{J/m}^3)\\,x^3$. Which statement describes its equilibrium positions?",
+      "choices": [
+        "$x = 0$ is unstable and $x = \\frac{4}{3}\\ \\text{m}$ is stable",
+        "$x = 0$ and $x = 2\\ \\text{m}$, both stable",
+        "$x = 0$ is stable and $x = \\frac{4}{3}\\ \\text{m}$ is unstable",
+        "$x = \\frac{4}{3}\\ \\text{m}$ only, and it is unstable"
+      ],
+      "answer": 2,
+      "explanation": "Equilibrium means zero force, and $F_x = -\\frac{dU}{dx} = -(4.0x - 3.0x^2) = -x(4.0 - 3.0x)$ (in newtons, with $x$ in meters). This is zero at $x = 0$ and at $x = \\frac{4}{3}\\ \\text{m}$. To test stability, look at the curvature: $\\frac{d^2U}{dx^2} = 4.0 - 6.0x$. At $x = 0$ it is $+4.0$, so $U$ has a minimum there (a valley) and the equilibrium is stable. At $x = \\frac{4}{3}\\ \\text{m}$ it is $4.0 - 8.0 = -4.0$, so $U$ has a maximum (a hilltop) and the equilibrium is unstable. A check with the force: just right of $x = 0$, say at $x = 0.5\\ \\text{m}$, $F = -0.5(4.0 - 1.5) = -1.25\\ \\text{N}$, which pushes the particle back toward 0.",
+      "whyWrong": {
+        "0": "This finds the right positions but swaps the stability. A positive second derivative of $U$ (a valley) means stable, and at $x = 0$, $\\frac{d^2U}{dx^2} = +4.0$.",
+        "1": "These are the places where $U = 0$, not where the force is zero. Equilibrium depends on the slope of $U$, not its value. At $x = 2\\ \\text{m}$ the slope is $4.0(2) - 3.0(4) = -4.0$, so $F = +4.0\\ \\text{N}$ there.",
+        "3": "Factoring $4.0x - 3.0x^2 = x(4.0 - 3.0x)$ gives two roots. Dividing by $x$ throws away $x = 0$, which is a stable equilibrium."
+      }
+    },
+    {
+      "id": "constant-power-distance",
+      "type": "mc",
+      "prompt": "A car starts from rest on a level road. Its engine delivers a constant power $P$ to the car's kinetic energy, and friction and air drag are negligible. In the first time $T$ it covers a distance $d$. How far has it gone, in total, at time $2T$?",
+      "choices": [
+        "$2d$",
+        "$2\\sqrt{2}\\,d \\approx 2.83\\,d$",
+        "$4d$",
+        "$8d$"
+      ],
+      "answer": 1,
+      "explanation": "All the work goes into kinetic energy, so $\\frac{dK}{dt} = P$ and, starting from rest, $\\frac{1}{2}mv^2 = Pt$. The speed is $v = \\sqrt{\\frac{2P}{m}}\\,t^{1/2}$, so the distance is $x = \\int_0^t v\\,dt' = \\frac{2}{3}\\sqrt{\\frac{2P}{m}}\\,t^{3/2}$. Distance grows as $t^{3/2}$, so doubling the time multiplies it by $2^{3/2} = 2\\sqrt{2} \\approx 2.83$. The total at $2T$ is about $2.83\\,d$.",
+      "whyWrong": {
+        "0": "That would be true at constant speed. Here the car keeps speeding up, so it covers more ground in the second interval than in the first.",
+        "2": "Distance proportional to $t^2$ needs a constant force. At constant power the force is $\\frac{P}{v}$, which weakens as the car speeds up, so the distance grows more slowly than $t^2$.",
+        "3": "Doubling the time doubles the energy delivered, and $v \\propto \\sqrt{t}$. Distance is the integral of that speed, which gives $t^{3/2}$, not $t^3$."
+      }
+    },
+    {
+      "id": "graded-rough-patch",
+      "type": "numeric",
+      "prompt": "A 2.0 kg block on a level floor is pressed against a horizontal spring ($k = 800\\ \\text{N/m}$), compressing it 0.10 m, and released from rest. The floor is frictionless everywhere except a rough patch that begins exactly where the block leaves the spring, at $x = 0$, where the coefficient of kinetic friction grows with distance into the patch: $\\mu_k = \\alpha x$, with $\\alpha = 0.50\\ \\text{m}^{-1}$. How far into the patch does the block slide before it stops, in m? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "answer": 0.904,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "The spring's stored energy becomes the block's kinetic energy on the frictionless part: $K = \\frac{1}{2}kx_0^2 = \\frac{1}{2}(800)(0.10)^2 = 4.0\\ \\text{J}$. On the patch the friction force is $\\mu_k mg = \\alpha mg\\,x$, which grows with $x$, so its work is an integral. Over a distance $s$ the friction does work $W_f = -\\int_0^s \\alpha mg\\,x\\,dx = -\\frac{1}{2}\\alpha mg\\,s^2$. The block stops when this removes all its kinetic energy: $\\frac{1}{2}\\alpha mg\\,s^2 = 4.0\\ \\text{J}$, so $s = \\sqrt{\\frac{2(4.0)}{\\alpha mg}} = \\sqrt{\\frac{8.0}{(0.50)(2.0)(9.8)}} = \\sqrt{0.816} = 0.904\\ \\text{m}$. Once it stops, no horizontal force acts on it, so it stays there. If you found 0.639 m, you dropped the factor of $\\frac{1}{2}$ from the integral, which uses the largest friction force (the one at the stopping point) for the whole distance."
+    },
+    {
+      "id": "lift-and-speed",
+      "type": "mc",
+      "prompt": "A person lifts a 5.0 kg box straight up from rest through a height of 2.0 m. The force from the person's hands is not constant, and at the top the box is moving upward at 2.0 m/s. Air resistance is negligible. How much work does the person do on the box? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "choices": [
+        "$108\\ \\text{J}$",
+        "$98\\ \\text{J}$",
+        "$10\\ \\text{J}$",
+        "$88\\ \\text{J}$"
+      ],
+      "answer": 0,
+      "explanation": "Two forces act on the box: the person's push and gravity. By the work-energy theorem, $W_{\\text{person}} + W_{\\text{gravity}} = \\Delta K$. Gravity points down while the box moves up, so $W_{\\text{gravity}} = -mgh = -(5.0)(9.8)(2.0) = -98\\ \\text{J}$. The change in kinetic energy is $\\frac{1}{2}(5.0)(2.0)^2 - 0 = 10\\ \\text{J}$. So $W_{\\text{person}} = 10 - (-98) = 108\\ \\text{J}$. The varying force does not matter: the theorem only needs the total work, which is fixed by the start and end states. Equivalently, the person's work equals the gain in mechanical energy, $\\Delta K + \\Delta U = 10 + 98 = 108\\ \\text{J}$.",
+      "whyWrong": {
+        "1": "This is the gain in gravitational potential energy alone, the work needed to lift the box at constant speed. The box also gained 10 J of kinetic energy, which the person supplied too.",
+        "2": "This is the net work on the box, which equals its change in kinetic energy. The question asks for the person's work alone, and gravity did $-98\\ \\text{J}$ that the person had to make up.",
+        "3": "This subtracts the kinetic energy instead of adding it. The person must supply both the 98 J of potential energy and the 10 J of kinetic energy."
+      }
+    }
+  ]
+}

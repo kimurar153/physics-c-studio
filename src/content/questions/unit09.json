@@ -1,0 +1,68 @@
+{
+  "unit": 9,
+  "questions": [
+    {
+      "id": "center-of-ball-from-field",
+      "type": "numeric",
+      "prompt": "An insulating ball of radius $R = 0.30$ m carries charge that is denser toward its surface. Inside the ball the electric field points radially outward with magnitude $E(r) = Cr^2$, and at $r = R$ it is 600 V/m. Outside the ball there is no other charge, so the field falls off as $1/r^2$, starting from the same 600 V/m at the surface. With $V = 0$ at infinity, what is the potential at the center of the ball, in volts?",
+      "answer": 240,
+      "unit": "V",
+      "tolerance": 0.02,
+      "explanation": "Integrate the field inward from infinity, splitting at the surface because the formula for $E$ changes there: $V(0) = \\int_0^R E_{\\text{in}}\\,dr + \\int_R^\\infty E_{\\text{out}}\\,dr$. Outside, $E_{\\text{out}} = 600\\,(0.30/r)^2 = 54/r^2$, so $\\int_{0.30}^\\infty \\frac{54}{r^2}\\,dr = \\frac{54}{0.30} = 180$ V, which is the potential at the surface. Inside, $C = 600/0.30^2 = 6667\\ \\text{V/m}^3$, so $\\int_0^{0.30} Cr^2\\,dr = \\frac{C(0.30)^3}{3} = \\frac{(600)(0.30)}{3} = 60$ V. The total is $180 + 60 = 240$ V. Stopping at 180 V treats the inside as if $E = 0$ there. Using $\\frac{3}{2}$ of the surface value (270 V) is the result for a uniformly charged ball, where $E$ grows as $r$ instead of $r^2$. The field is zero at the center, but the potential there is the highest anywhere."
+    },
+    {
+      "id": "field-from-two-variable-potential",
+      "type": "mc",
+      "prompt": "In a region of the $xy$ plane the potential is $V(x, y) = 40x^2 - 30xy$, with $V$ in volts and $x$, $y$ in meters. What is the electric field at $x = 0.50$ m, $y = 1.0$ m?",
+      "choices": [
+        "$\\vec{E} = (10\\,\\hat{x} - 15\\,\\hat{y})$ V/m",
+        "$\\vec{E} = (-40\\,\\hat{x} + 15\\,\\hat{y})$ V/m",
+        "$\\vec{E} = (-10\\,\\hat{x} + 15\\,\\hat{y})$ V/m",
+        "$\\vec{E} = (-40\\,\\hat{x} + 30\\,\\hat{y})$ V/m"
+      ],
+      "answer": 2,
+      "explanation": "Each field component is minus a partial derivative, taken with the other coordinate held constant. First, $E_x = -\\frac{\\partial V}{\\partial x} = -(80x - 30y) = -(40 - 30) = -10$ V/m. Next, $E_y = -\\frac{\\partial V}{\\partial y} = -(-30x) = 30(0.50) = +15$ V/m. So $\\vec{E} = (-10\\,\\hat{x} + 15\\,\\hat{y})$ V/m.",
+      "whyWrong": {
+        "0": "These are the derivatives of $V$ without the minus sign. This vector points toward higher potential, but the field points toward lower potential.",
+        "1": "The $x$ component leaves out the $-30xy$ term. With $y$ held constant that term still depends on $x$ and adds $+30y = +30$ V/m to $E_x$.",
+        "3": "Each component leaves something out. $E_x$ leaves out the $-30xy$ term, and $E_y = 30x$ still has to be evaluated at $x = 0.50$ m."
+      }
+    },
+    {
+      "id": "nonuniform-rod-potential",
+      "type": "numeric",
+      "prompt": "A thin rod lies along the $x$ axis from $x = 0$ to $x = 1.2$ m. Its charge per length grows along the rod: $\\lambda(x) = \\beta x$ with $\\beta = 5.0\\ \\text{nC/m}^2$. Point $P$ is on the $y$ axis, 0.50 m from the end at $x = 0$. With $V = 0$ at infinity and $k = 9.0 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, what is the potential at $P$, in volts?",
+      "answer": 36,
+      "unit": "V",
+      "tolerance": 0.02,
+      "explanation": "A piece of length $dx$ at position $x$ has charge $dq = \\beta x\\,dx$. Its distance from $P$ is $r = \\sqrt{x^2 + y^2}$ with $y = 0.50$ m, so $dV = \\frac{k\\,dq}{r} = \\frac{k\\beta x\\,dx}{\\sqrt{x^2 + y^2}}$. The integral is $V = k\\beta\\left[\\sqrt{x^2 + y^2}\\right]_0^{1.2} = k\\beta\\left(\\sqrt{1.44 + 0.25} - 0.50\\right) = (45)(1.30 - 0.50) = 36$ V, using $k\\beta = (9.0 \\times 10^9)(5.0 \\times 10^{-9}) = 45$ V/m. A tempting shortcut puts the total charge $Q = \\frac{\\beta}{2}(1.2)^2 = 3.6$ nC at the middle of the rod, $\\sqrt{0.60^2 + 0.50^2} = 0.781$ m from $P$. That gives about 41 V, which is wrong because $r$ is different for each piece and must stay inside the integral."
+    },
+    {
+      "id": "equipotential-spacing-electron",
+      "type": "mc",
+      "prompt": "In one region the equipotential surfaces are planes perpendicular to the $x$ axis: 40 V at $x = 0$, 30 V at $x = 1.0$ cm, 20 V at $x = 3.0$ cm, and 10 V at $x = 6.0$ cm. The potential keeps decreasing as $x$ increases. Compare the average electric force on an electron in the first gap (0 to 1.0 cm) with that in the last gap (3.0 cm to 6.0 cm). Which statement is correct?",
+      "choices": [
+        "The force is in the $-x$ direction in both gaps, and it is 3 times as large in the first gap.",
+        "The force is in the $+x$ direction in both gaps, and it is 3 times as large in the first gap.",
+        "The force is in the $-x$ direction in both gaps, and it is 3 times as large in the last gap.",
+        "The force is in the $-x$ direction in both gaps, and it is the same size in both, because each gap spans 10 V."
+      ],
+      "answer": 0,
+      "explanation": "The average field in a gap is $E_x = -\\frac{\\Delta V}{\\Delta x}$. In the first gap this is $-\\frac{30 - 40}{0.010} = +1000$ V/m. In the last gap it is $-\\frac{10 - 20}{0.030} = +333$ V/m. Both fields point in the $+x$ direction, toward lower potential, and the first is 3 times as large. The electron has negative charge, so the force $\\vec{F} = q\\vec{E}$ is opposite to the field, in the $-x$ direction, toward higher potential.",
+      "whyWrong": {
+        "1": "That is the direction of the field, and of the force on a positive charge. The electron's charge is negative, so its force is opposite to $\\vec{E}$.",
+        "2": "A wider gap for the same 10 V means a smaller slope of $V$, so the field and the force are weaker there, not stronger.",
+        "3": "Equal voltage steps mean equal work to cross each gap, not equal force. The same work over 3 times the distance takes one third of the average force."
+      }
+    },
+    {
+      "id": "work-to-bring-third-charge",
+      "type": "numeric",
+      "prompt": "Two charges are held fixed: $+6.0$ nC and $-4.0$ nC. You bring a third charge, $-5.0$ nC, slowly from infinity (starting and ending at rest) to a point 0.30 m from the $+6.0$ nC charge and 0.40 m from the $-4.0$ nC charge. Using $k = 9.0 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, how much work do you do, in joules? Include the sign.",
+      "answer": -4.5e-07,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "First find the potential of the two fixed charges at the final point, adding with signs: $V = k\\left(\\frac{6.0 \\times 10^{-9}}{0.30} + \\frac{-4.0 \\times 10^{-9}}{0.40}\\right) = 180 - 90 = 90$ V. The charge starts at infinity, where $V = 0$, and begins and ends at rest, so your work is $W = q\\,\\Delta V = (-5.0 \\times 10^{-9})(90 - 0) = -4.5 \\times 10^{-7}$ J. The sign is negative because the net effect of the fixed charges is to pull the negative charge in, so you must hold it back. The energy of the two fixed charges with each other does not change, so it is not part of this work. Adding the potentials without signs (270 V) or using $1/r^2$ instead of $1/r$ gives a wrong size."
+    }
+  ]
+}

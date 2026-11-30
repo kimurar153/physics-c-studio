@@ -1,0 +1,77 @@
+{
+  "unit": 2,
+  "questions": [
+    {
+      "id": "tapered-rod-center",
+      "type": "numeric",
+      "prompt": "A thin rod lies on the $x$ axis from $x = 0$ to $x = L = 0.90\\ \\text{m}$. It gets thicker toward one end, so its mass per length is $\\lambda(x) = \\beta x^2$, where $\\beta$ is a positive constant. Where is its center of mass, in m from the $x = 0$ end?",
+      "answer": 0.675,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "A piece of length $dx$ at position $x$ has mass $dm = \\lambda\\,dx = \\beta x^2\\,dx$. The total mass is $M = \\int_0^L \\beta x^2\\,dx = \\frac{\\beta L^3}{3}$. The center of mass is $x_{\\text{cm}} = \\frac{1}{M}\\int_0^L x\\,dm = \\frac{\\int_0^L \\beta x^3\\,dx}{\\beta L^3/3} = \\frac{\\beta L^4/4}{\\beta L^3/3} = \\frac{3L}{4}$. With $L = 0.90\\ \\text{m}$, $x_{\\text{cm}} = 0.675\\ \\text{m}$. The constant $\\beta$ cancels. If you found 0.45 m, you used the middle of the rod, which is only right for uniform density. If you found 0.60 m, you used $\\lambda \\propto x$, which gives $\\frac{2L}{3}$; with $x^2$ even more of the mass is near the far end."
+    },
+    {
+      "id": "resting-on-ramp",
+      "type": "mc",
+      "prompt": "A 3.0 kg block sits at rest on a ramp tilted $30^\\circ$ above the horizontal. The coefficients of friction between the block and the ramp are $\\mu_s = 0.70$ and $\\mu_k = 0.50$. Nothing touches the block except the ramp. What is the friction force on the block? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "choices": [
+        "14.7 N, up the ramp",
+        "17.8 N, up the ramp",
+        "12.7 N, up the ramp",
+        "14.7 N, down the ramp"
+      ],
+      "answer": 0,
+      "explanation": "Draw the free body diagram: weight $mg = 29.4\\ \\text{N}$ straight down, the normal force perpendicular to the ramp, and static friction along the ramp. Take axes along and perpendicular to the ramp. The weight's component down the ramp is $mg\\sin 30^\\circ = (29.4)(0.50) = 14.7\\ \\text{N}$. The block is at rest, so the net force along the ramp is zero and static friction must be 14.7 N up the ramp. Check that the ramp can supply it: $N = mg\\cos 30^\\circ = 25.5\\ \\text{N}$, so the limit is $\\mu_s N = 17.8\\ \\text{N}$, which is more than 14.7 N. (Equivalently, $\\tan 30^\\circ = 0.577 < 0.70$.) So the block stays put and friction is 14.7 N.",
+      "whyWrong": {
+        "1": "This is $\\mu_s N$, the largest static friction the ramp can supply. Static friction only becomes that large when the block is about to slip. Here it only needs to balance 14.7 N.",
+        "2": "This is $\\mu_k N$, the kinetic friction. Nothing is sliding, so kinetic friction does not apply.",
+        "3": "The size is right, but friction must oppose the tendency to slip. Gravity pulls the block down the ramp, so friction points up the ramp."
+      }
+    },
+    {
+      "id": "spring-in-elevator",
+      "type": "numeric",
+      "prompt": "A 1.5 kg block hangs at rest from an ideal spring ($k = 240\\ \\text{N/m}$) attached to the ceiling of an elevator. The elevator has an upward acceleration of $2.2\\ \\text{m/s}^2$ (it may be speeding up on the way up or slowing down on the way down), and the block moves with the elevator. How far is the spring stretched from its natural length, in m? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "answer": 0.075,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "The block has two forces on it: the spring force $kx$ up and its weight $mg$ down. It accelerates with the elevator, so with up positive Newton's second law gives $kx - mg = ma$. Then $x = \\frac{m(g + a)}{k} = \\frac{(1.5)(9.8 + 2.2)}{240} = \\frac{18}{240} = 0.075\\ \\text{m}$. Only the acceleration matters, not the direction of the velocity. If you found 0.0613 m, you used $mg = kx$, which is only right when the elevator's acceleration is zero. If you found 0.0475 m, you subtracted $a$: that would be a downward acceleration."
+    },
+    {
+      "id": "top-of-loop",
+      "type": "mc",
+      "prompt": "A 0.40 kg cart rolls on the inside of a vertical circular loop of track with radius 2.5 m. At the very top of the loop, the cart is upside down and moving at 7.0 m/s. Ignore friction. What is the normal force the track exerts on the cart at that instant? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "choices": [
+        "11.8 N, downward",
+        "7.84 N, downward",
+        "3.92 N, downward",
+        "3.92 N, upward"
+      ],
+      "answer": 2,
+      "explanation": "At the top, the center of the circle is straight below the cart. Two forces act on it: gravity $mg = 3.92\\ \\text{N}$ down and the normal force from the track. The track is above the cart, so it can only push the cart down, toward the center. Both forces point toward the center, and together they must supply the centripetal force: $N + mg = \\frac{mv^2}{r} = \\frac{(0.40)(7.0)^2}{2.5} = 7.84\\ \\text{N}$. So $N = 7.84 - 3.92 = 3.92\\ \\text{N}$, downward. (The cart stays on the track because $v^2 = 49\\ \\text{m}^2/\\text{s}^2$ is more than $gr = 24.5\\ \\text{m}^2/\\text{s}^2$.)",
+      "whyWrong": {
+        "0": "This adds the weight to $\\frac{mv^2}{r}$, as if gravity pointed away from the center. At the top, gravity points toward the center, so it supplies part of the 7.84 N and the track supplies less.",
+        "1": "This sets the normal force equal to the whole $\\frac{mv^2}{r}$. Gravity also acts on the cart and also points toward the center, so the track only supplies the difference.",
+        "3": "A track can only push away from its own surface. The cart is below the track at the top of the loop, so the push points down, toward the center. There is no outward \"centrifugal\" force on the cart."
+      }
+    },
+    {
+      "id": "coasting-boat",
+      "type": "mc",
+      "prompt": "A boat of mass $m$ coasts in a straight line with its engine off. The only horizontal force on it is drag from the water, $-bv$, where $b$ is a positive constant and $v$ is its velocity. Its speed at $t = 0$ is $v_0$. How far does it travel from $t = 0$ on, as time goes on forever?",
+      "choices": [
+        "The distance is infinite, because the speed never reaches zero",
+        "$\\frac{mv_0}{2b}$",
+        "$\\frac{bv_0}{m}$",
+        "$\\frac{mv_0}{b}$"
+      ],
+      "answer": 3,
+      "explanation": "Newton's second law is $m\\frac{dv}{dt} = -bv$. Separating variables, $\\frac{dv}{v} = -\\frac{b}{m}dt$, so $v = v_0 e^{-bt/m}$. The distance is $x = \\int_0^\\infty v_0 e^{-bt/m}\\,dt = v_0\\frac{m}{b}$. A quicker route uses $\\frac{dv}{dt} = v\\frac{dv}{dx}$: then $mv\\frac{dv}{dx} = -bv$, so $\\frac{dv}{dx} = -\\frac{b}{m}$ and the speed drops linearly with distance, $v = v_0 - \\frac{b}{m}x$. It reaches zero at $x = \\frac{mv_0}{b}$. The distance is the initial speed times the time constant $\\frac{m}{b}$.",
+      "whyWrong": {
+        "0": "The speed never reaches exactly zero, but it shrinks exponentially, so the distance added in each later time constant gets smaller and smaller. The integral of $v_0 e^{-bt/m}$ converges to a finite value.",
+        "1": "This assumes the deceleration stays at its starting value $\\frac{bv_0}{m}$ and uses $\\frac{v_0^2}{2a}$. The drag shrinks as the boat slows, so the deceleration is not constant and the boat goes farther than that.",
+        "2": "Check the units: $\\frac{bv_0}{m}$ has units of $\\frac{(\\text{kg/s})(\\text{m/s})}{\\text{kg}} = \\text{m/s}^2$. That is the starting deceleration, not a distance."
+      }
+    }
+  ]
+}

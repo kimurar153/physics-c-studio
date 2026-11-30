@@ -1,0 +1,58 @@
+{
+  "unit": 11,
+  "questions": [
+    {
+      "id": "graded-rod-resistance",
+      "type": "numeric",
+      "prompt": "A straight rod of length $L = 0.30\\,\\text{m}$ has a uniform cross-sectional area $A = 2.0 \\times 10^{-6}\\,\\text{m}^2$. Its composition changes along its length, so its resistivity is $\\rho(x) = \\rho_0\\left(1 + \\dfrac{6x^2}{L^2}\\right)$, where $x$ is measured from one end and $\\rho_0 = 4.0 \\times 10^{-5}\\,\\Omega\\cdot\\text{m}$. Current flows along the rod from one end to the other. What is the resistance of the rod, in ohms?",
+      "answer": 18,
+      "unit": "Ω",
+      "tolerance": 0.02,
+      "explanation": "Cut the rod into thin slices of thickness $dx$. Each slice has resistance $dR = \\dfrac{\\rho(x)\\,dx}{A}$, and the slices are in series, so their resistances add: $R = \\dfrac{\\rho_0}{A}\\displaystyle\\int_0^L \\left(1 + \\frac{6x^2}{L^2}\\right)dx = \\dfrac{\\rho_0}{A}\\left[x + \\frac{2x^3}{L^2}\\right]_0^L = \\dfrac{3\\rho_0 L}{A}$. With numbers, $\\dfrac{\\rho_0 L}{A} = \\dfrac{(4.0 \\times 10^{-5})(0.30)}{2.0 \\times 10^{-6}} = 6.0\\,\\Omega$, so $R = 3(6.0\\,\\Omega) = 18\\,\\Omega$. If you got $42\\,\\Omega$, you used the largest resistivity, $7\\rho_0$, for the whole rod. If you got $24\\,\\Omega$, you averaged the two end values, $\\rho_0$ and $7\\rho_0$, which only works when the resistivity changes linearly."
+    },
+    {
+      "id": "second-heater-power",
+      "type": "mc",
+      "prompt": "A battery with constant emf and internal resistance $r$ powers one heater, a resistor of resistance $2r$. The heater dissipates power $P_0$. A second, identical heater is then connected in parallel with the first. What power does the first heater dissipate now?",
+      "choices": ["$P_0$", "$\\dfrac{3}{4}P_0$", "$\\dfrac{9}{16}P_0$", "$\\dfrac{1}{4}P_0$"],
+      "answer": 2,
+      "explanation": "With one heater, the current is $I = \\dfrac{\\mathcal{E}}{r + 2r} = \\dfrac{\\mathcal{E}}{3r}$, so the heater voltage is $\\Delta V = I(2r) = \\dfrac{2}{3}\\mathcal{E}$. Two heaters in parallel have equivalent resistance $\\dfrac{2r}{2} = r$, so the battery current is $\\dfrac{\\mathcal{E}}{r + r} = \\dfrac{\\mathcal{E}}{2r}$ and the voltage across both heaters is $\\dfrac{\\mathcal{E}}{2r}(r) = \\dfrac{1}{2}\\mathcal{E}$. The first heater's resistance has not changed, so its power is proportional to the square of its voltage: $\\dfrac{P}{P_0} = \\left(\\dfrac{1/2}{2/3}\\right)^2 = \\left(\\dfrac{3}{4}\\right)^2 = \\dfrac{9}{16}$.",
+      "whyWrong": {
+        "0": "This would be true for an ideal battery, which keeps the same voltage across every parallel branch. Here the battery current goes up, so more voltage is lost across $r$ and the terminal voltage drops.",
+        "1": "The heater's voltage does fall to $\\frac{3}{4}$ of its old value, but power depends on the square of the voltage, $P = (\\Delta V)^2/R$.",
+        "3": "This assumes the battery current stays the same and splits in half. Adding a parallel branch lowers the total resistance, so the battery current rises from $\\dfrac{\\mathcal{E}}{3r}$ to $\\dfrac{\\mathcal{E}}{2r}$."
+      }
+    },
+    {
+      "id": "three-branch-kirchhoff",
+      "type": "numeric",
+      "prompt": "Points A and B are joined by three branches. Branch 1 is an ideal 20 V battery in series with a $4.0\\,\\Omega$ resistor, with the battery's positive terminal toward A. Branch 2 is an ideal 4.0 V battery in series with a $2.0\\,\\Omega$ resistor, with the battery's positive terminal toward B. Branch 3 is a single $4.0\\,\\Omega$ resistor. What is the magnitude of the current in branch 3, in amperes?",
+      "answer": 0.75,
+      "unit": "A",
+      "tolerance": 0.02,
+      "explanation": "Let $I_1$ flow from B to A through branch 1, and let $I_2$ and $I_3$ flow from A to B through branches 2 and 3. The junction rule at A gives $I_1 = I_2 + I_3$. The loop through branches 1 and 3 gives $20 - 4I_1 - 4I_3 = 0$, so $I_1 = 5 - I_3$. In the loop through branches 1 and 2, going from A to B crosses the 4.0 V battery from $-$ to $+$, which is a rise: $20 - 4I_1 - 2I_2 + 4 = 0$. Substituting $I_1 = 5 - I_3$ gives $24 - 20 + 4I_3 - 2I_2 = 0$, so $I_2 = 2 + 2I_3$. The junction rule then reads $5 - I_3 = 2 + 2I_3 + I_3$, so $4I_3 = 3$ and $I_3 = 0.75\\,\\text{A}$. Check: $I_1 = 4.25\\,\\text{A}$ and $I_2 = 3.5\\,\\text{A}$, and $3.5 + 0.75 = 4.25$. If you got $1.75\\,\\text{A}$, you gave the 4.0 V battery the wrong sign, as if its positive terminal faced A."
+    },
+    {
+      "id": "voltmeter-loading",
+      "type": "mc",
+      "prompt": "An ideal 15 V battery is connected to a $20\\,\\text{k}\\Omega$ resistor in series with a $30\\,\\text{k}\\Omega$ resistor. A student connects a voltmeter across the $30\\,\\text{k}\\Omega$ resistor. The voltmeter is not ideal: its own resistance is $60\\,\\text{k}\\Omega$. What does it read?",
+      "choices": ["6.0 V", "7.5 V", "9.0 V", "12.3 V"],
+      "answer": 1,
+      "explanation": "The voltmeter is in parallel with the $30\\,\\text{k}\\Omega$ resistor, so together they act as $R_p = \\dfrac{(30)(60)}{30 + 60}\\,\\text{k}\\Omega = 20\\,\\text{k}\\Omega$. This is in series with the $20\\,\\text{k}\\Omega$ resistor, so the battery current is $I = \\dfrac{15\\,\\text{V}}{40\\,\\text{k}\\Omega} = 0.375\\,\\text{mA}$. The meter reads the voltage across the parallel pair: $(0.375\\,\\text{mA})(20\\,\\text{k}\\Omega) = 7.5\\,\\text{V}$. Connecting the meter lowered the voltage it was meant to measure, which was $9.0\\,\\text{V}$.",
+      "whyWrong": {
+        "0": "This uses the parallel resistance of $20\\,\\text{k}\\Omega$ but keeps the old current of $0.30\\,\\text{mA}$. Connecting the meter lowers the total resistance, so the current rises to $0.375\\,\\text{mA}$. (It is also the voltage across the $20\\,\\text{k}\\Omega$ resistor before the meter was connected.)",
+        "2": "This is the voltage before the meter was connected, or what an ideal voltmeter would read. A $60\\,\\text{k}\\Omega$ meter draws enough current to change the circuit.",
+        "3": "This adds the meter's resistance in series with the $30\\,\\text{k}\\Omega$ resistor, $15 \\times \\frac{90}{110} = 12.3$. A voltmeter is connected in parallel, so the pair's resistance goes down, not up."
+      }
+    },
+    {
+      "id": "peak-capacitor-power",
+      "type": "numeric",
+      "prompt": "At $t = 0$ an uncharged $40\\,\\mu\\text{F}$ capacitor is connected in series with a $10\\,\\text{k}\\Omega$ resistor and an ideal 6.0 V battery. At what time, in seconds, is energy being stored in the capacitor at the greatest rate?",
+      "answer": 0.277,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "The loop rule gives $\\mathcal{E} - R\\dfrac{dq}{dt} - \\dfrac{q}{C} = 0$. Solving it with $q(0) = 0$ gives $V_C = \\mathcal{E}(1 - e^{-t/\\tau})$ and $I = \\dfrac{\\mathcal{E}}{R}e^{-t/\\tau}$, with $\\tau = RC = (10 \\times 10^3\\,\\Omega)(40 \\times 10^{-6}\\,\\text{F}) = 0.40\\,\\text{s}$. The rate at which the capacitor stores energy is $P_C = V_C I = \\dfrac{\\mathcal{E}^2}{R}\\left(e^{-t/\\tau} - e^{-2t/\\tau}\\right)$. Set the derivative to zero: $\\dfrac{dP_C}{dt} = \\dfrac{\\mathcal{E}^2}{R\\tau}\\left(-e^{-t/\\tau} + 2e^{-2t/\\tau}\\right) = 0$, so $e^{-t/\\tau} = \\dfrac{1}{2}$ and $t = \\tau\\ln 2 = (0.40\\,\\text{s})(0.693) = 0.277\\,\\text{s}$. It is a maximum because $P_C$ is zero at $t = 0$ (no voltage yet), goes back to zero as $t \\to \\infty$ (no current left), and is positive in between. The battery's emf cancels out. An answer of $0$ is when the current is greatest, and $0.40\\,\\text{s}$ is just one time constant, when the power is already falling."
+    }
+  ]
+}

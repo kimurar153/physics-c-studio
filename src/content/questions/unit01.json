@@ -1,0 +1,77 @@
+{
+  "unit": 1,
+  "questions": [
+    {
+      "id": "slowing-forward",
+      "type": "mc",
+      "prompt": "A particle moves along the $x$ axis with position $x(t) = t^3 - 9t^2 + 24t$, where $x$ is in meters and $t$ is in seconds. At which of these times is the particle moving in the $+x$ direction and slowing down?",
+      "choices": [
+        "$t = 2.5\\ \\text{s}$",
+        "$t = 5\\ \\text{s}$",
+        "$t = 1\\ \\text{s}$",
+        "$t = 3.5\\ \\text{s}$"
+      ],
+      "answer": 2,
+      "explanation": "Differentiate twice: $v = \\frac{dx}{dt} = 3t^2 - 18t + 24 = 3(t - 2)(t - 4)$ and $a = \\frac{dv}{dt} = 6t - 18$. Moving in $+x$ needs $v > 0$, and slowing down needs $a$ opposite to $v$. At $t = 1\\ \\text{s}$, $v = 3(-1)(-3) = 9\\ \\text{m/s}$ and $a = 6 - 18 = -12\\ \\text{m/s}^2$. The velocity is positive and the acceleration is negative, so the particle moves in $+x$ and slows down. In fact this is true for the whole interval $0 < t < 2\\ \\text{s}$.",
+      "whyWrong": {
+        "0": "At $t = 2.5\\ \\text{s}$, $v = 3(0.5)(-1.5) = -2.25\\ \\text{m/s}$ and $a = -3\\ \\text{m/s}^2$. The particle moves in $-x$, and since $v$ and $a$ have the same sign it is speeding up.",
+        "1": "At $t = 5\\ \\text{s}$, $v = 3(3)(1) = 9\\ \\text{m/s}$ and $a = 12\\ \\text{m/s}^2$. It does move in $+x$, but $v$ and $a$ have the same sign, so it is speeding up.",
+        "3": "At $t = 3.5\\ \\text{s}$, $v = 3(1.5)(-0.5) = -2.25\\ \\text{m/s}$ and $a = +3\\ \\text{m/s}^2$. It is slowing down, but it is moving in the $-x$ direction. A positive acceleration alone does not mean motion in $+x$."
+      }
+    },
+    {
+      "id": "fading-thrust",
+      "type": "numeric",
+      "prompt": "A small robot starts from rest at $x = 0$ at $t = 0$ and moves along a straight track. Its acceleration fades with time: $a(t) = (4.0\\ \\text{m/s}^2)\\,e^{-t/(2.0\\ \\text{s})}$. How far has it moved at $t = 2.0\\ \\text{s}$, in m?",
+      "answer": 5.89,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "The acceleration is not constant, so integrate twice, using the starting values $v_0 = 0$ and $x_0 = 0$ (with $t$ in s). Velocity: $v(t) = \\int_0^t 4e^{-t'/2}\\,dt' = 4(2)\\left(1 - e^{-t/2}\\right) = 8\\left(1 - e^{-t/2}\\right)$ m/s. Position: $x(t) = \\int_0^t 8\\left(1 - e^{-t'/2}\\right)dt' = 8t - 16\\left(1 - e^{-t/2}\\right)$ m. At $t = 2.0\\ \\text{s}$: $x = 16 - 16(1 - e^{-1}) = 16e^{-1} = 16(0.3679) = 5.89\\ \\text{m}$. The velocity is always positive, so this is also the distance. If you found 8.0 m, you used $x = \\frac{1}{2}at^2$ with the starting acceleration of 4.0 m/s², but the acceleration falls to $4.0e^{-1} = 1.47\\ \\text{m/s}^2$ by $t = 2.0\\ \\text{s}$, so the robot covers less ground."
+    },
+    {
+      "id": "perpendicular-velocity",
+      "type": "numeric",
+      "prompt": "A ball is launched from level ground with a velocity of 15 m/s horizontally and 20 m/s upward. Ignore air resistance and use $g = 9.8\\ \\text{m/s}^2$. How long after launch is the ball's velocity perpendicular to its launch velocity, in s?",
+      "answer": 3.19,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "Two vectors are perpendicular when their dot product is zero. The launch velocity is $\\vec{v}_0 = (15, 20)$ m/s, and at time $t$ the velocity is $\\vec{v} = (15,\\ 20 - 9.8t)$ m/s, since $v_x$ never changes and $v_y$ drops by 9.8 m/s each second. Set $\\vec{v}_0 \\cdot \\vec{v} = 0$: $15(15) + 20(20 - 9.8t) = 0$, so $225 + 400 - 196t = 0$ and $t = \\frac{625}{196} = 3.19\\ \\text{s}$. Check that the ball is still in the air: it lands at $T = \\frac{2(20)}{9.8} = 4.08\\ \\text{s}$, so 3.19 s is before landing. At that moment $\\vec{v} = (15, -11.25)$ m/s, and $15(15) + 20(-11.25) = 0$ as required. If you found 2.04 s, that is the time of the highest point, where the velocity is horizontal. It is perpendicular to the vertical direction, not to the launch velocity."
+    },
+    {
+      "id": "bolt-in-elevator",
+      "type": "mc",
+      "prompt": "An open service elevator rises at a constant $2.45\\ \\text{m/s}$. A bolt works loose from the ceiling of the cab, $3.0\\ \\text{m}$ above the cab floor. Ignore air resistance and use $g = 9.8\\ \\text{m/s}^2$. How long after it comes loose does the bolt hit the cab floor?",
+      "choices": [
+        "0.571 s",
+        "1.07 s",
+        "0.782 s",
+        "0.306 s"
+      ],
+      "answer": 2,
+      "explanation": "Work in the elevator's frame. The cab moves at constant velocity, so this frame is not accelerating, and in it the bolt starts from rest and falls with $g$. The floor stays $3.0\\ \\text{m}$ below the ceiling, so $3.0 = \\frac{1}{2}(9.8)t^2$ and $t = \\sqrt{\\frac{6.0}{9.8}} = 0.782\\ \\text{s}$. The same answer comes from the ground frame: the bolt starts at $2.45\\ \\text{m/s}$ upward, so its position is $y_b = 3.0 + 2.45t - 4.9t^2$, and the floor is at $y_f = 2.45t$. They meet when $3.0 - 4.9t^2 = 0$, and the $2.45t$ terms cancel. The elevator's speed does not matter at all.",
+      "whyWrong": {
+        "0": "This lets the floor rise toward the bolt but drops the bolt from rest relative to the ground: $3.0 = 2.45t + 4.9t^2$. When it comes loose the bolt is moving up with the cab, at $2.45\\ \\text{m/s}$.",
+        "1": "This gives the bolt the cab's upward velocity but holds the floor still: $3.0 = -2.45t + 4.9t^2$. The floor rises at the same $2.45\\ \\text{m/s}$, so the two motions cancel.",
+        "3": "This divides the distance by $g$, mixing up the formulas. Starting from rest, the distance fallen is $\\frac{1}{2}gt^2$, so $t = \\sqrt{\\frac{2d}{g}}$."
+      }
+    },
+    {
+      "id": "rain-on-cyclist",
+      "type": "mc",
+      "prompt": "Rain falls straight down at 8.0 m/s relative to the ground, with no wind. A cyclist rides east at a steady 6.0 m/s. What is the velocity of the rain relative to the cyclist?",
+      "choices": [
+        "10 m/s, angled toward the east (coming from behind the cyclist), $36.9^\\circ$ from vertical",
+        "10 m/s, angled toward the west (coming from in front of the cyclist), $36.9^\\circ$ from vertical",
+        "14 m/s, angled toward the west (coming from in front of the cyclist), $36.9^\\circ$ from vertical",
+        "10 m/s, angled toward the west (coming from in front of the cyclist), $53.1^\\circ$ from vertical"
+      ],
+      "answer": 1,
+      "explanation": "Use $\\vec{v}_{\\text{rain/cyclist}} = \\vec{v}_{\\text{rain/ground}} + \\vec{v}_{\\text{ground/cyclist}}$, with $\\vec{v}_{\\text{ground/cyclist}} = -\\vec{v}_{\\text{cyclist/ground}}$. With east as $+x$ and up as $+y$: $\\vec{v}_{\\text{rain/cyclist}} = (0, -8.0) + (-6.0, 0) = (-6.0, -8.0)$ m/s. Its size is $\\sqrt{6.0^2 + 8.0^2} = 10\\ \\text{m/s}$. It moves down and west, so to the cyclist the rain slants toward them from the front. The angle from vertical is $\\tan^{-1}\\frac{6.0}{8.0} = 36.9^\\circ$, so the cyclist should tilt an umbrella forward by that much.",
+      "whyWrong": {
+        "0": "This adds the cyclist's velocity instead of subtracting it. Relative to the cyclist, the ground (and the air the rain falls through) moves west, so the rain gains a westward component.",
+        "2": "This adds the two speeds as plain numbers, $8.0 + 6.0$. The velocities are at right angles, so they combine as vectors: $\\sqrt{6.0^2 + 8.0^2} = 10\\ \\text{m/s}$.",
+        "3": "$53.1^\\circ$ is the angle from the horizontal, $\\tan^{-1}\\frac{8.0}{6.0}$. Measured from vertical, the angle is $\\tan^{-1}\\frac{6.0}{8.0} = 36.9^\\circ$."
+      }
+    }
+  ]
+}

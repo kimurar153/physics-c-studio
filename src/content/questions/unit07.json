@@ -1,0 +1,68 @@
+{
+  "unit": 7,
+  "questions": [
+    {
+      "id": "amplitude-from-snapshot",
+      "type": "numeric",
+      "prompt": "A $0.40\\ \\text{kg}$ block slides without friction on a horizontal surface, attached to a spring with $k = 160\\ \\text{N/m}$. At one instant the block is $0.030\\ \\text{m}$ from equilibrium and moving at $0.80\\ \\text{m/s}$. What is the amplitude of its motion, in m?",
+      "answer": 0.05,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "With no friction the total energy is constant, and at the turning points it is all spring energy: $\\frac{1}{2}mv^2 + \\frac{1}{2}kx^2 = \\frac{1}{2}kA^2$. Solving, $A^2 = x^2 + \\frac{m}{k}v^2 = (0.030)^2 + \\frac{0.40}{160}(0.80)^2 = 0.00090 + 0.0016 = 0.0025\\ \\text{m}^2$, so $A = 0.050\\ \\text{m}$. The same result comes from $\\omega = \\sqrt{k/m} = 20\\ \\text{rad/s}$ and $v = \\omega\\sqrt{A^2 - x^2}$. If you found $0.070\\ \\text{m}$, you added $x$ and $\\frac{v}{\\omega} = 0.040\\ \\text{m}$ directly. They are the two legs of a right triangle in $A^2 = x^2 + (v/\\omega)^2$, so they add in quadrature."
+    },
+    {
+      "id": "hanging-spring-period",
+      "type": "mc",
+      "prompt": "A block hangs at rest from a light vertical spring, which it stretches by $4.9\\ \\text{cm}$. The block is then pulled down a little and released, and it bobs up and down. Neither the mass nor the spring constant is given. Use $g = 9.8\\ \\text{m/s}^2$. What is the period of the motion?",
+      "choices": [
+        "It cannot be found without the mass",
+        "$0.444\\ \\text{s}$",
+        "$0.0707\\ \\text{s}$",
+        "$2.25\\ \\text{s}$"
+      ],
+      "answer": 1,
+      "explanation": "At equilibrium the spring force balances the weight: $k\\,\\Delta y = mg$, so $\\frac{m}{k} = \\frac{\\Delta y}{g}$. Measured from that equilibrium point, gravity and the extra stretch cancel, and the net force is $-ky$, so the motion is SHM with $T = 2\\pi\\sqrt{\\frac{m}{k}} = 2\\pi\\sqrt{\\frac{\\Delta y}{g}} = 2\\pi\\sqrt{\\frac{0.049}{9.8}} = 2\\pi\\sqrt{0.0050} = 2\\pi(0.07071) = 0.444\\ \\text{s}$.",
+      "whyWrong": {
+        "0": "The period needs only the ratio $\\frac{m}{k}$, and the equilibrium stretch gives that ratio directly: $\\frac{m}{k} = \\frac{\\Delta y}{g}$.",
+        "2": "This is $\\sqrt{\\frac{\\Delta y}{g}} = \\frac{1}{\\omega}$, which leaves out the factor $2\\pi$ that turns $\\frac{1}{\\omega}$ into a period.",
+        "3": "This is the frequency, $f = \\frac{1}{T} = 2.25\\ \\text{Hz}$, written with the unit of a period."
+      }
+    },
+    {
+      "id": "ring-on-a-nail",
+      "type": "numeric",
+      "prompt": "A thin uniform ring of radius $0.245\\ \\text{m}$ hangs on a thin horizontal nail that passes through a point on its rim. The ring swings back and forth in its own plane with small amplitude, and there is no friction. Use $g = 9.8\\ \\text{m/s}^2$. What is the period, in s?",
+      "answer": 1.40,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "This is a physical pendulum. The center of mass is at the ring's center, a distance $d = R$ from the nail. A thin ring has $I_{\\text{cm}} = MR^2$ about an axis through its center perpendicular to its plane, so the parallel axis theorem gives $I = MR^2 + MR^2 = 2MR^2$ about the nail. The torque of gravity is $-MgR\\sin\\theta \\approx -MgR\\,\\theta$, so $2MR^2\\frac{d^2\\theta}{dt^2} = -MgR\\,\\theta$ and $\\omega^2 = \\frac{g}{2R} = \\frac{9.8}{0.490} = 20\\ \\text{s}^{-2}$. Then $\\omega = 4.472\\ \\text{rad/s}$ and $T = \\frac{2\\pi}{\\omega} = 1.40\\ \\text{s}$. The ring has the same period as a simple pendulum of length $2R = 0.490\\ \\text{m}$. If you found $0.993\\ \\text{s}$, you used $I = MR^2$, the moment of inertia about the center, but the ring turns about the nail."
+    },
+    {
+      "id": "pendulum-equal-energy",
+      "type": "mc",
+      "prompt": "A simple pendulum is released from rest at a small angle $\\theta_0$ and swings without friction. Take its potential energy to be zero at the bottom, and use the small-angle approximation. At what angle from the vertical are its kinetic and potential energies equal?",
+      "choices": [
+        "$\\frac{\\theta_0}{2}$",
+        "$\\frac{\\theta_0}{4}$",
+        "$\\frac{\\sqrt{3}}{2}\\,\\theta_0$",
+        "$\\frac{\\theta_0}{\\sqrt{2}}$"
+      ],
+      "answer": 3,
+      "explanation": "The bob rises $L(1 - \\cos\\theta)$, so $U = mgL(1 - \\cos\\theta)$. For small angles $1 - \\cos\\theta \\approx \\frac{\\theta^2}{2}$, which gives $U \\approx \\frac{1}{2}mgL\\,\\theta^2$, the same form as a spring's $\\frac{1}{2}kx^2$. The total energy is the potential energy at release, $E = \\frac{1}{2}mgL\\,\\theta_0^2$. Equal kinetic and potential energy means $U = \\frac{E}{2}$, so $\\theta^2 = \\frac{\\theta_0^2}{2}$ and $\\theta = \\frac{\\theta_0}{\\sqrt{2}} \\approx 0.71\\,\\theta_0$.",
+      "whyWrong": {
+        "0": "This assumes the potential energy grows in proportion to the angle. It grows with the angle squared, so at $\\frac{\\theta_0}{2}$ it is only one quarter of the total and the kinetic energy is three quarters.",
+        "1": "At $\\frac{\\theta_0}{4}$ the potential energy is only $\\frac{1}{16}$ of the total. The two energies are equal much farther out.",
+        "2": "At $\\frac{\\sqrt{3}}{2}\\theta_0$ the potential energy is $\\frac{3}{4}$ of the total, so it is three times the kinetic energy. This angle is where the speed is half its maximum, not where the energies match."
+      }
+    },
+    {
+      "id": "block-between-springs",
+      "type": "numeric",
+      "prompt": "A $0.80\\ \\text{kg}$ block rests on a frictionless horizontal track between two walls. A spring with $k_1 = 15\\ \\text{N/m}$ connects its left side to the left wall, and a spring with $k_2 = 5.0\\ \\text{N/m}$ connects its right side to the right wall. Both springs lie along the track. The block is pushed along the track and released. What is the frequency of its oscillation, in Hz?",
+      "answer": 0.796,
+      "unit": "Hz",
+      "tolerance": 0.02,
+      "explanation": "Measure $x$ from the equilibrium position, to the right. When the block moves right by $x$, the left spring stretches by $x$ and pulls it back with an extra $k_1 x$, and the right spring compresses by $x$ and pushes it back with an extra $k_2 x$. Any forces the springs had at equilibrium cancel, so the net force is $F = -(k_1 + k_2)x$. Newton's second law gives $\\frac{d^2x}{dt^2} = -\\frac{k_1 + k_2}{m}x$, so $\\omega = \\sqrt{\\frac{15 + 5.0}{0.80}} = \\sqrt{25} = 5.0\\ \\text{rad/s}$ and $f = \\frac{\\omega}{2\\pi} = \\frac{5.0}{6.283} = 0.796\\ \\text{Hz}$. The springs act in parallel, even though they are on opposite sides. If you found $0.345\\ \\text{Hz}$, you combined them in series, $\\frac{k_1 k_2}{k_1 + k_2} = 3.75\\ \\text{N/m}$. If you found $5.0$, that is $\\omega$ in rad/s, not $f$ in Hz."
+    }
+  ]
+}

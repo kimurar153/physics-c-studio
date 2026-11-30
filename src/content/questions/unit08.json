@@ -1,0 +1,68 @@
+{
+  "unit": 8,
+  "questions": [
+    {
+      "id": "hovering-bead",
+      "type": "mc",
+      "prompt": "A small charged bead can slide without friction inside a vertical plastic tube. A second charged bead is fixed at the bottom of the tube. The sliding bead floats at rest when the distance between the beads is $h$. It is then pushed down until the distance is $\\frac{2}{3}h$ and released from rest. Treat the beads as point charges. What is the acceleration of the sliding bead just after it is released?",
+      "choices": [
+        "$\\frac{5}{4}g$, upward",
+        "$\\frac{13}{4}g$, upward",
+        "$\\frac{1}{2}g$, upward",
+        "$\\frac{9}{4}g$, upward"
+      ],
+      "answer": 0,
+      "explanation": "At rest, the upward electric force balances the weight: $\\frac{k q_1 q_2}{h^2} = mg$. At distance $\\frac{2}{3}h$ the electric force is multiplied by $\\frac{1}{(2/3)^2} = \\frac{9}{4}$, so it is $\\frac{9}{4}mg$ upward. Gravity is still $mg$ downward. Newton's second law gives $ma = \\frac{9}{4}mg - mg = \\frac{5}{4}mg$, so $a = \\frac{5}{4}g$ upward.",
+      "whyWrong": {
+        "1": "This adds gravity to the electric force. Gravity points down and the repulsion points up, so you subtract: $\\frac{9}{4}mg - mg$.",
+        "2": "This treats the force as proportional to $\\frac{1}{r}$, which gives $\\frac{3}{2}mg - mg$. Coulomb's law has $\\frac{1}{r^2}$, so the force grows by $\\frac{9}{4}$, not $\\frac{3}{2}$.",
+        "3": "This is the electric force alone divided by $m$. Gravity still acts on the bead, so subtract $mg$ before dividing."
+      }
+    },
+    {
+      "id": "graded-rod",
+      "type": "numeric",
+      "prompt": "A thin rod lies on the $x$ axis from $x = 0.20\\ \\text{m}$ to $x = 0.60\\ \\text{m}$. Its charge per length is not uniform: $\\lambda(x) = \\beta x$, with $\\beta = 5.0 \\times 10^{-9}\\ \\text{C/m}^2$. Find the magnitude of the electric field at the origin, in N/C. Use $k = 8.99 \\times 10^9\\ \\text{N·m}^2/\\text{C}^2$.",
+      "answer": 49.4,
+      "unit": "N/C",
+      "tolerance": 0.02,
+      "explanation": "A piece of the rod at $x$ has charge $dq = \\lambda\\,dx = \\beta x\\,dx$ and is a distance $x$ from the origin. Every piece makes a field in the same direction ($-x$, away from the positive rod), so the sizes add: $E = \\int \\frac{k\\,dq}{x^2} = k\\beta\\int_{0.20}^{0.60} \\frac{x\\,dx}{x^2} = k\\beta\\int_{0.20}^{0.60} \\frac{dx}{x} = k\\beta\\ln\\frac{0.60}{0.20} = k\\beta\\ln 3$. The numbers are $k\\beta = (8.99 \\times 10^9)(5.0 \\times 10^{-9}) = 44.95\\ \\text{N/C}$ and $\\ln 3 = 1.0986$, so $E = 49.4\\ \\text{N/C}$. If you found 45.0 N/C, you put the total charge ($8.0 \\times 10^{-10}\\ \\text{C}$) at the middle of the rod. That does not work, because each piece must use its own distance."
+    },
+    {
+      "id": "line-window-flux",
+      "type": "numeric",
+      "prompt": "A very long straight thread carries a uniform charge per length $\\lambda = 8.85 \\times 10^{-9}\\ \\text{C/m}$. A flat rectangular window is 0.20 m long and 0.10 m wide, with its long sides parallel to the thread. The center of the window is 0.050 m from the thread, and the line from the thread to that center is perpendicular to the window. Find the magnitude of the electric flux through the window, in N·m²/C. Use $\\varepsilon_0 = 8.85 \\times 10^{-12}\\ \\text{C}^2/(\\text{N·m}^2)$.",
+      "answer": 50,
+      "unit": "N·m²/C",
+      "tolerance": 0.02,
+      "explanation": "The half width of the window equals its distance from the thread (0.050 m each), so four identical windows would form a square tube of length $\\ell = 0.20\\ \\text{m}$ centered on the thread. The thread's field is perpendicular to its length, so no flux leaves through the open ends of the tube. By Gauss's law the four sides together have flux $\\frac{\\lambda\\ell}{\\varepsilon_0} = \\frac{(8.85 \\times 10^{-9})(0.20)}{8.85 \\times 10^{-12}} = 200\\ \\text{N·m}^2/\\text{C}$. By symmetry each side has one quarter of that: $\\Phi_E = 50\\ \\text{N·m}^2/\\text{C}$. Integrating gives the same result. Let $d = 0.050\\ \\text{m}$ and measure $y$ across the window from its center. A strip of area $\\ell\\,dy$ is a distance $s = \\sqrt{d^2 + y^2}$ from the thread, and $\\cos\\theta = \\frac{d}{s}$, so $\\Phi_E = \\int_{-d}^{d} \\frac{\\lambda}{2\\pi\\varepsilon_0 s}\\,\\frac{d}{s}\\,\\ell\\,dy = \\frac{\\lambda\\ell d}{2\\pi\\varepsilon_0}\\int_{-d}^{d}\\frac{dy}{d^2 + y^2} = \\frac{\\lambda\\ell}{2\\pi\\varepsilon_0}\\left(\\frac{\\pi}{4} + \\frac{\\pi}{4}\\right) = \\frac{\\lambda\\ell}{4\\varepsilon_0}$. If you found about 64, you multiplied the field at the center by the whole area. The field is weaker and tilted toward the edges of the window, so that overestimates the flux."
+    },
+    {
+      "id": "three-sheets",
+      "type": "mc",
+      "prompt": "Three very large, thin insulating sheets are parallel to each other. From left to right, their uniform charges per area are $+2\\sigma$, $-3\\sigma$, and $+\\sigma$, where $\\sigma$ is positive. What is the electric field between the first and second sheets, far from any edge?",
+      "choices": [
+        "$\\frac{\\sigma}{\\varepsilon_0}$, to the right",
+        "$\\frac{2\\sigma}{\\varepsilon_0}$, to the right",
+        "$\\frac{5\\sigma}{2\\varepsilon_0}$, to the right",
+        "$\\frac{4\\sigma}{\\varepsilon_0}$, to the right"
+      ],
+      "answer": 1,
+      "explanation": "A pillbox through one sheet gives $E(2A) = \\frac{\\sigma A}{\\varepsilon_0}$, so each sheet alone makes a field of size (its charge per area) divided by $2\\varepsilon_0$ on both sides, at every distance. Take right as positive at a point between sheets 1 and 2. Sheet 1 (positive, on the left) pushes right: $+\\frac{2\\sigma}{2\\varepsilon_0}$. Sheet 2 (negative, on the right) pulls right: $+\\frac{3\\sigma}{2\\varepsilon_0}$. Sheet 3 (positive, on the right) pushes left: $-\\frac{\\sigma}{2\\varepsilon_0}$. The sum is $\\frac{(2 + 3 - 1)\\sigma}{2\\varepsilon_0} = \\frac{2\\sigma}{\\varepsilon_0}$, to the right. As a check, the three sheets have zero total charge, so the field outside them is zero. A pillbox with one face outside on the left and the other in this gap encloses $2\\sigma A$, so $EA = \\frac{2\\sigma A}{\\varepsilon_0}$, the same result.",
+      "whyWrong": {
+        "0": "This uses only the first sheet, $\\frac{2\\sigma}{2\\varepsilon_0}$. The other two sheets also make a field here.",
+        "2": "This leaves out the third sheet. A large sheet's field does not fade with distance or get blocked by another sheet, so the third sheet still subtracts $\\frac{\\sigma}{2\\varepsilon_0}$.",
+        "3": "This drops the factor of 2, using (charge per area) divided by $\\varepsilon_0$ for each sheet. A thin sheet's field leaves through both faces of the pillbox, so each side gets half of that."
+      }
+    },
+    {
+      "id": "balance-plane",
+      "type": "numeric",
+      "prompt": "A flat insulating slab fills the region from $x = 0$ to $x = d = 0.040\\ \\text{m}$ and extends very far in the $y$ and $z$ directions. Its charge per volume grows from one face to the other: $\\rho(x) = \\beta x$, where $\\beta$ is a positive constant. There are no other charges. At one plane inside the slab the electric field is zero. How far is that plane from the $x = 0$ face, in m?",
+      "answer": 0.0283,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Cut the slab into thin sheets of thickness $dx$. Each sheet has charge per area $d\\sigma = \\beta x\\,dx$, and by Gauss's law it makes a field $\\frac{d\\sigma}{2\\varepsilon_0}$ pointing away from it on both sides, the same size at every distance. So the field at a plane depends only on how much charge per area lies on each side of it. Charge to the left pushes in the $+x$ direction and charge to the right pushes in the $-x$ direction. They cancel when the two amounts are equal: $\\int_0^x \\beta x'\\,dx' = \\int_x^d \\beta x'\\,dx'$, or $\\frac{\\beta x^2}{2} = \\frac{\\beta}{2}(d^2 - x^2)$. Then $x^2 = \\frac{d^2}{2}$ and $x = \\frac{d}{\\sqrt{2}} = \\frac{0.040}{1.414} = 0.0283\\ \\text{m}$. The value of $\\beta$ is not needed. If you found $0.020\\ \\text{m}$, you split the slab into equal thicknesses, but the half with more charge density holds more charge. If you found $0.0267\\ \\text{m}$, you used the center of charge, $\\frac{2d}{3}$. Distance does not weaken the field of a wide sheet, so it is the amount of charge on each side that must match, not its average position."
+    }
+  ]
+}

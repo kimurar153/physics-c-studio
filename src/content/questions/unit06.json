@@ -1,0 +1,68 @@
+{
+  "unit": 6,
+  "questions": [
+    {
+      "id": "skidding-cylinder",
+      "type": "numeric",
+      "prompt": "A solid cylinder ($I = \\frac{1}{2}MR^2$) is set down on a level floor so that it starts out sliding at $6.0\\ \\text{m/s}$ with no spin, its axis across the direction of motion. Kinetic friction between the cylinder and the floor slows it down and spins it up until it rolls without slipping. Air resistance is negligible. What is the speed of the cylinder's center once it rolls without slipping, in m/s?",
+      "answer": 4.0,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "Use angular momentum about a fixed point on the floor along the cylinder's path. Friction acts along the floor, so its line passes through that point and it has no torque about it. Gravity and the normal force are equal, opposite, and act along the same vertical line, so their torques cancel. So angular momentum about that point is conserved. At the start only the center's motion counts: $L = Mv_0R$ (the center is a height $R$ above the floor). Once rolling, $L = MvR + I\\omega = MvR + \\frac{1}{2}MR^2\\frac{v}{R} = \\frac{3}{2}MvR$. Setting them equal gives $v = \\frac{2}{3}v_0 = \\frac{2}{3}(6.0) = 4.0\\ \\text{m/s}$. The answer does not depend on the friction coefficient, the mass, or the radius: stronger friction just reaches rolling sooner. If you found $4.90\\ \\text{m/s}$, you set $\\frac{1}{2}Mv_0^2 = \\frac{3}{4}Mv^2$, assuming mechanical energy is conserved. While the cylinder skids, kinetic friction acts at a sliding contact and turns some of the kinetic energy into thermal energy: here a third of it."
+    },
+    {
+      "id": "coupled-disks",
+      "type": "mc",
+      "prompt": "Disk A has moment of inertia $I$ about a frictionless vertical axle and spins at angular speed $\\omega_0$. Disk B has moment of inertia $2I$ about the same axle and is not spinning. Disk B is dropped straight down onto disk A, centered on the axle. Friction between the disks acts until they turn together. What fraction of the original kinetic energy is converted to thermal energy?",
+      "choices": [
+        "None of it, because no external torque acts on the two disks",
+        "$\\frac{1}{3}$",
+        "$\\frac{2}{3}$",
+        "$\\frac{8}{9}$"
+      ],
+      "answer": 2,
+      "explanation": "The axle is frictionless, and gravity and the axle forces have no torque about the axle, so the angular momentum of the two disks about the axle is conserved: $I\\omega_0 = (I + 2I)\\omega_f$, so $\\omega_f = \\frac{\\omega_0}{3}$. The kinetic energy starts at $K_i = \\frac{1}{2}I\\omega_0^2$ and ends at $K_f = \\frac{1}{2}(3I)\\left(\\frac{\\omega_0}{3}\\right)^2 = \\frac{1}{3}\\cdot\\frac{1}{2}I\\omega_0^2$. One third remains, so $\\frac{2}{3}$ of it is converted to thermal energy by the friction between the disks. A quick route: with $L$ fixed, $K = \\frac{L^2}{2I_{\\text{total}}}$, and the moment of inertia triples, so $K$ drops to one third. This is the rotational version of a perfectly inelastic collision.",
+      "whyWrong": {
+        "0": "Zero external torque conserves angular momentum, not kinetic energy. The friction between the disks is internal, and while the disks slide past each other it turns kinetic energy into thermal energy.",
+        "1": "One third is the fraction that remains as kinetic energy. The question asks for the part that is converted.",
+        "3": "This uses the final speed $\\frac{\\omega_0}{3}$ with only disk A's moment of inertia, so it keeps $\\frac{1}{9}$. Disk B also spins at the end, so the final moment of inertia is $3I$."
+      }
+    },
+    {
+      "id": "orbit-raise-energy",
+      "type": "numeric",
+      "prompt": "A 600 kg satellite moves in a circular orbit of radius $8.0 \\times 10^6\\ \\text{m}$ around a planet for which $GM = 4.0 \\times 10^{14}\\ \\text{m}^3/\\text{s}^2$. Its engines move it to a new circular orbit of radius $2.4 \\times 10^7\\ \\text{m}$. Treat the satellite's mass as constant and take the gravitational potential energy to be zero at infinite separation. By how much does the satellite's total mechanical energy (kinetic plus gravitational potential) increase, in J?",
+      "answer": 10000000000.0,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "In a circular orbit, gravity supplies the centripetal force: $\\frac{GMm}{r^2} = \\frac{mv^2}{r}$, so $K = \\frac{1}{2}mv^2 = \\frac{GMm}{2r}$ and $E = K - \\frac{GMm}{r} = -\\frac{GMm}{2r}$. Here $GMm = (4.0 \\times 10^{14})(600) = 2.4 \\times 10^{17}\\ \\text{J·m}$. In the first orbit $E_1 = -\\frac{2.4 \\times 10^{17}}{2(8.0 \\times 10^6)} = -1.5 \\times 10^{10}\\ \\text{J}$. In the second $E_2 = -\\frac{2.4 \\times 10^{17}}{2(2.4 \\times 10^7)} = -5.0 \\times 10^9\\ \\text{J}$. The increase is $E_2 - E_1 = 1.0 \\times 10^{10}\\ \\text{J}$. It does not depend on the path between the orbits, only on the two circular orbits. Notice that the kinetic energy falls, from $1.5 \\times 10^{10}\\ \\text{J}$ to $5.0 \\times 10^9\\ \\text{J}$, while the potential energy rises from $-3.0 \\times 10^{10}\\ \\text{J}$ to $-1.0 \\times 10^{10}\\ \\text{J}$, twice as much. If you found $-1.0 \\times 10^{10}\\ \\text{J}$, that is the change in kinetic energy, not in total energy. If you found $2.0 \\times 10^{10}\\ \\text{J}$, that is the change in potential energy alone."
+    },
+    {
+      "id": "comet-far-speed",
+      "type": "mc",
+      "prompt": "A comet moves in an elliptical orbit around a star. Its closest distance from the star's center is $r$, where its speed is $v$, and its farthest distance from the star's center is $5r$. Only the star's gravity acts on the comet, and the star stays fixed. What is the comet's speed at its farthest point?",
+      "choices": [
+        "$\\frac{v}{5}$",
+        "$\\frac{v}{25}$",
+        "$\\frac{v}{\\sqrt{5}}$",
+        "$v$"
+      ],
+      "answer": 0,
+      "explanation": "The star's gravity always points toward the star's center, so it has no torque about that point, and the comet's angular momentum about the star is conserved (this is Kepler's second law, equal areas in equal times). At the closest and farthest points the velocity is perpendicular to the line to the star, so the angular momentum is simply $mvr$ there. Then $mvr = mv_{\\text{far}}(5r)$, so $v_{\\text{far}} = \\frac{v}{5}$. Energy conservation agrees in direction: the comet slows as it climbs away from the star.",
+      "whyWrong": {
+        "1": "This assumes the speed falls off like the force, as $\\frac{1}{r^2}$. Conservation of angular momentum makes speed times distance constant at these two points, so the speed falls as $\\frac{1}{r}$.",
+        "2": "This uses the circular orbit rule $v = \\sqrt{\\frac{GM}{r}}$. The comet is not in a circular orbit, so that formula does not hold at either point.",
+        "3": "The speed is not constant on an ellipse. As the comet moves away from the star, gravity has a component opposite its motion and does negative work, so it slows down."
+      }
+    },
+    {
+      "id": "probe-ellipse-period",
+      "type": "numeric",
+      "prompt": "A moon moves in a circular orbit of radius $R$ around a planet with a period of $1.5 \\times 10^5\\ \\text{s}$. A small probe moves in an elliptical orbit around the same planet. Its closest distance from the planet's center is $R$ and its farthest distance from the planet's center is $7R$. The moon and probe have masses much smaller than the planet's and do not affect each other. What is the probe's orbital period, in s?",
+      "answer": 1200000.0,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "Kepler's third law, $T^2 = \\frac{4\\pi^2}{GM}a^3$, applies to every orbit around the same planet, with $a$ the semi-major axis. For the moon $a = R$. For the probe the major axis runs from the closest point through the planet's center to the farthest point, so its length is $R + 7R = 8R$ and $a = 4R$. Then $\\frac{T_{\\text{probe}}}{T_{\\text{moon}}} = \\left(\\frac{4R}{R}\\right)^{3/2} = 4^{3/2} = 8$, and $T_{\\text{probe}} = 8(1.5 \\times 10^5) = 1.2 \\times 10^6\\ \\text{s}$. If you found about $2.8 \\times 10^6\\ \\text{s}$, you used the farthest distance $7R$ as the semi-major axis ($7^{3/2} = 18.5$). If you found about $9.8 \\times 10^5\\ \\text{s}$, you used half the farthest distance, $a = 3.5R$ ($3.5^{3/2} = 6.55$). The farthest distance is measured from the planet, which sits at a focus inside the ellipse, not at the near end of the major axis, so add the closest distance before halving."
+    }
+  ]
+}

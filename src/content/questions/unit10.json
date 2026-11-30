@@ -1,0 +1,62 @@
+{
+  "unit": 10,
+  "questions": [
+    {
+      "id": "two-cavities",
+      "type": "mc",
+      "prompt": "An isolated metal block has a net charge of $+4.0$ nC and contains two separate, closed cavities. A bead with charge $+3.0$ nC is held inside one cavity and a bead with charge $-5.0$ nC is held inside the other. Neither bead touches the metal. In equilibrium, what is the charge on the outer surface of the block?",
+      "choices": ["$-2.0$ nC", "$+2.0$ nC", "$+4.0$ nC", "$+6.0$ nC"],
+      "answer": 1,
+      "explanation": "Draw a Gaussian surface inside the metal around one cavity. The field in the metal is zero, so the flux is zero and the surface encloses zero net charge. Each cavity wall must therefore carry the opposite of its bead: $-3.0$ nC on the first wall and $+5.0$ nC on the second. The block's own charge is still $+4.0$ nC, and it all lies on surfaces, so $Q_{\\text{outer}} + (-3.0) + (+5.0) = +4.0$, which gives $Q_{\\text{outer}} = +2.0$ nC. Check: from outside, the outer surface shows the total charge of block and beads, $4.0 + 3.0 - 5.0 = +2.0$ nC.",
+      "whyWrong": {
+        "0": "That is only the sum of the two beads, $+3.0 - 5.0$. It leaves out the block's own $+4.0$ nC.",
+        "2": "That would be right if the cavities were empty. The beads pull charge onto the cavity walls, and the block's total is fixed, so the outer surface has to change.",
+        "3": "That adds the two wall charges to the net charge, $4.0 - 3.0 + 5.0$. The walls are part of the block's $+4.0$ nC, so their charge must be subtracted."
+      }
+    },
+    {
+      "id": "joined-spheres-field",
+      "type": "numeric",
+      "prompt": "Two metal spheres are very far apart. Sphere 1 has radius $3.0$ cm and charge $+15$ nC. Sphere 2 has radius $12$ cm and charge $-5.0$ nC. A long thin wire joins them until equilibrium is reached, and the wire holds negligible charge. What is the size of the electric field just outside the surface of sphere 1 afterward, in V/m? Use $k = 9.0 \\times 10^{9}$ N·m²/C².",
+      "answer": 20000,
+      "unit": "V/m",
+      "tolerance": 0.02,
+      "explanation": "The total charge is conserved: $15 - 5.0 = 10$ nC. The wire makes the potentials equal, so $\\frac{kQ_1}{R_1} = \\frac{kQ_2}{R_2}$ and $\\frac{Q_2}{Q_1} = \\frac{R_2}{R_1} = \\frac{12}{3.0} = 4$. Then $Q_1 + 4Q_1 = 10$ nC, so $Q_1 = 2.0$ nC and $Q_2 = 8.0$ nC. The field just outside sphere 1 is $E_1 = \\frac{kQ_1}{R_1^2} = \\frac{(9.0 \\times 10^{9})(2.0 \\times 10^{-9})}{(0.030)^2} = \\frac{18}{9.0 \\times 10^{-4}} = 2.0 \\times 10^{4}$ V/m. Splitting the charge equally (5.0 nC each) would give $5.0 \\times 10^{4}$ V/m, but equal charges on different radii are not at equal potentials. Sphere 2 ends with more charge but a weaker surface field, $\\frac{(9.0 \\times 10^{9})(8.0 \\times 10^{-9})}{(0.12)^2} = 5.0 \\times 10^{3}$ V/m."
+    },
+    {
+      "id": "coaxial-wider-shell",
+      "type": "mc",
+      "prompt": "A long capacitor is made of a metal rod of radius $2.0$ mm inside a coaxial metal tube of inner radius $6.0$ mm, with air between them. Its capacitance is $C_0$. The tube is replaced by one of the same length with inner radius $18$ mm. Ignoring the ends, what is the new capacitance?",
+      "choices": ["$\\frac{C_0}{4}$", "$\\frac{C_0}{3}$", "$\\frac{C_0}{2}$", "$C_0$"],
+      "answer": 2,
+      "explanation": "Put charge $Q$ on the rod of length $L$. A cylindrical Gaussian surface of radius $r$ between rod and tube gives $E(2\\pi r L) = \\frac{Q}{\\varepsilon_0}$, so $E = \\frac{Q}{2\\pi\\varepsilon_0 L r}$. Integrate from the rod radius $a$ to the tube radius $b$: $\\Delta V = \\int_a^b \\frac{Q}{2\\pi\\varepsilon_0 L r}\\,dr = \\frac{Q}{2\\pi\\varepsilon_0 L}\\ln\\frac{b}{a}$. So $C = \\frac{Q}{\\Delta V} = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}$. The ratio $b/a$ goes from $3$ to $9$, and $\\ln 9 = 2\\ln 3$. The voltage for the same charge doubles, so the capacitance is halved to $\\frac{C_0}{2}$.",
+      "whyWrong": {
+        "0": "The gap does grow from 4.0 mm to 16 mm, but $C \\propto 1/d$ is for parallel plates with a uniform field. Here the field falls off as $1/r$, so the added distance contributes less voltage.",
+        "1": "The tube radius triples, but $C$ is not proportional to $1/b$. It depends on $1/\\ln(b/a)$.",
+        "3": "For the same $Q$ the field at each $r$ is indeed unchanged, but $\\Delta V$ is the integral of $E$ across a wider gap, so $\\Delta V$ rises and $C$ falls."
+      }
+    },
+    {
+      "id": "slab-connected-or-not",
+      "type": "mc",
+      "prompt": "Two identical air-filled parallel plate capacitors, A and B, are charged by identical batteries. B's battery is then disconnected while A's stays connected. A slab of dielectric constant $\\kappa$ is slid into each one so that it fills the gap. What is the ratio of the final stored energies, $\\frac{U_A}{U_B}$?",
+      "choices": ["$\\frac{1}{\\kappa^2}$", "$1$", "$\\kappa$", "$\\kappa^2$"],
+      "answer": 3,
+      "explanation": "Both start with capacitance $C$, voltage $V$, charge $Q = CV$, and energy $U_0 = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C}$. Both end with capacitance $\\kappa C$. A stays at voltage $V$, so use the formula with $V$: $U_A = \\frac{1}{2}(\\kappa C)V^2 = \\kappa U_0$. B keeps its charge $Q$, so use the formula with $Q$: $U_B = \\frac{Q^2}{2\\kappa C} = \\frac{U_0}{\\kappa}$. The ratio is $\\frac{U_A}{U_B} = \\frac{\\kappa U_0}{U_0/\\kappa} = \\kappa^2$. A gained energy because its battery supplied more charge, while B lost energy because its field did work pulling the slab in.",
+      "whyWrong": {
+        "0": "This is the ratio upside down, $U_B/U_A$. The connected capacitor gains energy, so $\\frac{U_A}{U_B}$ must be greater than 1.",
+        "1": "Both do have the same final capacitance $\\kappa C$, but they differ in voltage ($V$ and $V/\\kappa$) and in charge ($\\kappa Q$ and $Q$).",
+        "2": "This is $\\frac{U_A}{U_0}$, which treats B's energy as unchanged. B's charge is unchanged, but its energy drops to $U_0/\\kappa$."
+      }
+    },
+    {
+      "id": "shared-charge-energy-loss",
+      "type": "numeric",
+      "prompt": "A $4.0$ µF capacitor is charged to $12$ V and disconnected from its battery. It is then connected across a $3.0$ µF capacitor and a $6.0$ µF capacitor that are in series with each other, both uncharged. Once the circuit settles, how much stored energy has been lost, in joules?",
+      "answer": 9.6e-5,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "The charge available is $Q = (4.0\\ \\mu\\text{F})(12\\ \\text{V}) = 48$ µC, and the starting energy is $\\frac{1}{2}(4.0\\ \\mu\\text{F})(12\\ \\text{V})^2 = 288$ µJ. The series pair is equivalent to $\\frac{(3.0)(6.0)}{3.0 + 6.0} = 2.0$ µF. After the connection, the $4.0$ µF capacitor and the pair share one voltage, so they act in parallel as $4.0 + 2.0 = 6.0$ µF. Charge is conserved on the connected plates, so $\\Delta V = \\frac{48\\ \\mu\\text{C}}{6.0\\ \\mu\\text{F}} = 8.0$ V. The final energy is $\\frac{1}{2}(6.0\\ \\mu\\text{F})(8.0\\ \\text{V})^2 = 192$ µJ. The loss is $288 - 192 = 96$ µJ $= 9.6 \\times 10^{-5}$ J, mostly as heat in the wires while charge flows. Assuming that energy is conserved, or that the voltage stays at 12 V, gives a wrong result: it is charge that is conserved. Adding the series pair as $3.0 + 6.0 = 9.0$ µF is also a trap, since capacitances add directly only in parallel."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "unit": 12,
+  "questions": [
+    {
+      "id": "electron-direction",
+      "type": "mc",
+      "prompt": "An electron moves straight up the page through a region with a uniform magnetic field pointing into the page. No other forces act. What is the direction of the magnetic force on the electron at this moment, and what happens to its speed while it stays in the field?",
+      "choices": [
+        "To the left, and its speed stays the same",
+        "To the right, and its speed increases",
+        "To the right, and its speed stays the same",
+        "Into the page, and its speed increases"
+      ],
+      "answer": 2,
+      "explanation": "Let $+x$ be right, $+y$ be up the page, and $+z$ be out of the page. Then $\\vec{v}$ is along $+\\hat{y}$ and $\\vec{B}$ is along $-\\hat{z}$, so $\\vec{v} \\times \\vec{B}$ is along $\\hat{y} \\times (-\\hat{z}) = -\\hat{x}$, to the left. The electron's charge is negative, so $\\vec{F} = q\\vec{v} \\times \\vec{B}$ is reversed and points to the right. The magnetic force is always perpendicular to the velocity, so its power $\\vec{F} \\cdot \\vec{v}$ is 0. It does no work and the speed stays the same.",
+      "whyWrong": {
+        "0": "Left is the direction of $\\vec{v} \\times \\vec{B}$, the force on a positive charge. The electron is negative, so the force is reversed.",
+        "1": "The direction is right, but a force that stays perpendicular to the velocity does no work, so it only turns the electron. The speed cannot change.",
+        "3": "The magnetic force is perpendicular to $\\vec{B}$, never along it. Electric forces point along or opposite to their field, but magnetic forces do not. The magnetic force also does no work, so the speed cannot increase."
+      }
+    },
+    {
+      "id": "stretched-solenoid-orbit",
+      "type": "mc",
+      "prompt": "A proton moves in a circle near the middle of a long solenoid, perpendicular to the axis. The circle has radius $r$ and period $T$. The solenoid is then stretched to twice its length (same turns, and the turns keep the same diameter) and its current is set to 3 times the original value. With the new field steady, another proton circles there with the same speed as the first. What are its radius and period?",
+      "choices": [
+        "Radius $\\frac{2}{3}r$, period $\\frac{2}{3}T$",
+        "Radius $\\frac{2}{3}r$, period $T$",
+        "Radius $\\frac{1}{3}r$, period $\\frac{1}{3}T$",
+        "Radius $\\frac{3}{2}r$, period $\\frac{3}{2}T$"
+      ],
+      "answer": 0,
+      "explanation": "Inside a long solenoid $B = \\mu_0 n I$ with $n = N/L$. Doubling $L$ cuts $n$ in half and the current triples, so the new field is $\\frac{1}{2} \\times 3 = \\frac{3}{2}$ times the old one. From $qvB = mv^2/r$, the radius is $mv/(qB)$, so at the same speed it becomes $r/(3/2) = \\frac{2}{3}r$. The period is $2\\pi m/(qB)$, so it also becomes $\\frac{2}{3}T$. Check: the same speed around a circle $\\frac{2}{3}$ as long takes $\\frac{2}{3}$ of the time.",
+      "whyWrong": {
+        "1": "The period does not depend on speed, but it does depend on the field: $2\\pi m/(qB)$. A smaller circle at the same speed must take less time.",
+        "2": "This uses the tripled current but leaves out the stretch. With the same turns spread over twice the length, $n$ is cut in half.",
+        "3": "This has the field factor $\\frac{3}{2}$ right but multiplies by it. Radius and period are both inversely proportional to $B$."
+      }
+    },
+    {
+      "id": "wire-in-fading-field",
+      "type": "numeric",
+      "prompt": "A straight wire lies along the $x$ axis from $x = 0$ to $x = w$, where $w = 0.20$ m, and carries a current of 2.5 A in the $+x$ direction. A magnet makes a field that points in the $+z$ direction everywhere along the wire, with size $B(x) = B_0\\left(1 - \\frac{x^2}{w^2}\\right)$ and $B_0 = 0.60$ T. What is the magnitude of the magnetic force on the wire, in newtons?",
+      "answer": 0.2,
+      "unit": "N",
+      "tolerance": 0.02,
+      "explanation": "The field changes along the wire, so add up the force on each piece: $dF = I B(x)\\,dx$. The wire is perpendicular to the field, so $\\sin\\theta = 1$, and every piece is pushed in the same direction ($\\hat{x} \\times \\hat{z} = -\\hat{y}$), so the magnitudes add. Then $F = I B_0 \\int_0^w \\left(1 - \\frac{x^2}{w^2}\\right)dx = I B_0\\left[x - \\frac{x^3}{3w^2}\\right]_0^w = I B_0\\left(w - \\frac{w}{3}\\right) = \\frac{2}{3} I B_0 w$. With numbers, $F = \\frac{2}{3}(2.5)(0.60)(0.20) = \\frac{2}{3}(0.30) = 0.20$ N. Using $B_0$ for the whole wire gives 0.30 N, which is too large. Averaging the fields at the two ends gives 0.15 N, which is too small because the field does not fall off in a straight line."
+    },
+    {
+      "id": "nonuniform-current-density",
+      "type": "numeric",
+      "prompt": "A long straight cylindrical wire of radius 4.0 mm carries a total steady current of 20 A along its length. The current is not spread evenly: the current density is proportional to the square of the distance from the axis, $J(r) = kr^2$, where $k$ is a constant. What is the magnitude of the magnetic field at $r = 2.0$ mm from the axis, in teslas? Use $\\mu_0 = 4\\pi \\times 10^{-7}$ T·m/A.",
+      "answer": 0.000125,
+      "unit": "T",
+      "tolerance": 0.02,
+      "explanation": "Find the current inside a radius $r$ by adding thin rings of area $2\\pi r'\\,dr'$: $I_{\\text{enc}} = \\int_0^r k r'^2 (2\\pi r')\\,dr' = \\frac{\\pi k r^4}{2}$. The total current is the same expression at the surface, where $r = R$, so $I_{\\text{enc}} = I\\left(\\frac{r}{R}\\right)^4 = 20\\left(\\frac{2.0}{4.0}\\right)^4 = \\frac{20}{16} = 1.25$ A. By symmetry the field is tangent to a circle of radius $r$ and has the same size all the way around it, so Ampère's law gives $B(2\\pi r) = \\mu_0 I_{\\text{enc}}$. Then $B = \\frac{\\mu_0 I_{\\text{enc}}}{2\\pi r} = \\frac{(2 \\times 10^{-7})(1.25)}{2.0 \\times 10^{-3}} = 1.25 \\times 10^{-4}$ T. Assuming a uniform current would give 5.0 A enclosed and $5.0 \\times 10^{-4}$ T, which is too large because most of this current flows near the surface. Using the full 20 A would give $2.0 \\times 10^{-3}$ T."
+    },
+    {
+      "id": "two-arc-loop",
+      "type": "mc",
+      "prompt": "A closed wire loop lies flat and is made of two circular arcs with the same center P. One arc is a quarter circle of radius $a$. The other is the remaining three-quarter circle, of radius $3a$. Two straight pieces, each pointing directly along a line through P, join the ends of the arcs. A current $I$ flows around the loop, so it goes counterclockwise around P in both arcs. What is the magnitude of the magnetic field at P?",
+      "choices": [
+        "$\\frac{\\mu_0 I}{8a}$",
+        "$\\frac{\\mu_0 I}{6a}$",
+        "$\\frac{2\\mu_0 I}{3a}$",
+        "$\\frac{\\mu_0 I}{4a}$"
+      ],
+      "answer": 3,
+      "explanation": "On the straight pieces $d\\vec{\\ell}$ is parallel (or antiparallel) to $\\hat{r}$, so $d\\vec{\\ell} \\times \\hat{r} = 0$ and they make no field at P. On an arc of radius $R$, $d\\vec{\\ell}$ is perpendicular to $\\hat{r}$ and $d\\ell = R\\,d\\phi$, so the Biot-Savart law gives $B = \\frac{\\mu_0 I}{4\\pi}\\int \\frac{R\\,d\\phi}{R^2} = \\frac{\\mu_0 I}{4\\pi R}\\Delta\\phi$. The quarter arc has $R = a$ and $\\Delta\\phi = \\frac{\\pi}{2}$, which gives $\\frac{\\mu_0 I}{8a}$. The three-quarter arc has $R = 3a$ and $\\Delta\\phi = \\frac{3\\pi}{2}$, which gives $\\frac{\\mu_0 I}{4\\pi(3a)} \\cdot \\frac{3\\pi}{2} = \\frac{\\mu_0 I}{8a}$. Both arcs carry current counterclockwise around P, so both fields point out of the page and add: $B = \\frac{\\mu_0 I}{8a} + \\frac{\\mu_0 I}{8a} = \\frac{\\mu_0 I}{4a}$.",
+      "whyWrong": {
+        "0": "This is the field of only one of the arcs. The larger arc is farther away, but it covers three times the angle, so it contributes just as much.",
+        "1": "This comes from using $d\\ell = a\\,d\\phi$ on both arcs. On the larger arc $d\\ell = 3a\\,d\\phi$, so one factor of 3 cancels against the $(3a)^2$ in the denominator.",
+        "2": "This adds the fields of two complete circles, $\\frac{\\mu_0 I}{2a} + \\frac{\\mu_0 I}{6a}$. Each arc gives only its own fraction of a full circle's field."
+      }
+    }
+  ]
+}

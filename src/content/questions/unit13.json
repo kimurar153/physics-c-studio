@@ -1,0 +1,63 @@
+{
+  "unit": 13,
+  "questions": [
+    {
+      "id": "lenz-cable-loop",
+      "type": "mc",
+      "prompt": "A long straight cable lies on a workbench and carries current toward the top of the page. A square copper loop lies flat on the bench to the right of the cable, with two of its sides parallel to the cable. The current in the cable is steadily turned down, still flowing the same way. While this happens, what is the direction of the induced current in the loop, and what is the direction of the net magnetic force on the loop?",
+      "choices": [
+        "Counterclockwise; toward the cable",
+        "Counterclockwise; away from the cable",
+        "Clockwise; toward the cable",
+        "Clockwise; away from the cable"
+      ],
+      "answer": 2,
+      "explanation": "By the right-hand rule, the field of an upward current points into the page on the right side of the cable. Turning the current down makes the flux into the page shrink. By Lenz's law the induced field inside the loop points into the page to oppose that loss, so the induced current is clockwise. A clockwise current flows up the loop's left side (the near side), parallel to the cable's current, so the cable attracts that side. On the right side the current flows down and is repelled, but the field is weaker there. The forces on the top and bottom sides cancel. The net force is toward the cable. As a check, moving closer would increase the flux, which opposes the loss.",
+      "whyWrong": {
+        "0": "A counterclockwise current would make a field out of the page inside the loop, which would help the inward flux shrink. The force direction is right, but it does not match a counterclockwise current.",
+        "1": "This opposes the cable's field instead of opposing the change. The inward flux is shrinking, so the loop's own field must point into the page.",
+        "3": "The current direction is right, but a clockwise current flows up the near side. Parallel currents attract, and the near side is in the stronger field, so the net force is toward the cable."
+      }
+    },
+    {
+      "id": "tilted-coil-current",
+      "type": "numeric",
+      "prompt": "A flat coil has 40 turns, an area of 0.025 m² per turn, and a total resistance of 2.0 Ω. It is held still in a uniform magnetic field of fixed direction. The plane of the coil makes a 30° angle with the field. The field strength is $B(t) = 0.60\\,t + 0.20\\,t^2$, with $B$ in teslas and $t$ in seconds. What is the size of the induced current at $t = 2.0$ s, in amperes? Ignore the coil's own inductance.",
+      "answer": 0.35,
+      "unit": "A",
+      "tolerance": 0.02,
+      "explanation": "The flux uses the angle to the normal, which is $90° - 30° = 60°$. The flux through one turn is $\\Phi_B = BA\\cos 60°$, and only $B$ changes, so $\\mathcal{E} = NA\\cos 60°\\,\\frac{dB}{dt}$ in size. The derivative is $\\frac{dB}{dt} = 0.60 + 0.40t$, which is $1.40$ T/s at $t = 2.0$ s. Then $\\mathcal{E} = (40)(0.025)(0.50)(1.40) = 0.70$ V, and $I = \\mathcal{E}/R = 0.70/2.0 = 0.35$ A. Using $\\cos 30°$ would give $0.61$ A, because 30° is the angle to the plane, not to the normal. Using $B/t$ in place of $dB/dt$ would give $0.25$ A."
+    },
+    {
+      "id": "rod-growing-field-work",
+      "type": "numeric",
+      "prompt": "Two frictionless horizontal rails are 0.50 m apart and are joined at $x = 0$ by a 0.30 Ω resistor. A conducting rod lies across the rails, perpendicular to them, and is pulled along $+x$ at a constant 4.0 m/s. The rails and rod have no resistance. The magnetic field is vertical, does not change with time, and grows with distance: $B(x) = B_0\\,x/d$, with $B_0 = 0.60$ T and $d = 0.90$ m. How much work does the pull do, in joules, as the rod moves from $x = 0$ to $x = d$? Ignore the field made by the induced current.",
+      "answer": 0.36,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "The field does not change with time, so the EMF is motional and uses the field where the rod is: $\\mathcal{E} = B(x)\\ell v$. The current is $I = B(x)\\ell v/R$, and the magnetic force against the motion is $I\\ell B(x) = B(x)^2\\ell^2 v/R$. At constant speed the pull equals this force, so $W = \\int_0^d \\frac{B_0^2 \\ell^2 v}{R}\\,\\frac{x^2}{d^2}\\,dx = \\frac{B_0^2\\ell^2 v d}{3R}$. With numbers, $W = \\frac{(0.60)^2(0.50)^2(4.0)(0.90)}{3(0.30)} = \\frac{0.324}{0.90} = 0.36$ J. The kinetic energy does not change, so all of this becomes heat in the resistor. Using the average field, $0.30$ T, would give $0.27$ J, which is too small because the force depends on $B^2$, and the average of $B^2$ is not the square of the average."
+    },
+    {
+      "id": "lr-switch-opened",
+      "type": "mc",
+      "prompt": "A 9.0 V ideal battery, a switch, and a 3.0 Ω resistor are in series. They connect to a parallel pair: a 12 Ω resistor and an ideal inductor. The switch has been closed for a very long time. It is then opened. What is the size of the voltage across the 12 Ω resistor immediately after the switch opens?",
+      "choices": ["$0$ V", "$7.2$ V", "$9.0$ V", "$36$ V"],
+      "answer": 3,
+      "explanation": "After a long time the current is steady, so $L\\,dI/dt = 0$ and the ideal inductor acts like a wire. It shorts out the 12 Ω resistor, so all the current goes through the inductor: $I_0 = \\frac{9.0\\text{ V}}{3.0\\ \\Omega} = 3.0$ A. The inductor's current cannot jump, so immediately after the switch opens it is still 3.0 A. The only path left is through the 12 Ω resistor, so $V = I_0R = (3.0\\text{ A})(12\\ \\Omega) = 36$ V. The energy comes from the inductor's field, so nothing limits this to the battery voltage. After that the current decays with $\\tau = L/R = L/(12\\ \\Omega)$.",
+      "whyWrong": {
+        "0": "Zero is correct just before the switch opens, when the inductor shorts out the resistor. Opening the switch does not stop the inductor's current. It sends it through the resistor.",
+        "1": "That is the voltage divider $9.0 \\times 12/15$. It would be right just after the switch first closes, when the inductor carries no current, but not after a long time.",
+        "2": "The battery is disconnected once the switch opens. The inductor's current sets the voltage, and it can be larger than the battery voltage."
+      }
+    },
+    {
+      "id": "lc-energy-time",
+      "type": "numeric",
+      "prompt": "A charged 50 µF capacitor is connected to an ideal 80 mH inductor at $t = 0$, when the current is zero. There is no resistance and nothing else in the loop. At what time, in seconds, does the inductor first hold three times as much energy as the capacitor?",
+      "answer": 0.002094,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "The loop rule gives $\\frac{d^2Q}{dt^2} = -\\frac{1}{LC}Q$. Starting with full charge and no current, the solution is $Q = Q_0\\cos\\omega t$, with $\\omega = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{(0.080)(50 \\times 10^{-6})}} = \\frac{1}{2.0 \\times 10^{-3}} = 500$ rad/s. The total energy is constant, so if $U_L = 3U_C$ then $U_C$ is one quarter of the total. Since $U_C = \\frac{Q^2}{2C}$ is proportional to $\\cos^2\\omega t$, we need $\\cos^2\\omega t = \\frac{1}{4}$. The first time is when $\\cos\\omega t = \\frac{1}{2}$, so $\\omega t = \\frac{\\pi}{3}$ and $t = \\frac{\\pi/3}{500} = 2.09 \\times 10^{-3}$ s. Setting $\\cos\\omega t = \\frac{1}{4}$ instead would give $2.64 \\times 10^{-3}$ s, which forgets that energy depends on the square of the charge."
+    }
+  ]
+}
