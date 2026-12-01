@@ -28,6 +28,8 @@ for (const u of UNITS) {
     const hrefs = await page.locator('a[href*="/board?preset="]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
     expect(hrefs.map((h) => new URL(h).searchParams.get('preset'))).toEqual(u.boards);
     await expect(page.getByRole('button', { name: /^Check/ })).toHaveCount(5);
+    await page.getByTestId('show-all-questions').click();
+    await expect(page.getByRole('button', { name: /^Check/ })).toHaveCount(25);
     // Answer every question, so explanations are on the page too.
     const cards = page.locator('article article');
     for (let k = 0; k < 5; k++) {

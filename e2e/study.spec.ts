@@ -20,7 +20,7 @@ test('the unit template renders math, grades questions, and remembers progress',
   await expect(page.locator('.katex').first()).toBeVisible();
   // Sections in PLANNING.md order.
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-    'Summary', 'Key equations', 'Worked example', 'Try it', 'Practice', 'Common mistakes',
+    'Summary', 'Key equations', 'Worked example', 'Try it', 'Practice', 'Free response', 'Common mistakes',
   ]);
 
   // Nothing picked is not an attempt.

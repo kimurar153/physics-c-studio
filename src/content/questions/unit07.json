@@ -32,7 +32,7 @@
       "id": "ring-on-a-nail",
       "type": "numeric",
       "prompt": "A thin uniform ring of radius $0.245\\ \\text{m}$ hangs on a thin horizontal nail that passes through a point on its rim. The ring swings back and forth in its own plane with small amplitude, and there is no friction. Use $g = 9.8\\ \\text{m/s}^2$. What is the period, in s?",
-      "answer": 1.40,
+      "answer": 1.4,
       "unit": "s",
       "tolerance": 0.02,
       "explanation": "This is a physical pendulum. The center of mass is at the ring's center, a distance $d = R$ from the nail. A thin ring has $I_{\\text{cm}} = MR^2$ about an axis through its center perpendicular to its plane, so the parallel axis theorem gives $I = MR^2 + MR^2 = 2MR^2$ about the nail. The torque of gravity is $-MgR\\sin\\theta \\approx -MgR\\,\\theta$, so $2MR^2\\frac{d^2\\theta}{dt^2} = -MgR\\,\\theta$ and $\\omega^2 = \\frac{g}{2R} = \\frac{9.8}{0.490} = 20\\ \\text{s}^{-2}$. Then $\\omega = 4.472\\ \\text{rad/s}$ and $T = \\frac{2\\pi}{\\omega} = 1.40\\ \\text{s}$. The ring has the same period as a simple pendulum of length $2R = 0.490\\ \\text{m}$. If you found $0.993\\ \\text{s}$, you used $I = MR^2$, the moment of inertia about the center, but the ring turns about the nail."
@@ -63,6 +63,276 @@
       "unit": "Hz",
       "tolerance": 0.02,
       "explanation": "Measure $x$ from the equilibrium position, to the right. When the block moves right by $x$, the left spring stretches by $x$ and pulls it back with an extra $k_1 x$, and the right spring compresses by $x$ and pushes it back with an extra $k_2 x$. Any forces the springs had at equilibrium cancel, so the net force is $F = -(k_1 + k_2)x$. Newton's second law gives $\\frac{d^2x}{dt^2} = -\\frac{k_1 + k_2}{m}x$, so $\\omega = \\sqrt{\\frac{15 + 5.0}{0.80}} = \\sqrt{25} = 5.0\\ \\text{rad/s}$ and $f = \\frac{\\omega}{2\\pi} = \\frac{5.0}{6.283} = 0.796\\ \\text{Hz}$. The springs act in parallel, even though they are on opposite sides. If you found $0.345\\ \\text{Hz}$, you combined them in series, $\\frac{k_1 k_2}{k_1 + k_2} = 3.75\\ \\text{N/m}$. If you found $5.0$, that is $\\omega$ in rad/s, not $f$ in Hz."
+    },
+    {
+      "id": "turning-point-motion",
+      "type": "mc",
+      "prompt": "A cart on a frictionless track oscillates in simple harmonic motion about $x = 0$ with amplitude $A$. At the instant the cart is at $x = -A$, which statement describes its velocity and acceleration?",
+      "choices": [
+        "The velocity is zero, and the acceleration has its largest size and points in the $+x$ direction",
+        "The velocity is zero, and the acceleration is zero",
+        "The velocity has its largest size, and the acceleration is zero",
+        "The velocity is zero, and the acceleration has its largest size and points in the $-x$ direction"
+      ],
+      "answer": 0,
+      "explanation": "In SHM the speed at displacement $x$ is $\\omega\\sqrt{A^2 - x^2}$, which is $\\omega\\sqrt{A^2 - A^2} = 0$ at $x = -A$: the cart is momentarily at rest at a turning point. The acceleration is $a = -\\omega^2 x = -\\omega^2(-A) = +\\omega^2 A$. That is the largest size the acceleration ever has, since $\\vert x \\vert$ is never bigger than $A$, and it is positive. The restoring force always points back toward equilibrium, and from $x = -A$ equilibrium lies in the $+x$ direction.",
+      "whyWrong": {
+        "1": "Zero velocity does not mean zero acceleration. At $x = -A$ the spring is pushing hardest, with force $kA$, so the acceleration is at its largest, which is exactly why the cart turns around.",
+        "2": "This describes the cart passing through equilibrium at $x = 0$, where $a = -\\omega^2(0) = 0$ and the speed is $A\\omega$. At $x = -A$ the opposite is true.",
+        "3": "The size is right but the direction is wrong. The acceleration $-\\omega^2 x$ always has the opposite sign to $x$, so at negative $x$ it points in the $+x$ direction, back toward equilibrium."
+      }
+    },
+    {
+      "id": "stiffer-spring-same-amplitude",
+      "type": "mc",
+      "prompt": "A block oscillates without friction on a horizontal spring. The spring is replaced by one with twice the spring constant, and the same block is set oscillating with the same amplitude as before. Compared with the original motion, what happens to the period, the maximum speed, and the total mechanical energy?",
+      "choices": [
+        "The period halves, the maximum speed doubles, and the energy doubles",
+        "The period is multiplied by $\\sqrt{2}$, the maximum speed is divided by $\\sqrt{2}$, and the energy stays the same",
+        "The period is divided by $\\sqrt{2}$, the maximum speed is multiplied by $\\sqrt{2}$, and the energy doubles",
+        "The period is divided by $\\sqrt{2}$, the maximum speed is multiplied by $\\sqrt{2}$, and the energy stays the same"
+      ],
+      "answer": 2,
+      "explanation": "The period is $T = 2\\pi\\sqrt{\\frac{m}{k}}$, so doubling $k$ multiplies $T$ by $\\frac{1}{\\sqrt{2}}$. The maximum speed is $v_{\\max} = A\\omega = A\\sqrt{\\frac{k}{m}}$, so with the same $A$ it is multiplied by $\\sqrt{2}$. The total energy is $E = \\frac{1}{2}kA^2$, so with the same $A$ it doubles. As a check, the energy is also the kinetic energy at equilibrium, $\\frac{1}{2}mv_{\\max}^2$, and multiplying $v_{\\max}$ by $\\sqrt{2}$ multiplies that by $(\\sqrt{2})^2 = 2$.",
+      "whyWrong": {
+        "0": "The period depends on $\\sqrt{k}$, not on $k$ itself, so doubling $k$ divides it by $\\sqrt{2} \\approx 1.41$, not by 2. For the same reason $v_{\\max} = A\\sqrt{k/m}$ grows by $\\sqrt{2}$, not 2.",
+        "1": "These are backwards. A stiffer spring pulls harder at every displacement, so the block moves faster and the period gets shorter, not longer.",
+        "3": "The period and speed are right, but the energy changes. At the same amplitude a stiffer spring stores $\\frac{1}{2}kA^2$ with twice the $k$, so the energy doubles."
+      }
+    },
+    {
+      "id": "which-force-gives-shm",
+      "type": "mc",
+      "prompt": "An object of mass $m$ moves along the $x$ axis under a single force that depends only on its position. In each choice $k$, $c$, and $F_0$ are positive constants. Which force makes the motion simple harmonic, with a period that is the same for every amplitude?",
+      "choices": [
+        "$F = -cx^3$",
+        "$F = -kx + F_0$",
+        "$F = -k\\,x\\,\\vert x \\vert$",
+        "$F = -F_0$ for $x > 0$ and $F = +F_0$ for $x < 0$"
+      ],
+      "answer": 1,
+      "explanation": "Write the force as $F = -k\\left(x - \\frac{F_0}{k}\\right)$ and let $u = x - \\frac{F_0}{k}$, the displacement from the point $x_0 = \\frac{F_0}{k}$ where the force is zero. Since $x_0$ is constant, $\\frac{d^2u}{dt^2} = \\frac{d^2x}{dt^2}$, and Newton's second law becomes $m\\frac{d^2u}{dt^2} = -ku$. That is the SHM equation with $\\omega = \\sqrt{k/m}$, whatever the amplitude. The constant force only moves the equilibrium point, just as gravity does for a block hanging on a spring.",
+      "whyWrong": {
+        "0": "This force is restoring, but it is not proportional to the displacement. Doubling the amplitude makes the force 8 times larger at the ends, so the period changes with amplitude (it gets shorter, in proportion to $\\frac{1}{A}$). The motion is periodic but not simple harmonic.",
+        "2": "This force points back toward $x = 0$ but grows like $x^2$, not $x$. A larger amplitude gives a relatively stronger pull and a shorter period, so it is not SHM.",
+        "3": "A force of constant size gives constant acceleration on each side, so the motion is made of pieces of parabolas, not a sine curve. The time to fall from $A$ to 0 is $\\sqrt{2mA/F_0}$, so the period grows with $\\sqrt{A}$."
+      }
+    },
+    {
+      "id": "clay-at-the-pivot",
+      "type": "mc",
+      "prompt": "A uniform rod swings with small amplitude as a physical pendulum about a frictionless horizontal pivot through one end. A small lump of clay is stuck to the rod exactly at the pivot; treat the clay as a point mass on the pivot axis. How does the period change?",
+      "choices": [
+        "It increases, because the total mass is larger",
+        "It decreases, because the larger total weight gives a larger restoring torque",
+        "It increases, because the center of mass moves closer to the pivot",
+        "It stays the same"
+      ],
+      "answer": 3,
+      "explanation": "The period of a physical pendulum is set by $\\frac{d^2\\theta}{dt^2} = -\\frac{\\tau_{\\text{per rad}}}{I}\\theta$, where $I$ is the moment of inertia about the pivot and the restoring torque is $\\tau_{\\text{per rad}}\\,\\theta$ for small $\\theta$. A point mass on the axis is at distance 0 from it, so it adds $m(0)^2 = 0$ to $I$. Its weight also acts through the pivot, with no lever arm, so it adds no torque. Both $I$ and the torque are unchanged, so $\\omega^2 = \\frac{Mg(L/2)}{\\frac{1}{3}ML^2}$ and the period are unchanged.",
+      "whyWrong": {
+        "0": "Mass by itself does not set the period. What matters is the moment of inertia about the pivot and the restoring torque, and clay on the axis changes neither.",
+        "1": "The clay's weight acts at the pivot, so its lever arm is zero and it adds no torque about the pivot.",
+        "2": "The center of mass does move toward the pivot, but the total mass grows at the same time. The product $(M + m)d_{\\text{new}}$ still equals $M\\frac{L}{2}$, so the gravity torque $(M + m)g\\,d_{\\text{new}}\\,\\theta$ is the same as before."
+      }
+    },
+    {
+      "id": "max-speed-from-equation",
+      "type": "numeric",
+      "prompt": "A particle moves along the $x$ axis with position $x(t) = (0.060\\ \\text{m})\\cos\\left((8.0\\ \\text{rad/s})\\,t + \\frac{\\pi}{3}\\right)$. What is the largest speed it reaches, in m/s?",
+      "answer": 0.48,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "Differentiate: $v = \\frac{dx}{dt} = -(0.060)(8.0)\\sin\\left(8.0\\,t + \\frac{\\pi}{3}\\right) = -(0.48\\ \\text{m/s})\\sin\\left(8.0\\,t + \\frac{\\pi}{3}\\right)$. The sine ranges from $-1$ to $1$, so the largest speed is $A\\omega = 0.48\\ \\text{m/s}$, reached each time the particle passes $x = 0$. The phase $\\frac{\\pi}{3}$ only sets where the particle starts; it does not change the amplitude or $\\omega$. If you found $0.416\\ \\text{m/s}$, you evaluated the speed at $t = 0$, where $\\vert v \\vert = 0.48\\sin\\frac{\\pi}{3} = 0.416\\ \\text{m/s}$, which is not the maximum."
+    },
+    {
+      "id": "clock-on-a-mountain",
+      "type": "mc",
+      "prompt": "A pendulum clock keeps correct time at a place where $g = 9.80\\ \\text{m/s}^2$. It is carried to a mountaintop where $g$ is slightly smaller. Treat its pendulum as a simple pendulum swinging at small angles, and assume the clock counts swings to keep time. What happens, and how can it be corrected?",
+      "choices": [
+        "It runs slow; shorten the pendulum",
+        "It runs fast; lengthen the pendulum",
+        "It runs slow; lengthen the pendulum",
+        "It runs slow; replace the bob with a heavier one"
+      ],
+      "answer": 0,
+      "explanation": "The period is $T = 2\\pi\\sqrt{\\frac{L}{g}}$, so a smaller $g$ makes each swing take longer. In one real hour the clock completes fewer swings than it should, so it shows less time than has passed: it runs slow. To bring $T$ back, $\\frac{L}{g}$ must return to its old value, so $L$ must shrink in the same proportion as $g$. For example, if $g$ is 0.1% smaller, the pendulum must be made 0.1% shorter.",
+      "whyWrong": {
+        "1": "A smaller $g$ makes the period longer, not shorter, because $g$ is in the denominator of $\\sqrt{L/g}$. Fewer swings per hour means the clock falls behind.",
+        "2": "It does run slow, but a longer pendulum has an even longer period, so this makes the clock slower still.",
+        "3": "The mass cancels for a simple pendulum: $T = 2\\pi\\sqrt{L/g}$ has no $m$ in it. A heavier bob changes nothing."
+      }
+    },
+    {
+      "id": "mass-from-period-change",
+      "type": "numeric",
+      "prompt": "A block oscillates on a horizontal spring with a period of $0.60\\ \\text{s}$, with no friction. A $0.30\\ \\text{kg}$ weight is then fastened on top of the block so the two move together, and the period becomes $0.90\\ \\text{s}$. What is the mass of the original block, in kg?",
+      "answer": 0.24,
+      "unit": "kg",
+      "tolerance": 0.02,
+      "explanation": "With the same spring, $T = 2\\pi\\sqrt{\\frac{m}{k}}$ is proportional to $\\sqrt{m}$, so $\\left(\\frac{T_2}{T_1}\\right)^2 = \\frac{m + 0.30}{m}$. Here $\\left(\\frac{0.90}{0.60}\\right)^2 = 1.5^2 = 2.25$, so $2.25m = m + 0.30$, which gives $1.25m = 0.30$ and $m = 0.24\\ \\text{kg}$. As a check, the spring constant is $k = \\frac{4\\pi^2 m}{T_1^2} = \\frac{4\\pi^2(0.24)}{0.36} = 26.3\\ \\text{N/m}$, and with $0.54\\ \\text{kg}$ that gives $T = 2\\pi\\sqrt{0.54/26.3} = 0.90\\ \\text{s}$. If you found $0.60\\ \\text{kg}$, you set the mass ratio equal to the period ratio, 1.5, instead of its square."
+    },
+    {
+      "id": "pendulum-half-angle-time",
+      "type": "mc",
+      "prompt": "A simple pendulum whose small-angle period is $1.2\\ \\text{s}$ is released from rest at a small angle $\\theta_0$ at $t = 0$. Use the small-angle approximation. At what time does it first reach the angle $\\frac{\\theta_0}{2}$, on the same side of the vertical?",
+      "choices": [
+        "$0.10\\ \\text{s}$",
+        "$0.15\\ \\text{s}$",
+        "$0.20\\ \\text{s}$",
+        "$0.30\\ \\text{s}$"
+      ],
+      "answer": 2,
+      "explanation": "Released from rest at $\\theta_0$, the angle is $\\theta(t) = \\theta_0\\cos(\\omega t)$ with $\\omega = \\frac{2\\pi}{T}$. Setting $\\theta = \\frac{\\theta_0}{2}$ gives $\\cos(\\omega t) = \\frac{1}{2}$, and the first time this happens is $\\omega t = \\frac{\\pi}{3}$. So $t = \\frac{\\pi/3}{2\\pi/T} = \\frac{T}{6} = \\frac{1.2}{6} = 0.20\\ \\text{s}$.",
+      "whyWrong": {
+        "0": "This is $\\frac{T}{12}$, where $\\omega t = \\frac{\\pi}{6}$ and the angle is $\\theta_0\\cos\\frac{\\pi}{6} = 0.866\\,\\theta_0$. That is where the angular speed is half its maximum, not where the angle is half its maximum.",
+        "1": "This is $\\frac{T}{8}$, half of the $\\frac{T}{4}$ it takes to reach the bottom. That would be right only at constant speed, but the bob starts from rest and moves slowly at first, so the first half of the distance takes longer.",
+        "3": "This is $\\frac{T}{4}$, the time to reach the bottom, $\\theta = 0$."
+      }
+    },
+    {
+      "id": "length-from-bottom-speed",
+      "type": "numeric",
+      "prompt": "A simple pendulum is released from rest at $0.10\\ \\text{rad}$ from the vertical and swings without friction. Its bob passes the lowest point at $0.14\\ \\text{m/s}$. Use $g = 9.8\\ \\text{m/s}^2$ and the small-angle approximation. What is the length of the pendulum, in m?",
+      "answer": 0.2,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "With the small-angle approximation, $\\theta(t) = \\theta_0\\cos(\\omega t)$ with $\\omega = \\sqrt{g/L}$. Its largest angular speed is $\\theta_0\\omega$, at the bottom, and the bob moves on a circle of radius $L$, so $v_{\\max} = L\\theta_0\\omega = \\theta_0\\sqrt{gL}$. Then $\\sqrt{gL} = \\frac{0.14}{0.10} = 1.4\\ \\text{m/s}$, so $gL = 1.96\\ \\text{m}^2/\\text{s}^2$ and $L = \\frac{1.96}{9.8} = 0.200\\ \\text{m}$. Energy conservation without the approximation agrees: $v = \\sqrt{2gL(1 - \\cos 0.10)} = \\sqrt{2(9.8)(0.200)(0.0049958)} = 0.1399\\ \\text{m/s}$, within 0.1% of $0.14\\ \\text{m/s}$. If you found $5.0\\ \\text{m}$, you used $v_{\\max} = \\theta_0\\omega$ without multiplying by $L$, which gives an angular speed, not the bob's speed."
+    },
+    {
+      "id": "vertical-spring-largest-force",
+      "type": "mc",
+      "prompt": "A $0.50\\ \\text{kg}$ block hangs from a light vertical spring with $k = 98\\ \\text{N/m}$ and oscillates up and down with an amplitude of $3.0\\ \\text{cm}$. Use $g = 9.8\\ \\text{m/s}^2$. What is the largest force the spring exerts on the block during the motion?",
+      "choices": [
+        "$2.94\\ \\text{N}$",
+        "$7.84\\ \\text{N}$",
+        "$4.90\\ \\text{N}$",
+        "$1.96\\ \\text{N}$"
+      ],
+      "answer": 1,
+      "explanation": "At equilibrium the spring holds the weight, so it is already stretched by $\\frac{mg}{k} = \\frac{(0.50)(9.8)}{98} = 0.050\\ \\text{m}$. The block oscillates $0.030\\ \\text{m}$ above and below that point, so the spring stays stretched the whole time, with stretch between $0.020\\ \\text{m}$ and $0.080\\ \\text{m}$. The largest force is at the bottom: $F = k(0.080) = 98(0.080) = 7.84\\ \\text{N}$. Equivalently, $F_{\\max} = mg + kA = 4.90 + 2.94 = 7.84\\ \\text{N}$.",
+      "whyWrong": {
+        "0": "This is $kA = 98(0.030)$, the extra force beyond equilibrium. It leaves out the $4.90\\ \\text{N}$ the spring already exerts just to hold the block up.",
+        "2": "This is $mg$, the spring force at the equilibrium point in the middle of the motion. At the bottom the spring is stretched more and pulls harder.",
+        "3": "This is $mg - kA = 98(0.020)$, the smallest spring force, at the top of the motion."
+      }
+    },
+    {
+      "id": "phase-from-start",
+      "type": "mc",
+      "prompt": "A block in simple harmonic motion has position $x(t) = A\\cos(\\omega t + \\varphi)$, with $A > 0$, $\\omega > 0$, and $-\\pi < \\varphi \\le \\pi$. At $t = 0$ it is at $x = -\\frac{A}{2}$ and moving in the $+x$ direction. What is $\\varphi$?",
+      "choices": [
+        "$\\frac{2\\pi}{3}$",
+        "$\\frac{\\pi}{3}$",
+        "$-\\frac{\\pi}{3}$",
+        "$-\\frac{2\\pi}{3}$"
+      ],
+      "answer": 3,
+      "explanation": "At $t = 0$, $x(0) = A\\cos\\varphi = -\\frac{A}{2}$, so $\\cos\\varphi = -\\frac{1}{2}$ and $\\varphi = \\pm\\frac{2\\pi}{3}$. The velocity decides between them: $v(0) = -A\\omega\\sin\\varphi$, and moving in the $+x$ direction means $v(0) > 0$, so $\\sin\\varphi < 0$. That picks $\\varphi = -\\frac{2\\pi}{3}$, which gives $v(0) = -A\\omega\\sin\\left(-\\frac{2\\pi}{3}\\right) = +0.866\\,A\\omega$.",
+      "whyWrong": {
+        "0": "This gives the right position, since $\\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$, but $v(0) = -A\\omega\\sin\\frac{2\\pi}{3} = -0.866\\,A\\omega$, so the block would be moving in the $-x$ direction.",
+        "1": "Here $\\cos\\frac{\\pi}{3} = +\\frac{1}{2}$, so the block would start at $x = +\\frac{A}{2}$, and $v(0) < 0$, so it would be moving the wrong way too.",
+        "2": "This gives $v(0) > 0$, but $\\cos\\left(-\\frac{\\pi}{3}\\right) = +\\frac{1}{2}$, so the block would start at $x = +\\frac{A}{2}$, not $-\\frac{A}{2}$."
+      }
+    },
+    {
+      "id": "disk-pivot-halfway",
+      "type": "numeric",
+      "prompt": "A uniform flat disk of radius $0.196\\ \\text{m}$ hangs on a frictionless horizontal axle that passes through a small hole halfway between the disk's center and its rim. The axle is perpendicular to the disk, and the hole removes a negligible amount of mass. The disk swings in its own plane with small amplitude. Use $g = 9.8\\ \\text{m/s}^2$. What is the period, in s?",
+      "answer": 1.09,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "This is a physical pendulum with the center of mass a distance $d = \\frac{R}{2}$ from the axle. A uniform disk has $I_{\\text{cm}} = \\frac{1}{2}MR^2$ about its central axis, so the parallel axis theorem gives $I = \\frac{1}{2}MR^2 + M\\left(\\frac{R}{2}\\right)^2 = \\frac{3}{4}MR^2$. For small angles $I\\frac{d^2\\theta}{dt^2} = -Mgd\\,\\theta$, so $\\omega^2 = \\frac{Mg(R/2)}{\\frac{3}{4}MR^2} = \\frac{2g}{3R} = \\frac{2(9.8)}{3(0.196)} = \\frac{19.6}{0.588} = 33.3\\ \\text{s}^{-2}$. Then $\\omega = 5.774\\ \\text{rad/s}$ and $T = \\frac{2\\pi}{5.774} = 1.09\\ \\text{s}$. Surprisingly, a pivot at the rim gives the same period, since there $I = \\frac{3}{2}MR^2$ and $d = R$, and again $\\omega^2 = \\frac{2g}{3R}$. If you found $0.889\\ \\text{s}$, you used $I_{\\text{cm}} = \\frac{1}{2}MR^2$ without the parallel axis term."
+    },
+    {
+      "id": "period-from-energy-split",
+      "type": "numeric",
+      "prompt": "A $0.50\\ \\text{kg}$ block oscillates on a horizontal spring with no friction, and its total mechanical energy is $0.36\\ \\text{J}$. When the block is $4.0\\ \\text{cm}$ from equilibrium, its kinetic energy is $0.20\\ \\text{J}$. What is the period of the motion, in s?",
+      "answer": 0.314,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "Energy is conserved, so at that point the spring stores $U = E - K = 0.36 - 0.20 = 0.16\\ \\text{J}$. From $U = \\frac{1}{2}kx^2$, $k = \\frac{2U}{x^2} = \\frac{2(0.16)}{(0.040)^2} = \\frac{0.32}{0.0016} = 200\\ \\text{N/m}$. Then $T = 2\\pi\\sqrt{\\frac{m}{k}} = 2\\pi\\sqrt{\\frac{0.50}{200}} = 2\\pi(0.050) = 0.314\\ \\text{s}$. The amplitude, $A = \\sqrt{2E/k} = \\sqrt{0.0036} = 0.060\\ \\text{m}$, is larger than $4.0\\ \\text{cm}$, as it must be. If you found $0.209\\ \\text{s}$, you used the whole $0.36\\ \\text{J}$ as spring energy at $x = 4.0\\ \\text{cm}$, but part of it is kinetic there."
+    },
+    {
+      "id": "springs-end-to-end",
+      "type": "mc",
+      "prompt": "A block hangs from a light spring and bobs up and down with period $T$. The spring is replaced by two light springs, each identical to the original, hooked end to end so that one hangs from the other, and the same block bobs on the bottom of the pair. What is the new period?",
+      "choices": [
+        "$\\sqrt{2}\\,T$",
+        "$\\frac{T}{\\sqrt{2}}$",
+        "$2T$",
+        "$\\frac{T}{2}$"
+      ],
+      "answer": 0,
+      "explanation": "Springs hooked end to end carry the same force $F$. Each stretches $\\frac{F}{k}$, so the pair stretches $\\frac{2F}{k}$ and acts like one spring with $k_{\\text{eff}} = \\frac{k}{2}$. The new period is $2\\pi\\sqrt{\\frac{m}{k/2}} = \\sqrt{2}\\cdot 2\\pi\\sqrt{\\frac{m}{k}} = \\sqrt{2}\\,T$. Gravity only shifts the equilibrium point, so it does not change this.",
+      "whyWrong": {
+        "1": "This would be right for two springs side by side, both attached to the block, which act in parallel with $k_{\\text{eff}} = 2k$. End to end, the pair is softer, not stiffer.",
+        "2": "Doubling the period would need the stiffness to drop to $\\frac{k}{4}$, because $T$ depends on $\\frac{1}{\\sqrt{k}}$. Halving $k$ multiplies $T$ by only $\\sqrt{2}$.",
+        "3": "This treats the pair as stiffer and also drops the square root. The pair is half as stiff, and $T \\propto \\frac{1}{\\sqrt{k}}$, so the period grows."
+      }
+    },
+    {
+      "id": "average-kinetic-energy",
+      "type": "numeric",
+      "prompt": "A $2.0\\ \\text{kg}$ block on a frictionless horizontal surface oscillates on a spring with $k = 32\\ \\text{N/m}$ and amplitude $0.25\\ \\text{m}$. What is its kinetic energy averaged over time across one full period, in J?",
+      "answer": 0.5,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "Here $\\omega = \\sqrt{k/m} = \\sqrt{32/2.0} = 4.0\\ \\text{rad/s}$. Take $x = A\\cos(\\omega t)$, so $v = -A\\omega\\sin(\\omega t)$ and $K = \\frac{1}{2}mA^2\\omega^2\\sin^2(\\omega t) = \\frac{1}{2}(2.0)(0.25)^2(16)\\sin^2(\\omega t) = (1.0\\ \\text{J})\\sin^2(\\omega t)$. The time average over a period is $\\frac{1}{T}\\int_0^T \\sin^2(\\omega t)\\,dt$. Using $\\sin^2 u = \\frac{1 - \\cos 2u}{2}$, the cosine term integrates to zero over a whole period, leaving $\\frac{1}{T}\\cdot\\frac{T}{2} = \\frac{1}{2}$. So $\\langle K \\rangle = 0.50\\ \\text{J}$, half the total energy $E = \\frac{1}{2}kA^2 = \\frac{1}{2}(32)(0.25)^2 = 1.0\\ \\text{J}$; the other half is the average potential energy. If you found $0.667\\ \\text{J}$, you averaged $K = \\frac{1}{2}k(A^2 - x^2)$ over position, $\\frac{1}{2A}\\int_{-A}^{A}$, which gives $\\frac{2}{3}E$. That is a different average: the block spends more time near the ends, where it moves slowly, so the time average is lower."
+    },
+    {
+      "id": "double-well-small-oscillation",
+      "type": "numeric",
+      "prompt": "A $0.50\\ \\text{kg}$ particle moves along the $x$ axis, and the only force on it comes from the potential energy $U(x) = (0.50\\ \\text{J/m}^4)\\,x^4 - (2.0\\ \\text{J/m}^2)\\,x^2$. It rests at the minimum of $U$ with $x > 0$ and is nudged so it oscillates with small amplitude about that point. What is the period, in s?",
+      "answer": 1.57,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "The force is $F = -\\frac{dU}{dx} = -(2.0x^3 - 4.0x)$ in newtons with $x$ in meters. Equilibrium is where $F = 0$: $2.0x^3 = 4.0x$, so for $x > 0$, $x_0 = \\sqrt{2} = 1.414\\ \\text{m}$. Near $x_0$, the force is approximately $F \\approx -U''(x_0)\\,(x - x_0)$, a spring force with effective spring constant $k_{\\text{eff}} = U''(x_0)$. Here $U''(x) = 6.0x^2 - 4.0$, so $k_{\\text{eff}} = 6.0(2) - 4.0 = 8.0\\ \\text{N/m}$. Then $\\omega = \\sqrt{\\frac{k_{\\text{eff}}}{m}} = \\sqrt{\\frac{8.0}{0.50}} = 4.0\\ \\text{rad/s}$ and $T = \\frac{2\\pi}{4.0} = 1.57\\ \\text{s}$. The point $x = 0$ is also an equilibrium, but there $U'' = -4.0\\ \\text{N/m}$ is negative, so it is a maximum of $U$ and the particle would not oscillate there. If you found $2.22\\ \\text{s}$, you used $k_{\\text{eff}} = 4.0\\ \\text{N/m}$, the size of the $x^2$ coefficient times 2, which ignores the $x^4$ term."
+    },
+    {
+      "id": "rod-with-side-spring",
+      "type": "numeric",
+      "prompt": "A uniform rod of mass $0.60\\ \\text{kg}$ and length $1.00\\ \\text{m}$ hangs from a frictionless pivot at its top end. A light horizontal spring with $k = 2.06\\ \\text{N/m}$ connects the rod's bottom end to a wall, and the spring is at its natural length when the rod hangs straight down. The rod swings with small amplitude in the vertical plane that contains the spring; for such small angles, treat the spring as staying horizontal. Use $g = 9.8\\ \\text{m/s}^2$. What is the period, in s?",
+      "answer": 1.26,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "Let $\\theta$ be the rod's angle from the vertical. Gravity acts at the center, $\\frac{L}{2}$ from the pivot, giving torque $-mg\\frac{L}{2}\\sin\\theta \\approx -(0.60)(9.8)(0.50)\\theta = -(2.94\\ \\text{N·m})\\theta$. The bottom end moves sideways by $L\\sin\\theta \\approx L\\theta$, so the spring pushes back with force $kL\\theta$ at lever arm $L\\cos\\theta \\approx L$, giving torque $-kL^2\\theta = -(2.06)(1.00)^2\\theta = -(2.06\\ \\text{N·m})\\theta$. The total restoring torque is $-(5.00\\ \\text{N·m})\\theta$. About the end, $I = \\frac{1}{3}mL^2 = \\frac{1}{3}(0.60)(1.00)^2 = 0.200\\ \\text{kg·m}^2$. So $0.200\\frac{d^2\\theta}{dt^2} = -5.00\\,\\theta$, $\\omega^2 = 25\\ \\text{s}^{-2}$, $\\omega = 5.0\\ \\text{rad/s}$, and $T = \\frac{2\\pi}{5.0} = 1.26\\ \\text{s}$. Without the spring, $\\omega^2 = \\frac{2.94}{0.200} = 14.7\\ \\text{s}^{-2}$ and $T = 1.64\\ \\text{s}$, so the spring shortens the period. If you found $1.64\\ \\text{s}$, you left out the spring."
+    },
+    {
+      "id": "time-to-far-turning-point",
+      "type": "numeric",
+      "prompt": "A block on a frictionless horizontal surface oscillates on a spring with angular frequency $\\omega = 10.0\\ \\text{rad/s}$. At $t = 0$ it is at $x = +0.030\\ \\text{m}$ and moving in the $-x$ direction at $0.40\\ \\text{m/s}$. At what time does it first come momentarily to rest at the negative turning point, $x = -A$, in s?",
+      "answer": 0.221,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "Write $x = A\\cos(\\omega t + \\varphi)$, so $v = -A\\omega\\sin(\\omega t + \\varphi)$. At $t = 0$: $A\\cos\\varphi = 0.030$ and $-A\\omega\\sin\\varphi = -0.40$, so $A\\sin\\varphi = \\frac{0.40}{10.0} = 0.040$. Then $A = \\sqrt{0.030^2 + 0.040^2} = 0.050\\ \\text{m}$, $\\cos\\varphi = 0.60$, $\\sin\\varphi = 0.80$, and $\\varphi = 0.9273\\ \\text{rad}$. The block is heading toward $-x$, so the first turning point it meets is $x = -A$, where $\\cos(\\omega t + \\varphi) = -1$, that is, $\\omega t + \\varphi = \\pi$. So $t = \\frac{\\pi - 0.9273}{10.0} = \\frac{2.2143}{10.0} = 0.221\\ \\text{s}$. If you found $0.314\\ \\text{s}$, you used half a period, $\\frac{\\pi}{\\omega}$, which is the time from $+A$ to $-A$; the block starts partway along that trip."
+    },
+    {
+      "id": "fastest-pivot-point",
+      "type": "mc",
+      "prompt": "A uniform thin rod of length $L$ can hang from a frictionless horizontal pivot through any point along it, a distance $d$ from its center with $0 < d \\le \\frac{L}{2}$. It swings with small amplitude in a vertical plane. Which value of $d$ gives the shortest period?",
+      "choices": [
+        "$d = \\frac{L}{2}$, a pivot at the end",
+        "$d = \\frac{L}{\\sqrt{12}} \\approx 0.289L$",
+        "$d = \\frac{L}{4}$",
+        "$d$ as small as possible, a pivot very close to the center"
+      ],
+      "answer": 1,
+      "explanation": "With the parallel axis theorem, $I = \\frac{1}{12}mL^2 + md^2$, so $T = 2\\pi\\sqrt{\\frac{I}{mgd}} = 2\\pi\\sqrt{\\frac{f(d)}{g}}$ with $f(d) = \\frac{L^2}{12d} + d$. The period is shortest where $f$ is smallest. Setting $f'(d) = -\\frac{L^2}{12d^2} + 1 = 0$ gives $d^2 = \\frac{L^2}{12}$, so $d = \\frac{L}{\\sqrt{12}} = 0.289L$. Since $f''(d) = \\frac{L^2}{6d^3} > 0$, this is a minimum, with $f = \\frac{2L}{\\sqrt{12}} = 0.577L$. For comparison, $f(L/2) = \\frac{L}{6} + \\frac{L}{2} = 0.667L$ and $f(L/4) = \\frac{L}{3} + \\frac{L}{4} = 0.583L$.",
+      "whyWrong": {
+        "0": "The end gives the largest torque, but also the largest moment of inertia, $\\frac{1}{3}mL^2$. There $f = 0.667L$, longer than the minimum of $0.577L$.",
+        "2": "This is close, with $f = 0.583L$, but not the minimum. At $d = \\frac{L}{4}$, $f'(d) = 1 - \\frac{16}{12} < 0$, so $f$ is still decreasing and moving the pivot farther out shortens the period a little more.",
+        "3": "As $d \\to 0$ the gravity torque $mgd\\,\\theta$ goes to zero while $I$ stays near $\\frac{1}{12}mL^2$, so $f = \\frac{L^2}{12d} + d$ grows without limit and the period gets very long."
+      }
+    },
+    {
+      "id": "release-at-natural-length",
+      "type": "numeric",
+      "prompt": "A $0.40\\ \\text{kg}$ block is attached to the lower end of a light vertical spring with $k = 40\\ \\text{N/m}$. The block is held so that the spring is at its natural length and then released from rest. There is no air resistance. Use $g = 9.8\\ \\text{m/s}^2$. What is the block's largest speed during the motion, in m/s?",
+      "answer": 0.98,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "The block oscillates about its hanging equilibrium, where the spring is stretched $\\frac{mg}{k} = \\frac{(0.40)(9.8)}{40} = 0.098\\ \\text{m}$. It is released from rest $0.098\\ \\text{m}$ above that point, so the amplitude is $A = 0.098\\ \\text{m}$. With $\\omega = \\sqrt{k/m} = \\sqrt{40/0.40} = 10\\ \\text{rad/s}$, the largest speed, at equilibrium, is $v_{\\max} = A\\omega = (0.098)(10) = 0.98\\ \\text{m/s}$. Energy agrees: falling $0.098\\ \\text{m}$ releases $mg(0.098) = 0.38416\\ \\text{J}$ of gravitational energy, the spring stores $\\frac{1}{2}(40)(0.098)^2 = 0.19208\\ \\text{J}$, and the rest is $\\frac{1}{2}(0.40)v^2 = 0.19208\\ \\text{J}$, so $v^2 = 0.9604$ and $v = 0.98\\ \\text{m/s}$. If you looked for the speed at the lowest point, $0.196\\ \\text{m}$ below the start, that is a turning point, where the speed is zero."
     }
   ]
 }

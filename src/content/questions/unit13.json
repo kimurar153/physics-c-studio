@@ -41,7 +41,12 @@
       "id": "lr-switch-opened",
       "type": "mc",
       "prompt": "A 9.0 V ideal battery, a switch, and a 3.0 Ω resistor are in series. They connect to a parallel pair: a 12 Ω resistor and an ideal inductor. The switch has been closed for a very long time. It is then opened. What is the size of the voltage across the 12 Ω resistor immediately after the switch opens?",
-      "choices": ["$0$ V", "$7.2$ V", "$9.0$ V", "$36$ V"],
+      "choices": [
+        "$0$ V",
+        "$7.2$ V",
+        "$9.0$ V",
+        "$36$ V"
+      ],
       "answer": 3,
       "explanation": "After a long time the current is steady, so $L\\,dI/dt = 0$ and the ideal inductor acts like a wire. It shorts out the 12 Ω resistor, so all the current goes through the inductor: $I_0 = \\frac{9.0\\text{ V}}{3.0\\ \\Omega} = 3.0$ A. The inductor's current cannot jump, so immediately after the switch opens it is still 3.0 A. The only path left is through the 12 Ω resistor, so $V = I_0R = (3.0\\text{ A})(12\\ \\Omega) = 36$ V. The energy comes from the inductor's field, so nothing limits this to the battery voltage. After that the current decays with $\\tau = L/R = L/(12\\ \\Omega)$.",
       "whyWrong": {
@@ -58,6 +63,276 @@
       "unit": "s",
       "tolerance": 0.02,
       "explanation": "The loop rule gives $\\frac{d^2Q}{dt^2} = -\\frac{1}{LC}Q$. Starting with full charge and no current, the solution is $Q = Q_0\\cos\\omega t$, with $\\omega = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{(0.080)(50 \\times 10^{-6})}} = \\frac{1}{2.0 \\times 10^{-3}} = 500$ rad/s. The total energy is constant, so if $U_L = 3U_C$ then $U_C$ is one quarter of the total. Since $U_C = \\frac{Q^2}{2C}$ is proportional to $\\cos^2\\omega t$, we need $\\cos^2\\omega t = \\frac{1}{4}$. The first time is when $\\cos\\omega t = \\frac{1}{2}$, so $\\omega t = \\frac{\\pi}{3}$ and $t = \\frac{\\pi/3}{500} = 2.09 \\times 10^{-3}$ s. Setting $\\cos\\omega t = \\frac{1}{4}$ instead would give $2.64 \\times 10^{-3}$ s, which forgets that energy depends on the square of the charge."
+    },
+    {
+      "id": "spinning-coil-flux-peak-emf",
+      "type": "mc",
+      "prompt": "A flat coil of $N$ turns, each of area $A$, spins at a constant angular speed $\\omega$ in a uniform magnetic field of size $B$. The axle lies in the plane of the coil and is perpendicular to the field. At the instant the plane of the coil is perpendicular to the field, so that the flux through the coil is at its largest, what is the size of the induced EMF?",
+      "choices": [
+        "$0$",
+        "$\\frac{1}{2}NBA\\omega$",
+        "$NBA\\omega$",
+        "$NBA$"
+      ],
+      "answer": 0,
+      "explanation": "Measure time from this instant, so the angle between the field and the coil's normal is $\\theta = \\omega t$. The total flux linkage is $N\\Phi_B = NBA\\cos\\omega t$, and Faraday's law gives $\\mathcal{E} = -\\frac{d}{dt}(NBA\\cos\\omega t) = NBA\\omega\\sin\\omega t$. At $t = 0$, $\\sin 0 = 0$, so the EMF is zero. The flux is at a maximum, so its rate of change is zero for an instant, like a ball at the top of its flight. The EMF reaches its largest size, $NBA\\omega$, a quarter turn later, when the plane of the coil is parallel to the field and the flux is zero but changing fastest.",
+      "whyWrong": {
+        "1": "There is no reason for half the peak here. The EMF follows $\\sin\\omega t$, which is $0$ at this instant, not $\\frac{1}{2}$.",
+        "2": "That is the largest EMF, but it happens when the flux is zero, a quarter turn later. A large flux does not mean a large EMF; the rate of change matters.",
+        "3": "$NBA$ is the flux linkage itself, in webers, not an EMF in volts. The EMF depends on how fast that flux changes."
+      }
+    },
+    {
+      "id": "magnet-pulled-down-from-ring",
+      "type": "mc",
+      "prompt": "A copper ring lies flat in a horizontal plane. Take $+z$ as straight up. A bar magnet sits on the ring's axis below the ring, with its south pole pointing up toward the ring. The magnet is pulled straight down, away from the ring. Viewed from above, what is the direction of the induced current in the ring, and what is the direction of the magnetic force that the ring exerts on the magnet?",
+      "choices": [
+        "Counterclockwise; upward ($+z$)",
+        "Counterclockwise; downward ($-z$)",
+        "Clockwise; upward ($+z$)",
+        "Clockwise; downward ($-z$)"
+      ],
+      "answer": 2,
+      "explanation": "Field lines enter a south pole, so at the ring the magnet's field points down ($-z$), toward the magnet. As the magnet moves away, that field weakens, so the downward flux through the ring shrinks. By Lenz's law the induced field inside the ring points down ($-z$) to oppose the loss. By the right-hand rule, a current that is clockwise as seen from above makes a field pointing down inside the ring. That makes the ring act like a small magnet with its north face on the bottom, facing the magnet's south pole, so they attract: the ring pulls the magnet up ($+z$), against its motion. This matches energy conservation: whoever pulls the magnet away must do work, and that work becomes heat in the ring.",
+      "whyWrong": {
+        "0": "A counterclockwise current (seen from above) makes an upward field inside the ring. That opposes the magnet's field, not the change in it. The downward flux is shrinking, so the induced field must point down.",
+        "1": "Both parts are wrong. The current direction opposes the field instead of the change, and a downward force would help the magnet leave, which would create energy from nothing.",
+        "3": "The current is right, but a clockwise ring has its north face on the bottom, facing the magnet's south pole, so it attracts the magnet upward. A force that helped the magnet move away would break energy conservation."
+      }
+    },
+    {
+      "id": "inductor-continuous-quantity",
+      "type": "mc",
+      "prompt": "A circuit has an ideal battery, some resistors, a switch, and one ideal inductor. The switch is suddenly opened or closed, and afterward the inductor still has a conducting path through resistors. Comparing the instant just after the switch moves with the instant just before, which quantity must have the same value?",
+      "choices": [
+        "The voltage across the inductor",
+        "The current in the inductor",
+        "The rate of change of the inductor's current, $dI/dt$",
+        "The current in every resistor"
+      ],
+      "answer": 1,
+      "explanation": "An inductor stores energy $U_L = \\frac{1}{2}LI^2$ and has a voltage of size $L\\,dI/dt$. If its current jumped in zero time, $dI/dt$ would be infinite, which needs an infinite voltage and infinite power. A real path with finite resistance cannot supply that, so the inductor's current is the same just before and just after the switch. Everything else may jump. For example, when a switch closes on a battery, resistor, and inductor in series, the inductor's voltage jumps from $0$ to the battery voltage while its current stays at $0$.",
+      "whyWrong": {
+        "0": "The inductor's voltage can jump. In a series LR circuit it goes from $0$ to the full battery voltage the instant the switch closes.",
+        "2": "Since $dI/dt = V_L/L$, it jumps whenever the inductor's voltage jumps, as it does when a switch closes on an LR circuit.",
+        "3": "Resistor currents can jump. A resistor in parallel with an inductor carries no current before a switch opens and can carry the inductor's whole current right after."
+      }
+    },
+    {
+      "id": "solenoid-double-turns-length",
+      "type": "mc",
+      "prompt": "Solenoid 2 has the same cross-sectional area as solenoid 1, twice as many turns, and twice the length. Both have air cores and are much longer than they are wide. What is the ratio of their inductances, $L_2/L_1$?",
+      "choices": [
+        "$\\frac{1}{2}$",
+        "$1$",
+        "$2$",
+        "$4$"
+      ],
+      "answer": 2,
+      "explanation": "For a long solenoid $L = \\frac{\\mu_0 N^2 A}{d}$. Doubling $N$ multiplies $N^2$ by 4, and doubling $d$ divides by 2, so $\\frac{L_2}{L_1} = \\frac{2^2}{2} = 2$. Another way to see it: the turns per metre $n = N/d$ is the same, so the field per ampere and the flux through each turn are the same, but there are twice as many turns linking that flux, so $L = N\\Phi_B/I$ doubles.",
+      "whyWrong": {
+        "0": "This keeps only the doubled length, which halves $L$, and drops the $N^2$. Twice as many turns linking the flux raise the inductance by a factor of 4.",
+        "1": "The same turns per metre gives the same field per ampere, but solenoid 2 has twice as many turns for that flux to pass through, so its flux linkage per ampere doubles.",
+        "3": "This counts the $N^2$ but forgets that the length doubled too. $L$ is divided by the length."
+      }
+    },
+    {
+      "id": "lc-charge-crossing-zero",
+      "type": "mc",
+      "prompt": "An ideal LC circuit, with no resistance and no battery, is oscillating. At an instant when the charge on the capacitor is passing through zero, which statement is true?",
+      "choices": [
+        "The current has its largest size, and the voltage across the inductor is zero.",
+        "The current is zero, and the voltage across the inductor has its largest size.",
+        "The current and the voltage across the inductor both have their largest sizes.",
+        "The current and the voltage across the inductor are both zero, because no energy is stored."
+      ],
+      "answer": 0,
+      "explanation": "The loop rule is $\\frac{Q}{C} + L\\frac{dI}{dt} = 0$, so the inductor's voltage has the same size as the capacitor's, $Q/C$. When $Q = 0$, the inductor's voltage is $0$, so $dI/dt = 0$ and the current is at an extreme. Energy confirms it: the total $\\frac{Q^2}{2C} + \\frac{1}{2}LI^2$ is constant, and with $Q = 0$ all of it is in the inductor, so $\\frac{1}{2}LI^2$ and the size of $I$ are as large as they get.",
+      "whyWrong": {
+        "1": "That describes the instants when the charge is largest, a quarter period away. Then all the energy is in the capacitor.",
+        "2": "The inductor's voltage equals $Q/C$ in size, so it is zero whenever the charge is. A peak in current means $dI/dt = 0$.",
+        "3": "Energy is not zero at this instant. The capacitor holds none, but the inductor holds all of it as $\\frac{1}{2}LI^2$."
+      }
+    },
+    {
+      "id": "isolated-rod-higher-end",
+      "type": "mc",
+      "prompt": "A straight metal rod lies along the $y$ axis and moves at a constant velocity in the $+x$ direction through a uniform magnetic field that points in $+z$. The rod is not connected to anything. After the charges in the rod have settled, which statement is true?",
+      "choices": [
+        "The $+y$ end is at the higher potential.",
+        "Both ends are at the same potential, because no current flows.",
+        "A steady current flows along the rod in the $-y$ direction.",
+        "The $-y$ end is at the higher potential."
+      ],
+      "answer": 3,
+      "explanation": "The magnetic force on a charge $q$ in the rod is $q\\vec{v}\\times\\vec{B}$, and $\\hat{x}\\times\\hat{z} = -\\hat{y}$. Positive charge is pushed toward the $-y$ end (free electrons are pushed toward $+y$). Charge builds up until the electric field it makes, pointing from the $-y$ end toward the $+y$ end, balances the magnetic force: $qE = qvB$. The electric field points from high potential to low, so the $-y$ end is at the higher potential, by $vB\\ell$ for a rod of length $\\ell$.",
+      "whyWrong": {
+        "0": "This uses $\\hat{z}\\times\\hat{x} = +\\hat{y}$, the cross product in the wrong order. The force on positive charge is along $\\vec{v}\\times\\vec{B} = \\hat{x}\\times\\hat{z} = -\\hat{y}$.",
+        "1": "No current flows once the charges settle, but the separated charge stays there. Its electric field must balance the magnetic force, so there is a potential difference $vB\\ell$.",
+        "2": "With no closed circuit, current flows only for a moment while charge separates. Then the electric field stops it."
+      }
+    },
+    {
+      "id": "flux-quadratic-zero-emf",
+      "type": "mc",
+      "prompt": "The magnetic flux through a single fixed loop is $\\Phi_B(t) = (0.50\\ \\text{Wb/s}^2)\\,t^2 - (2.0\\ \\text{Wb/s})\\,t$ for $t \\ge 0$. At what time is the induced EMF zero, and what is the flux at that moment?",
+      "choices": [
+        "$t = 0$; $\\Phi_B = 0$",
+        "$t = 2.0$ s; $\\Phi_B = -2.0$ Wb",
+        "$t = 4.0$ s; $\\Phi_B = 0$",
+        "$t = 2.0$ s; $\\Phi_B = 0$"
+      ],
+      "answer": 1,
+      "explanation": "Faraday's law for one loop is $\\mathcal{E} = -\\frac{d\\Phi_B}{dt} = -\\left[(1.0\\ \\text{Wb/s}^2)\\,t - 2.0\\ \\text{Wb/s}\\right]$. This is zero when $t = 2.0$ s. Then $\\Phi_B = (0.50)(2.0)^2 - (2.0)(2.0) = 2.0 - 4.0 = -2.0$ Wb. The EMF is zero where the flux reaches its minimum, not where the flux is zero.",
+      "whyWrong": {
+        "0": "The flux is zero at $t = 0$, but it is changing there: $\\mathcal{E} = -(0 - 2.0) = 2.0$ V.",
+        "2": "The flux is zero again at $t = 4.0$ s, but the EMF there is $-(4.0 - 2.0) = -2.0$ V. You also reach $t = 4.0$ s if you differentiate $0.50t^2$ as $0.50t$.",
+        "3": "The time is right, but the flux is $-2.0$ Wb then. A zero EMF means the flux is not changing, not that it is zero."
+      }
+    },
+    {
+      "id": "loop-leaving-field-region",
+      "type": "mc",
+      "prompt": "Take the page as the $xy$ plane, with $+x$ to the right, $+y$ toward the top of the page, and $+z$ out of the page. A uniform magnetic field points in $+z$ everywhere with $x < 0$ and is zero for $x > 0$. A square wire loop lies in the page and straddles the line $x = 0$. It is pulled in $+x$ at constant speed, so it is leaving the field. Seen from the $+z$ side (looking at the page), what is the direction of the induced current, and what is the direction of the net magnetic force on the loop?",
+      "choices": [
+        "Counterclockwise; $-x$",
+        "Clockwise; $-x$",
+        "Counterclockwise; $+x$",
+        "Clockwise; $+x$"
+      ],
+      "answer": 0,
+      "explanation": "The flux in $+z$ through the loop shrinks as less of the loop is in the field. By Lenz's law the induced field inside the loop points in $+z$ to oppose the loss, and by the right-hand rule that needs a counterclockwise current seen from $+z$. Only the left side and parts of the top and bottom sides are in the field. Counterclockwise, the current in the left side flows in $-y$, so its force is $I\\vec{\\ell}\\times\\vec{B} \\propto (-\\hat{y})\\times\\hat{z} = -\\hat{x}$. The parts of the top and bottom sides in the field carry opposite currents of the same length, so their forces ($+y$ and $-y$) cancel. The net force is in $-x$, against the motion, so the pull must do work, which becomes heat in the wire.",
+      "whyWrong": {
+        "1": "A clockwise current makes a $-z$ field inside the loop, which would speed up the loss of $+z$ flux. That opposes the field instead of the change.",
+        "2": "The current is right, but a force in $+x$ would speed the loop up and create energy from nothing. For the left side, $(-\\hat{y})\\times\\hat{z} = -\\hat{x}$.",
+        "3": "Both parts are wrong: the current opposes the field rather than the change, and the force would help the motion."
+      }
+    },
+    {
+      "id": "squared-field-loop-current",
+      "type": "numeric",
+      "prompt": "A square wire loop with side $a = 0.20$ m lies in the $xy$ plane with corners at $(0, 0)$, $(a, 0)$, $(a, a)$, and $(0, a)$. Its resistance is 0.20 Ω. The loop does not move. The magnetic field points in $+z$ and has size $B = k\\,x^2\\,t$, where $k = 15\\ \\text{T/(m}^2\\cdot\\text{s)}$, $x$ is in metres, and $t$ is in seconds. What is the size of the induced current, in amperes? Ignore the loop's self-inductance.",
+      "answer": 0.04,
+      "unit": "A",
+      "tolerance": 0.02,
+      "explanation": "The field depends on $x$, so split the loop into thin strips of width $dx$ and height $a$, on which $B$ is constant. The flux is $\\Phi_B = \\int_0^a k x^2 t\\,(a\\,dx) = \\frac{k t a^4}{3}$. Then $\\mathcal{E} = \\frac{d\\Phi_B}{dt} = \\frac{k a^4}{3} = \\frac{(15)(0.20)^4}{3} = \\frac{(15)(0.0016)}{3} = 0.0080$ V in size, and $I = \\frac{\\mathcal{E}}{R} = \\frac{0.0080}{0.20} = 0.040$ A. The current is steady, because the flux grows at a constant rate. Using the field at the loop's center times the area, $k(a/2)^2a^2 = ka^4/4$, would give $0.0060$ V and $0.030$ A, which is wrong because $B$ is not linear in $x$."
+    },
+    {
+      "id": "generator-normal-30-degrees",
+      "type": "numeric",
+      "prompt": "A 50 turn coil with an area of 0.040 m² per turn rotates at a constant 40 rad/s in a uniform 0.25 T magnetic field. The axle lies in the plane of the coil and is perpendicular to the field. What is the size of the induced EMF, in volts, at an instant when the normal to the coil makes a 30° angle with the field?",
+      "answer": 10,
+      "unit": "V",
+      "tolerance": 0.02,
+      "explanation": "Let $\\theta = \\omega t$ be the angle between the field and the normal. The flux linkage is $N\\Phi_B = NBA\\cos\\omega t$, so $\\mathcal{E} = -\\frac{d}{dt}(NBA\\cos\\omega t) = NBA\\omega\\sin\\omega t$. The peak is $NBA\\omega = (50)(0.25)(0.040)(40) = 20$ V. At $\\theta = 30°$, $\\mathcal{E} = (20\\text{ V})\\sin 30° = (20)(0.50) = 10$ V. Using $\\cos 30°$ would give $17.3$ V, but the cosine belongs to the flux, and the EMF is its derivative."
+    },
+    {
+      "id": "coil-flux-linkage-self-emf",
+      "type": "numeric",
+      "prompt": "A 200 turn air-core coil carries a steady 2.5 A, and its own field makes a flux of $5.0 \\times 10^{-5}$ Wb through each turn. Assume every turn has the same flux and the flux is proportional to the current. The current is then decreased at a steady 150 A/s. What is the size of the self-induced EMF, in volts?",
+      "answer": 0.6,
+      "unit": "V",
+      "tolerance": 0.02,
+      "explanation": "First find the inductance from the flux linkage: $L = \\frac{N\\Phi_B}{I} = \\frac{(200)(5.0 \\times 10^{-5})}{2.5} = \\frac{0.010}{2.5} = 4.0 \\times 10^{-3}$ H. Because the flux is proportional to the current, $L$ stays the same as the current changes. Then $\\mathcal{E}_L = L\\frac{dI}{dt} = (4.0 \\times 10^{-3})(150) = 0.60$ V in size. Leaving out the 200 turns would give $L = 2.0 \\times 10^{-5}$ H and only $3.0 \\times 10^{-3}$ V."
+    },
+    {
+      "id": "solenoid-stored-energy",
+      "type": "numeric",
+      "prompt": "An air-core solenoid is 0.25 m long, has 500 turns, and has a cross-sectional area of $4.0 \\times 10^{-4}$ m². Treat it as a long ideal solenoid. How much energy does it store, in joules, when it carries a steady 3.0 A? Use $\\mu_0 = 4\\pi \\times 10^{-7}$ T·m/A.",
+      "answer": 0.002262,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "The inductance is $L = \\frac{\\mu_0 N^2 A}{d} = \\frac{(4\\pi \\times 10^{-7})(500)^2(4.0 \\times 10^{-4})}{0.25}$. Here $(500)^2(4.0 \\times 10^{-4}) = 100$ and $100/0.25 = 400$, so $L = 400 \\times 4\\pi \\times 10^{-7} = 1.6\\pi \\times 10^{-4} = 5.03 \\times 10^{-4}$ H. The stored energy is $U_L = \\frac{1}{2}LI^2 = \\frac{1}{2}(5.03 \\times 10^{-4})(3.0)^2 = 2.26 \\times 10^{-3}$ J. Using $N$ instead of $N^2$ would give an answer 500 times too small."
+    },
+    {
+      "id": "lr-rate-at-one-amp",
+      "type": "numeric",
+      "prompt": "A 12 V ideal battery, a 4.0 Ω resistor, an ideal 0.50 H inductor, and a switch are in series. The inductor carries no current before the switch closes. At the instant the current has risen to 1.0 A, how fast is the current increasing, in A/s?",
+      "answer": 16,
+      "unit": "A/s",
+      "tolerance": 0.02,
+      "explanation": "The loop rule holds at every instant: $V_0 - IR - L\\frac{dI}{dt} = 0$, so $\\frac{dI}{dt} = \\frac{V_0 - IR}{L}$. No time is needed. At $I = 1.0$ A the resistor takes $(1.0)(4.0) = 4.0$ V, leaving $12 - 4.0 = 8.0$ V across the inductor, so $\\frac{dI}{dt} = \\frac{8.0}{0.50} = 16$ A/s. As a check, the final current is $12/4.0 = 3.0$ A, so 1.0 A is reached on the way, and the starting slope is $12/0.50 = 24$ A/s, which shrinks as the current grows."
+    },
+    {
+      "id": "lc-largest-current",
+      "type": "mc",
+      "prompt": "A 50 µF capacitor is charged to 12 V and then, at $t = 0$, connected across an ideal 80 mH inductor that carries no current. There is no resistance and nothing else in the loop. What is the largest current in the loop?",
+      "choices": [
+        "$0.0477$ A",
+        "$0.090$ A",
+        "$0.212$ A",
+        "$0.30$ A"
+      ],
+      "answer": 3,
+      "explanation": "No energy is lost, so the capacitor's starting energy all goes to the inductor when the charge passes through zero: $\\frac{1}{2}CV_0^2 = \\frac{1}{2}LI_{\\max}^2$. The capacitor holds $\\frac{1}{2}(50 \\times 10^{-6})(12)^2 = 3.6 \\times 10^{-3}$ J. So $I_{\\max} = V_0\\sqrt{\\frac{C}{L}} = 12\\sqrt{\\frac{50 \\times 10^{-6}}{0.080}} = 12\\sqrt{6.25 \\times 10^{-4}} = (12)(0.025) = 0.30$ A. Check with $I_{\\max} = \\omega Q_{\\max}$: $\\omega = \\frac{1}{\\sqrt{(0.080)(50 \\times 10^{-6})}} = 500$ rad/s and $Q_{\\max} = CV_0 = 6.0 \\times 10^{-4}$ C, so $I_{\\max} = 0.30$ A.",
+      "whyWrong": {
+        "0": "This multiplies $Q_{\\max} = 6.0 \\times 10^{-4}$ C by the frequency $f = 79.6$ Hz. The relation $I_{\\max} = \\omega Q_{\\max}$ needs the angular frequency, $\\omega = 500$ rad/s.",
+        "1": "$CV_0^2/L = 0.090$ is $I_{\\max}^2$ in A². The square root is missing.",
+        "2": "This drops the $\\frac{1}{2}$ on one side only, from $\\frac{1}{2}CV_0^2 = LI_{\\max}^2$. Both energies carry a factor of $\\frac{1}{2}$, so it cancels."
+      }
+    },
+    {
+      "id": "offset-pivot-rod-emf",
+      "type": "numeric",
+      "prompt": "A straight metal rod 0.80 m long rotates in a horizontal plane at a constant 40 rad/s about a vertical axle. The axle passes through the rod at a point 0.20 m from one end. A uniform 0.30 T magnetic field points straight up. The rod is not connected to anything. What is the size of the potential difference between the two ends of the rod, in volts?",
+      "answer": 1.92,
+      "unit": "V",
+      "tolerance": 0.02,
+      "explanation": "A piece of rod of length $dr$ at distance $r$ from the axle moves at speed $\\omega r$, perpendicular to the rod and to the field, so its EMF is $d\\mathcal{E} = B\\omega r\\,dr$. From the axle out to a distance $s$, $\\mathcal{E} = \\int_0^s B\\omega r\\,dr = \\frac{1}{2}B\\omega s^2$. The long arm is $s = 0.60$ m: $\\frac{1}{2}(0.30)(40)(0.60)^2 = (6.0)(0.36) = 2.16$ V. The short arm is $s = 0.20$ m: $(6.0)(0.04) = 0.24$ V. On both arms $\\vec{v}\\times\\vec{B}$ points the same way relative to the axle (both outward or both inward), so both ends differ from the axle point in the same sense and the two EMFs subtract: $2.16 - 0.24 = 1.92$ V. Treating the whole rod as turning about one end would give $\\frac{1}{2}(0.30)(40)(0.80)^2 = 3.84$ V, and adding the two arms would give $2.40$ V."
+    },
+    {
+      "id": "coasting-rod-stopping-distance",
+      "type": "numeric",
+      "prompt": "Two long, frictionless, horizontal rails 0.50 m apart are joined at one end by a 0.50 Ω resistor. The rails and the rod have no resistance. A uniform 0.40 T magnetic field points straight up. A 0.20 kg rod lies across the rails, perpendicular to them, and is given a speed of 3.0 m/s along the rails, away from the resistor, then released. How far does the rod travel in total before it stops? Ignore self-inductance and give the answer in metres.",
+      "answer": 7.5,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "At speed $v$ the EMF is $B\\ell v$, the current is $B\\ell v/R$, and the magnetic force against the motion is $\\frac{B^2\\ell^2 v}{R}$. Newton's second law gives $m\\frac{dv}{dt} = -\\frac{B^2\\ell^2}{R}v$. Multiply by $dt$ and use $v\\,dt = dx$: $m\\,dv = -\\frac{B^2\\ell^2}{R}\\,dx$. Integrating from $v_0$ down to $0$ gives $\\Delta x = \\frac{m v_0 R}{B^2\\ell^2}$. Here $B^2\\ell^2 = (0.40)^2(0.50)^2 = (0.16)(0.25) = 0.040$, so $\\Delta x = \\frac{(0.20)(3.0)(0.50)}{0.040} = \\frac{0.30}{0.040} = 7.5$ m. The speed decays as $e^{-t/\\tau}$ and never quite reaches zero, but the distance converges to this value. Treating the starting deceleration, $\\frac{(0.040)(3.0)}{(0.20)(0.50)} = 1.2$ m/s², as constant would give $\\frac{v_0^2}{2a} = 3.75$ m, which is too short because the drag weakens as the rod slows."
+    },
+    {
+      "id": "lr-decay-half-energy",
+      "type": "numeric",
+      "prompt": "An ideal 0.30 H inductor carries a 2.0 A current. At $t = 0$ the battery is removed so quickly that the current is not interrupted, leaving the inductor in a loop with only a 15 Ω resistor. How long after $t = 0$ does the energy stored in the inductor fall to half its starting value? Give the answer in seconds.",
+      "answer": 0.006931,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "With no battery, the loop rule is $-IR - L\\frac{dI}{dt} = 0$, so $I = I_0e^{-t/\\tau}$ with $\\tau = \\frac{L}{R} = \\frac{0.30}{15} = 0.020$ s. The energy is $U_L = \\frac{1}{2}LI^2 = \\frac{1}{2}LI_0^2e^{-2t/\\tau}$, so it decays twice as fast as the current. Setting $e^{-2t/\\tau} = \\frac{1}{2}$ gives $t = \\frac{\\tau\\ln 2}{2} = \\frac{(0.020)(0.693)}{2} = 6.93 \\times 10^{-3}$ s. The starting current of 2.0 A does not matter. Using $t = \\tau\\ln 2 = 13.9 \\times 10^{-3}$ s finds when the current halves, when the energy has dropped to a quarter."
+    },
+    {
+      "id": "solenoid-outside-induced-field",
+      "type": "numeric",
+      "prompt": "A long air-core solenoid has a radius of 5.0 cm and 2000 turns per metre. Its current increases at a steady 50 A/s. Treat it as ideal, with a uniform field inside and no magnetic field outside. Far from its ends, what is the size of the induced electric field at a distance of 10 cm from its axis, outside the solenoid? Give the answer in V/m and use $\\mu_0 = 4\\pi \\times 10^{-7}$ T·m/A.",
+      "answer": 0.0015708,
+      "unit": "V/m",
+      "tolerance": 0.02,
+      "explanation": "Inside, $B = \\mu_0 n I$, so $\\frac{dB}{dt} = \\mu_0 n \\frac{dI}{dt} = (4\\pi \\times 10^{-7})(2000)(50) = 0.04\\pi = 0.126$ T/s. By symmetry the induced electric field circles the axis with the same size all around a circle of radius $r = 0.10$ m. Faraday's law on that circle is $\\oint \\vec{E}\\cdot d\\vec{\\ell} = E(2\\pi r) = \\frac{d\\Phi_B}{dt}$ in size. The flux is only inside the solenoid's radius $R = 0.050$ m, so $\\frac{d\\Phi_B}{dt} = \\pi R^2\\frac{dB}{dt}$. Then $E = \\frac{R^2}{2r}\\frac{dB}{dt} = \\frac{(0.050)^2}{2(0.10)}(0.04\\pi) = (0.0125)(0.04\\pi) = 5.0\\pi \\times 10^{-4} = 1.57 \\times 10^{-3}$ V/m. The electric field is not zero outside even though the magnetic field is, because the changing flux inside still links the circle. Using $\\pi r^2$ for the area would give $E = \\frac{r}{2}\\frac{dB}{dt} = 6.28 \\times 10^{-3}$ V/m, which counts flux where there is none."
+    },
+    {
+      "id": "lr-parallel-branch-rise",
+      "type": "mc",
+      "prompt": "A 12 V ideal battery, a 6.0 Ω resistor, and an open switch are in series. When closed, they connect to a parallel pair: a 3.0 Ω resistor and an ideal 0.40 H inductor. The inductor carries no current before the switch closes at $t = 0$. What is the current in the inductor at $t = 0.20$ s?",
+      "choices": [
+        "$0.843$ A",
+        "$1.26$ A",
+        "$1.90$ A",
+        "$2.00$ A"
+      ],
+      "answer": 1,
+      "explanation": "Seen from the inductor, the rest of the circuit is a Thevenin source. With the battery replaced by a wire, the 6.0 Ω and 3.0 Ω resistors are in parallel: $R_{th} = \\frac{(6.0)(3.0)}{6.0 + 3.0} = 2.0\\ \\Omega$. The open-circuit voltage is the divider $V_{th} = 12 \\times \\frac{3.0}{9.0} = 4.0$ V. The loop rule $V_{th} - IR_{th} - L\\frac{dI}{dt} = 0$ has the same form as a series LR circuit, so $I = \\frac{V_{th}}{R_{th}}(1 - e^{-t/\\tau})$ with $\\frac{V_{th}}{R_{th}} = 2.0$ A and $\\tau = \\frac{L}{R_{th}} = \\frac{0.40}{2.0} = 0.20$ s. The final 2.0 A also follows directly, since after a long time the inductor shorts the 3.0 Ω resistor and $I = 12/6.0$. At $t = 0.20$ s $= \\tau$, $I = (2.0)(1 - e^{-1}) = (2.0)(0.632) = 1.26$ A.",
+      "whyWrong": {
+        "0": "This uses $12/(6.0 + 3.0) = 1.33$ A as the final current. After a long time the inductor is a wire that shorts the 3.0 Ω resistor, so the final current is $12/6.0 = 2.0$ A.",
+        "2": "This uses $\\tau = L/(6.0\\ \\Omega) = 0.0667$ s, giving $2.0(1 - e^{-3}) = 1.90$ A. The inductor sees both resistors in parallel, 2.0 Ω, so $\\tau = 0.20$ s.",
+        "3": "2.0 A is the final current, reached only after many time constants. At $t = \\tau$ the current is only 63% of the way there."
+      }
+    },
+    {
+      "id": "pickup-coil-in-solenoid",
+      "type": "numeric",
+      "prompt": "A small 30 turn coil with an area of $2.0 \\times 10^{-4}$ m² per turn sits deep inside a long air-core solenoid that has 1000 turns per metre. The plane of the small coil is perpendicular to the solenoid's axis. The solenoid's current is $I(t) = (2.0\\ \\text{A})\\sin(500\\,t)$, with $t$ in seconds. What is the largest size of the EMF induced in the small coil, in volts? Use $\\mu_0 = 4\\pi \\times 10^{-7}$ T·m/A and ignore the small coil's own current.",
+      "answer": 0.00754,
+      "unit": "V",
+      "tolerance": 0.02,
+      "explanation": "Inside the solenoid the field is uniform and along the axis: $B = \\mu_0 n I$. The small coil's normal is along the axis, so the flux through each turn is $\\Phi_B = BA = \\mu_0 n A I$, using the small coil's area. Faraday's law gives $\\mathcal{E} = -N\\mu_0 n A\\frac{dI}{dt} = -N\\mu_0 n A(2.0)(500)\\cos(500\\,t)$, so the largest size is $N\\mu_0 n A I_0\\omega$. With numbers: $\\mu_0 n = (4\\pi \\times 10^{-7})(1000) = 1.257 \\times 10^{-3}$ T/A, times $I_0\\omega = (2.0)(500) = 1000$ A/s gives $1.257$ T/s, times $A = 2.0 \\times 10^{-4}$ m² gives $2.51 \\times 10^{-4}$ Wb/s, times $N = 30$ gives $7.54 \\times 10^{-3}$ V. The EMF is largest when the solenoid current passes through zero, because that is when it changes fastest."
     }
   ]
 }

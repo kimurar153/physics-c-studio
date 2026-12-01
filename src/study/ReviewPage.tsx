@@ -1,14 +1,20 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { UNIT_QUESTIONS } from '../content/load';
+import type { Question } from '../content/parse';
 import { UNITS } from '../content/units';
 import { useProgressStore } from '../store/progressStore';
 import { missedQuestions, questionPool } from './practice';
 import { QuestionCard } from './QuestionCard';
+import { useAllQuestions } from './useContent';
 
 /** Every question you have answered wrong, to try again. */
 export default function ReviewPage() {
-  const pool = useMemo(() => questionPool(UNIT_QUESTIONS), []);
+  const all = useAllQuestions();
+  return all ? <Review byUnit={all} /> : <p className="text-sm text-slate-500">Loading questions…</p>;
+}
+
+function Review({ byUnit }: { byUnit: Map<number, Question[]> }) {
+  const pool = useMemo(() => questionPool(byUnit), [byUnit]);
   const progress = useProgressStore((s) => s.questions);
   // The list is fixed when the page opens, so a question does not vanish the moment it is solved.
   const [list] = useState(() => missedQuestions(pool, progress));

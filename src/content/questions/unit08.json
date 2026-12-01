@@ -63,6 +63,276 @@
       "unit": "m",
       "tolerance": 0.02,
       "explanation": "Cut the slab into thin sheets of thickness $dx$. Each sheet has charge per area $d\\sigma = \\beta x\\,dx$, and by Gauss's law it makes a field $\\frac{d\\sigma}{2\\varepsilon_0}$ pointing away from it on both sides, the same size at every distance. So the field at a plane depends only on how much charge per area lies on each side of it. Charge to the left pushes in the $+x$ direction and charge to the right pushes in the $-x$ direction. They cancel when the two amounts are equal: $\\int_0^x \\beta x'\\,dx' = \\int_x^d \\beta x'\\,dx'$, or $\\frac{\\beta x^2}{2} = \\frac{\\beta}{2}(d^2 - x^2)$. Then $x^2 = \\frac{d^2}{2}$ and $x = \\frac{d}{\\sqrt{2}} = \\frac{0.040}{1.414} = 0.0283\\ \\text{m}$. The value of $\\beta$ is not needed. If you found $0.020\\ \\text{m}$, you split the slab into equal thicknesses, but the half with more charge density holds more charge. If you found $0.0267\\ \\text{m}$, you used the center of charge, $\\frac{2d}{3}$. Distance does not weaken the field of a wide sheet, so it is the amount of charge on each side that must match, not its average position."
+    },
+    {
+      "id": "outside-guest-cube",
+      "type": "mc",
+      "prompt": "A point charge $+q$ sits inside an imaginary closed cube, closer to the top face than to the bottom face. A second point charge $+q$ is then placed just outside the cube, near one of its side faces. Nothing else changes. Compared with before the second charge was added, which statement is true?",
+      "choices": [
+        "The net flux out of the cube doubles to $\\frac{2q}{\\varepsilon_0}$, and the field at points on the surface changes.",
+        "The net flux out of the cube and the field at every point on the surface both stay the same.",
+        "The net flux out of the cube stays $\\frac{q}{\\varepsilon_0}$, but the field at points on the surface changes.",
+        "The net flux out of the cube becomes zero, because the outside charge's flux cancels the inside charge's flux."
+      ],
+      "answer": 2,
+      "explanation": "Gauss's law says the net flux out of a closed surface is $\\frac{q_{\\text{enc}}}{\\varepsilon_0}$. The enclosed charge is still $+q$, so the net flux stays $\\frac{q}{\\varepsilon_0}$. The outside charge's own field enters the cube through some faces and leaves through others, and its net flux through the closed cube is exactly zero. The field at each point on the surface is the vector sum of both charges' fields, so it does change, most of all on the face nearest the new charge. The flux through that one face changes too; only the total over all six faces is fixed.",
+      "whyWrong": {
+        "0": "Only charge inside the surface counts in Gauss's law. The second charge is outside, so $q_{\\text{enc}}$ is still $+q$.",
+        "1": "The flux total is unchanged, but the field is not. The field at a point is the sum of the fields of all charges, inside and outside, so adding a charge nearby changes it.",
+        "3": "The outside charge adds zero net flux; it cannot cancel the inside charge's flux. Its field lines that enter the cube also leave it, so its contribution to the total is zero, not $-\\frac{q}{\\varepsilon_0}$."
+      }
+    },
+    {
+      "id": "sheet-proton-push",
+      "type": "mc",
+      "prompt": "A proton is released from rest 2 cm from the middle of a very large, thin, flat insulating sheet that has uniform positive charge per area. Ignore gravity. How does the proton's acceleration change as it moves away from the sheet, while it is still much closer to the sheet than the sheet's width?",
+      "choices": [
+        "It stays the same size and direction.",
+        "It falls off as $\\frac{1}{r^2}$, where $r$ is the distance from the sheet.",
+        "It falls off as $\\frac{1}{r}$, where $r$ is the distance from the sheet.",
+        "It grows, because the proton speeds up."
+      ],
+      "answer": 0,
+      "explanation": "A pillbox through the sheet gives $E(2A) = \\frac{\\sigma A}{\\varepsilon_0}$, so $E = \\frac{\\sigma}{2\\varepsilon_0}$, pointing away from the sheet on each side. The distance from the sheet does not appear, so near a large sheet the field is uniform. The proton's acceleration is $a = \\frac{eE}{m} = \\frac{e\\sigma}{2\\varepsilon_0 m}$, the same size and direction (straight away from the sheet) at every point along its path. Only far from the sheet compared with its width does the field start to weaken.",
+      "whyWrong": {
+        "1": "$\\frac{1}{r^2}$ is the law for a point charge, or for anything seen from far away. Close to a wide sheet, each piece gets farther away as the proton moves out, but more of the sheet's pieces point their field almost straight out, and the two effects cancel exactly.",
+        "2": "$\\frac{1}{r}$ is the law for a long line of charge (cylindrical symmetry). A flat sheet has planar symmetry, and its field does not depend on distance.",
+        "3": "The speed grows, but acceleration depends on the force, $eE$, not on speed. The field is uniform, so the force and the acceleration stay constant."
+      }
+    },
+    {
+      "id": "shell-around-negative",
+      "type": "mc",
+      "prompt": "A thin insulating spherical shell of radius $R$ carries charge $+Q$ spread uniformly over it. A point charge $-Q$ is fixed at its center. Let $r$ be the distance from the center and $k = \\frac{1}{4\\pi\\varepsilon_0}$. Which describes the electric field?",
+      "choices": [
+        "Zero inside the shell, and $\\frac{kQ}{r^2}$ outward outside it.",
+        "Zero everywhere, because the total charge is zero.",
+        "$\\frac{kQ}{r^2}$ inward both inside and outside the shell.",
+        "$\\frac{kQ}{r^2}$ inward inside the shell ($r < R$), and zero outside it ($r > R$)."
+      ],
+      "answer": 3,
+      "explanation": "The charge is spherically symmetric, so use a Gaussian sphere of radius $r$ centered on the shell, where $\\oint \\vec{E}\\cdot d\\vec{A} = E(4\\pi r^2)$. For $r < R$ the sphere encloses only the center charge, $q_{\\text{enc}} = -Q$, so $E = \\frac{-Q}{4\\pi\\varepsilon_0 r^2} = -\\frac{kQ}{r^2}$: size $\\frac{kQ}{r^2}$, pointing inward. For $r > R$ it encloses $-Q + Q = 0$, so $E(4\\pi r^2) = 0$ and $E = 0$. Here zero flux does mean zero field, because symmetry makes $E$ the same at every point of the sphere.",
+      "whyWrong": {
+        "0": "This is the field of the shell alone. It leaves out the $-Q$ at the center, which is inside every Gaussian sphere and sets the field inside the shell.",
+        "1": "The total charge is zero, so the field outside is zero. But a Gaussian sphere inside the shell encloses only the $-Q$, so the field there is not zero.",
+        "2": "Outside the shell a Gaussian sphere encloses both charges, a total of zero. With spherical symmetry that makes the field zero there."
+      }
+    },
+    {
+      "id": "cylinder-two-radii",
+      "type": "mc",
+      "prompt": "A very long solid insulating cylinder of radius $R$ has uniform charge per volume $\\rho$. Far from its ends, what is the ratio $\\frac{E(R/2)}{E(2R)}$ of the field strength at distance $\\frac{R}{2}$ from the axis to the field strength at distance $2R$ from the axis?",
+      "choices": [
+        "2",
+        "1",
+        "4",
+        "$\\frac{1}{2}$"
+      ],
+      "answer": 1,
+      "explanation": "Use a Gaussian cylinder of radius $r$ and length $\\ell$ on the same axis. The flat ends have no flux, so $\\oint \\vec{E}\\cdot d\\vec{A} = E(2\\pi r\\ell)$. Inside ($r < R$): $q_{\\text{enc}} = \\rho\\pi r^2\\ell$, so $E = \\frac{\\rho r}{2\\varepsilon_0}$, and at $r = \\frac{R}{2}$ this is $\\frac{\\rho R}{4\\varepsilon_0}$. Outside ($r > R$): $q_{\\text{enc}} = \\rho\\pi R^2\\ell$, so $E = \\frac{\\rho R^2}{2\\varepsilon_0 r}$, and at $r = 2R$ this is $\\frac{\\rho R}{4\\varepsilon_0}$. The ratio is $\\frac{\\rho R/(4\\varepsilon_0)}{\\rho R/(4\\varepsilon_0)} = 1$. Inside, the field rises in proportion to $r$; outside, it falls as $\\frac{1}{r}$, so half the radius inside matches twice the radius outside.",
+      "whyWrong": {
+        "0": "This uses the sphere's outside law, $\\frac{1}{r^2}$, which gives $\\frac{E(R)}{4}$ at $2R$. A long cylinder has cylindrical symmetry, and its outside field falls as $\\frac{1}{r}$.",
+        "2": "This counts the whole cylinder's charge at $r = \\frac{R}{2}$. A Gaussian cylinder of radius $\\frac{R}{2}$ encloses only one quarter of the charge per length, $\\rho\\pi\\frac{R^2}{4}$.",
+        "3": "This has the inside field growing as $r^2$, which would give $\\frac{E(R)}{4}$ at $\\frac{R}{2}$. The enclosed charge grows as $r^2$, but dividing by the side area $2\\pi r\\ell$ leaves $E$ proportional to $r$."
+      }
+    },
+    {
+      "id": "dome-flux",
+      "type": "mc",
+      "prompt": "An imaginary closed surface is a hemisphere of radius $R$: a curved dome on top of a flat circular base. It sits in a uniform electric field of strength $E$ that points straight up, perpendicular to the base. There is no charge anywhere inside the surface. What is the electric flux outward through the curved dome alone?",
+      "choices": [
+        "$2\\pi R^2 E$",
+        "0",
+        "$-\\pi R^2 E$",
+        "$\\pi R^2 E$"
+      ],
+      "answer": 3,
+      "explanation": "The surface is closed and holds no charge, so by Gauss's law the net outward flux is zero: $\\Phi_{\\text{dome}} + \\Phi_{\\text{base}} = 0$. The base is flat with area $\\pi R^2$, and its outward normal points down while the field points up, so $\\theta = 180^\\circ$ and $\\Phi_{\\text{base}} = E(\\pi R^2)\\cos 180^\\circ = -\\pi R^2 E$. So $\\Phi_{\\text{dome}} = +\\pi R^2 E$. Every field line that enters through the base leaves through the dome, and the dome's tilted patches each pass less than $E\\,dA$.",
+      "whyWrong": {
+        "0": "This multiplies $E$ by the dome's area, $2\\pi R^2$, as if the field crossed every patch head on. Most of the dome is tilted, so each patch passes only $E\\,dA\\cos\\theta$.",
+        "1": "Zero is the net flux through the whole closed surface. The dome alone has positive flux, which the base's negative flux cancels.",
+        "2": "This is the flux through the base, where the field goes in. On the dome the field goes out, so its flux is positive."
+      }
+    },
+    {
+      "id": "matching-field-outside",
+      "type": "mc",
+      "prompt": "A solid insulating sphere of radius $R$ has charge spread uniformly through its volume, and there are no other charges. The field strength at distance $\\frac{R}{2}$ from the center is $E_1$. At what distance from the center, outside the sphere, is the field strength also $E_1$?",
+      "choices": [
+        "$\\sqrt{2}\\,R$",
+        "$2R$",
+        "$\\frac{3}{2}R$",
+        "There is no such point, because the field outside is always stronger than the field inside."
+      ],
+      "answer": 0,
+      "explanation": "Let $E_s = \\frac{kQ}{R^2}$ be the field at the surface. Inside, a Gaussian sphere of radius $r$ encloses $Q\\frac{r^3}{R^3}$, so $E = \\frac{kQr}{R^3} = E_s\\frac{r}{R}$, and at $\\frac{R}{2}$ this gives $E_1 = \\frac{E_s}{2}$. Outside, $E = \\frac{kQ}{r^2} = E_s\\frac{R^2}{r^2}$. Setting $E_s\\frac{R^2}{r^2} = \\frac{E_s}{2}$ gives $r^2 = 2R^2$, so $r = \\sqrt{2}\\,R \\approx 1.41R$.",
+      "whyWrong": {
+        "1": "This has the field outside falling as $\\frac{1}{r}$, which is the law for a long cylinder. A sphere's outside field falls as $\\frac{1}{r^2}$, so it halves at $\\sqrt{2}\\,R$, not $2R$.",
+        "2": "This assumes the field is symmetric about the surface, the same at $\\frac{R}{2}$ inside as at $\\frac{R}{2}$ outside. The field rises linearly inside but falls as $\\frac{1}{r^2}$ outside, so the two sides are not mirror images.",
+        "3": "The field is strongest at the surface and falls off on both sides of it. Outside it drops from $E_s$ toward zero, so it passes through $\\frac{E_s}{2}$ at some distance."
+      }
+    },
+    {
+      "id": "right-angle-trio",
+      "type": "numeric",
+      "prompt": "Three point charges are fixed in the $xy$ plane: $q_1 = +4.0\\ \\text{nC}$ at the origin, $q_2 = -3.0\\ \\text{nC}$ at $(0.30\\ \\text{m}, 0)$, and $q_3 = +2.0\\ \\text{nC}$ at $(0, 0.40\\ \\text{m})$. Find the magnitude of the net electric force on $q_1$, in N. Use $k = 8.99 \\times 10^9\\ \\text{N·m}^2/\\text{C}^2$.",
+      "answer": 1.28e-06,
+      "unit": "N",
+      "tolerance": 0.02,
+      "explanation": "Find each force from absolute values, then choose its direction. $q_2$ attracts $q_1$, so its force points $+x$: $F_{12} = \\frac{(8.99 \\times 10^9)(4.0 \\times 10^{-9})(3.0 \\times 10^{-9})}{(0.30)^2} = \\frac{1.079 \\times 10^{-7}}{0.090} = 1.199 \\times 10^{-6}\\ \\text{N}$. $q_3$ repels $q_1$, so its force points $-y$: $F_{13} = \\frac{(8.99 \\times 10^9)(4.0 \\times 10^{-9})(2.0 \\times 10^{-9})}{(0.40)^2} = \\frac{7.19 \\times 10^{-8}}{0.16} = 4.495 \\times 10^{-7}\\ \\text{N}$. The two are perpendicular, so $F = \\sqrt{(1.199 \\times 10^{-6})^2 + (4.495 \\times 10^{-7})^2} = \\sqrt{1.437 \\times 10^{-12} + 2.021 \\times 10^{-13}} = \\sqrt{1.639 \\times 10^{-12}} = 1.28 \\times 10^{-6}\\ \\text{N}$, pointing $\\tan^{-1}\\frac{0.4495}{1.199} = 20.6^\\circ$ below the $+x$ axis. If you found $1.65 \\times 10^{-6}\\ \\text{N}$, you added the sizes, but the forces are perpendicular and must be added as vectors."
+    },
+    {
+      "id": "zero-field-partner",
+      "type": "mc",
+      "prompt": "A point charge of $+9.0\\ \\text{nC}$ is fixed at the origin. A second point charge $q$ is fixed at $x = 0.50\\ \\text{m}$ on the $x$ axis. There are no other charges. The net electric field at $x = 1.50\\ \\text{m}$ is zero. What is $q$?",
+      "choices": [
+        "$+4.0\\ \\text{nC}$",
+        "$-6.0\\ \\text{nC}$",
+        "$-4.0\\ \\text{nC}$",
+        "$-1.0\\ \\text{nC}$"
+      ],
+      "answer": 2,
+      "explanation": "At $x = 1.50\\ \\text{m}$ the $+9.0\\ \\text{nC}$ charge is 1.50 m away and its field points $+x$ (away from it), with size $\\frac{k(9.0\\ \\text{nC})}{(1.50\\ \\text{m})^2} = \\frac{k(4.0\\ \\text{nC})}{(1.00\\ \\text{m})^2}$, since $\\frac{9.0}{2.25} = 4.0$. The charge $q$ is $1.50 - 0.50 = 1.00\\ \\text{m}$ away, so its field has size $\\frac{k\\lvert q \\rvert}{(1.00\\ \\text{m})^2}$. For the sum to be zero, $q$'s field must point $-x$, back toward $q$, so $q$ is negative, and $\\lvert q \\rvert = 4.0\\ \\text{nC}$. So $q = -4.0\\ \\text{nC}$.",
+      "whyWrong": {
+        "0": "A positive $q$ to the left of the point would push its field in $+x$, the same way as the $+9.0\\ \\text{nC}$ charge. The fields would add, not cancel.",
+        "1": "This uses $\\frac{1}{r}$, giving $9.0 \\times \\frac{1.00}{1.50} = 6.0$. Point charge fields fall as $\\frac{1}{r^2}$, so the ratio of distances must be squared.",
+        "3": "This uses 0.50 m, the spacing between the charges, as $q$'s distance from the point: $9.0 \\times \\frac{(0.50)^2}{(1.50)^2} = 1.0$. The point is 1.00 m from $q$."
+      }
+    },
+    {
+      "id": "proton-braking-field",
+      "type": "numeric",
+      "prompt": "A proton moving at $2.0 \\times 10^5\\ \\text{m/s}$ enters a region of uniform electric field that points opposite to its velocity. It slows steadily and comes to rest after traveling 0.10 m in the field. Ignore gravity. Use $m_p = 1.67 \\times 10^{-27}\\ \\text{kg}$ and $e = 1.60 \\times 10^{-19}\\ \\text{C}$. Find the field strength, in N/C.",
+      "answer": 2090,
+      "unit": "N/C",
+      "tolerance": 0.02,
+      "explanation": "The field is uniform, so the force $eE$ and the acceleration are constant. From $v^2 = v_0^2 - 2ad$ with $v = 0$: $a = \\frac{v_0^2}{2d} = \\frac{(2.0 \\times 10^5)^2}{2(0.10)} = \\frac{4.0 \\times 10^{10}}{0.20} = 2.0 \\times 10^{11}\\ \\text{m/s}^2$. Newton's second law gives $eE = m_p a$, so $E = \\frac{m_p a}{e} = \\frac{(1.67 \\times 10^{-27})(2.0 \\times 10^{11})}{1.60 \\times 10^{-19}} = \\frac{3.34 \\times 10^{-16}}{1.60 \\times 10^{-19}} = 2.09 \\times 10^3\\ \\text{N/C}$. The work-energy theorem gives the same thing: $eEd = \\frac{1}{2}m_p v_0^2$. The proton is positive, so the force is along the field, which points backward and slows it. If you found $4.18 \\times 10^3\\ \\text{N/C}$, you left out the 2 in $2ad$."
+    },
+    {
+      "id": "ring-and-core",
+      "type": "numeric",
+      "prompt": "A thin ring of radius 0.30 m carries $+5.0\\ \\text{nC}$ spread uniformly around it. A negative point charge is fixed at the ring's center. There are no other charges. On the ring's axis, 0.40 m from the center, the net electric field is zero. Find the magnitude of the center charge, in C.",
+      "answer": 2.56e-09,
+      "unit": "C",
+      "tolerance": 0.02,
+      "explanation": "Every piece $dq$ of the ring is the same distance from the point, $r = \\sqrt{(0.30)^2 + (0.40)^2} = 0.50\\ \\text{m}$. The components perpendicular to the axis cancel in pairs from opposite sides, and each piece's axial component is $\\frac{k\\,dq}{r^2}\\cdot\\frac{x}{r}$, so the ring's field is $E_{\\text{ring}} = \\frac{kQx}{r^3} = \\frac{k(5.0 \\times 10^{-9})(0.40)}{(0.50)^3} = k(1.6 \\times 10^{-8})$, pointing away from the ring along the axis. The negative center charge pulls back toward the center with $\\frac{k\\lvert q \\rvert}{x^2} = \\frac{k\\lvert q \\rvert}{0.16}$. Setting the two equal, $\\lvert q \\rvert = 0.16 \\times 1.6 \\times 10^{-8} = 2.56 \\times 10^{-9}\\ \\text{C}$. The value of $k$ cancels. If you found $5.0\\ \\text{nC}$, you treated the ring as a point charge at its center, but its pieces are 0.50 m away and pull at a slant."
+    },
+    {
+      "id": "graded-field-cube",
+      "type": "numeric",
+      "prompt": "In a region of space the electric field is $\\vec{E} = bx^2\\,\\hat{x}$, with $b = 5.0 \\times 10^3\\ \\text{N/(C·m}^2)$. An imaginary cube with edges 0.20 m long has two faces in the planes $x = 0.10\\ \\text{m}$ and $x = 0.30\\ \\text{m}$, and its other four faces are parallel to the $x$ axis. Find the net charge inside the cube, in C. Use $\\varepsilon_0 = 8.85 \\times 10^{-12}\\ \\text{C}^2/(\\text{N·m}^2)$.",
+      "answer": 1.42e-10,
+      "unit": "C",
+      "tolerance": 0.02,
+      "explanation": "The field has only an $x$ component, so it lies along the four faces parallel to the $x$ axis and they have no flux. On each of the other two faces $x$ is constant, so the field is uniform there and each face has area $(0.20)^2 = 0.040\\ \\text{m}^2$. Face at $x = 0.30\\ \\text{m}$ (outward normal $+\\hat{x}$): $\\Phi = b(0.30)^2(0.040) = (5.0 \\times 10^3)(0.090)(0.040) = 18\\ \\text{N·m}^2/\\text{C}$. Face at $x = 0.10\\ \\text{m}$ (outward normal $-\\hat{x}$): $\\Phi = -b(0.10)^2(0.040) = -(5.0 \\times 10^3)(0.010)(0.040) = -2.0\\ \\text{N·m}^2/\\text{C}$. Net flux $= 16\\ \\text{N·m}^2/\\text{C}$. Gauss's law gives $q_{\\text{enc}} = \\varepsilon_0\\Phi = (8.85 \\times 10^{-12})(16) = 1.42 \\times 10^{-10}\\ \\text{C}$. If you found $1.77 \\times 10^{-10}\\ \\text{C}$, you added the two faces' flux; on the left face the field points into the cube, so that flux is negative."
+    },
+    {
+      "id": "thick-shell-midway",
+      "type": "numeric",
+      "prompt": "A thick insulating spherical shell has inner radius 0.10 m and outer radius 0.20 m. The material between those radii has uniform charge per volume $\\rho = 8.85 \\times 10^{-7}\\ \\text{C/m}^3$, the hollow center is empty, and there are no other charges. Find the electric field strength 0.15 m from the center, in N/C. Use $\\varepsilon_0 = 8.85 \\times 10^{-12}\\ \\text{C}^2/(\\text{N·m}^2)$.",
+      "answer": 3520,
+      "unit": "N/C",
+      "tolerance": 0.02,
+      "explanation": "The charge is spherically symmetric, so a Gaussian sphere of radius $r = 0.15\\ \\text{m}$ gives $E(4\\pi r^2) = \\frac{q_{\\text{enc}}}{\\varepsilon_0}$. It encloses only the charged material between $a = 0.10\\ \\text{m}$ and $r$: $q_{\\text{enc}} = \\rho\\cdot\\frac{4}{3}\\pi(r^3 - a^3)$. So $E = \\frac{\\rho(r^3 - a^3)}{3\\varepsilon_0 r^2}$. With $\\frac{\\rho}{\\varepsilon_0} = \\frac{8.85 \\times 10^{-7}}{8.85 \\times 10^{-12}} = 1.0 \\times 10^5\\ \\text{N/(C·m)}$, $r^3 - a^3 = 0.003375 - 0.001 = 0.002375\\ \\text{m}^3$ and $3r^2 = 0.0675\\ \\text{m}^2$: $E = (1.0 \\times 10^5)\\frac{0.002375}{0.0675} = 3.52 \\times 10^3\\ \\text{N/C}$, pointing outward. If you found $5.0 \\times 10^3\\ \\text{N/C}$, you used $\\frac{\\rho r}{3\\varepsilon_0}$, the solid sphere result, which counts charge in the empty center."
+    },
+    {
+      "id": "sheet-and-charge-balance",
+      "type": "numeric",
+      "prompt": "A very large, thin insulating sheet lies in the plane $x = 0$ with uniform charge per area $\\sigma = +8.85 \\times 10^{-9}\\ \\text{C/m}^2$. A point charge of $+2.0\\ \\text{nC}$ is fixed on the $x$ axis at $x = 0.50\\ \\text{m}$. The sheet's charge stays uniform, and the region is far from the sheet's edges. At one point on the $x$ axis, between the sheet and the point charge, the net electric field is zero. How far is that point from the point charge, in m? Use $\\varepsilon_0 = 8.85 \\times 10^{-12}\\ \\text{C}^2/(\\text{N·m}^2)$.",
+      "answer": 0.19,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Between the sheet and the charge, the sheet's field points $+x$ (away from the sheet) with size $\\frac{\\sigma}{2\\varepsilon_0} = \\frac{8.85 \\times 10^{-9}}{2(8.85 \\times 10^{-12})} = 500\\ \\text{N/C}$ at every distance. The point charge's field points $-x$ (away from it) with size $\\frac{Q}{4\\pi\\varepsilon_0 s^2}$, where $s$ is the distance from the charge. They cancel when $\\frac{Q}{4\\pi\\varepsilon_0 s^2} = 500$, so $s^2 = \\frac{Q}{4\\pi\\varepsilon_0(500)} = \\frac{2.0 \\times 10^{-9}}{(1.112 \\times 10^{-10})(500)} = \\frac{2.0 \\times 10^{-9}}{5.561 \\times 10^{-8}} = 0.03597\\ \\text{m}^2$ and $s = 0.190\\ \\text{m}$. That point is $0.50 - 0.19 = 0.31\\ \\text{m}$ from the sheet, so it is between them as required. If you found 0.134 m, you used $\\frac{\\sigma}{\\varepsilon_0}$ for the sheet; a thin sheet's field is $\\frac{\\sigma}{2\\varepsilon_0}$ on each side."
+    },
+    {
+      "id": "tapered-sphere-peak",
+      "type": "numeric",
+      "prompt": "An insulating sphere of radius $R = 0.12\\ \\text{m}$ has a charge per volume that falls linearly from the center to the surface: $\\rho(r) = \\rho_0\\left(1 - \\frac{r}{R}\\right)$ for $r \\le R$, where $\\rho_0$ is a positive constant. There are no other charges. At what distance from the center is the electric field strongest, in m?",
+      "answer": 0.08,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "The charge is spherically symmetric, so for a Gaussian sphere of radius $r \\le R$, $E(4\\pi r^2) = \\frac{q_{\\text{enc}}}{\\varepsilon_0}$. Shells of thickness $dr'$ have volume $4\\pi r'^2\\,dr'$, so $q_{\\text{enc}} = \\int_0^r \\rho_0\\left(1 - \\frac{r'}{R}\\right)4\\pi r'^2\\,dr' = 4\\pi\\rho_0\\left(\\frac{r^3}{3} - \\frac{r^4}{4R}\\right)$. Then $E(r) = \\frac{\\rho_0}{\\varepsilon_0}\\left(\\frac{r}{3} - \\frac{r^2}{4R}\\right)$ inside. Setting $\\frac{dE}{dr} = \\frac{\\rho_0}{\\varepsilon_0}\\left(\\frac{1}{3} - \\frac{r}{2R}\\right) = 0$ gives $r = \\frac{2R}{3} = \\frac{2(0.12)}{3} = 0.080\\ \\text{m}$. There $E = \\frac{\\rho_0}{\\varepsilon_0}\\left(\\frac{2R}{9} - \\frac{R}{9}\\right) = \\frac{\\rho_0 R}{9\\varepsilon_0}$, which beats the surface value $E(R) = \\frac{\\rho_0 R}{12\\varepsilon_0}$, and outside the field only falls as $\\frac{1}{r^2}$, so this is the overall maximum. If you answered 0.12 m, you assumed the field always peaks at the surface; that is true for uniform $\\rho$, but here the outer layers hold too little charge to keep $E$ rising."
+    },
+    {
+      "id": "graded-cylinder-outside",
+      "type": "numeric",
+      "prompt": "A very long solid insulating cylinder of radius $R = 0.050\\ \\text{m}$ has charge per volume $\\rho(r) = \\alpha r$, where $r$ is the distance from its axis and $\\alpha = 4.0 \\times 10^{-6}\\ \\text{C/m}^4$. There are no other charges. Find the electric field strength 0.10 m from the axis, far from the ends, in N/C. Use $\\varepsilon_0 = 8.85 \\times 10^{-12}\\ \\text{C}^2/(\\text{N·m}^2)$.",
+      "answer": 188,
+      "unit": "N/C",
+      "tolerance": 0.02,
+      "explanation": "Use a Gaussian cylinder of radius $r = 0.10\\ \\text{m}$ and length $\\ell$ on the same axis: $E(2\\pi r\\ell) = \\frac{q_{\\text{enc}}}{\\varepsilon_0}$. The density varies, so add thin cylindrical shells of volume $2\\pi r'\\ell\\,dr'$: $q_{\\text{enc}} = \\int_0^R \\alpha r'(2\\pi r'\\ell)\\,dr' = \\frac{2\\pi\\alpha\\ell R^3}{3}$, since all the charge is inside $r = 0.10\\ \\text{m}$. Then $E = \\frac{\\alpha R^3}{3\\varepsilon_0 r} = \\frac{(4.0 \\times 10^{-6})(0.050)^3}{3(8.85 \\times 10^{-12})(0.10)} = \\frac{(4.0 \\times 10^{-6})(1.25 \\times 10^{-4})}{2.655 \\times 10^{-12}} = \\frac{5.0 \\times 10^{-10}}{2.655 \\times 10^{-12}} = 188\\ \\text{N/C}$, pointing away from the axis. If you found 283 N/C, you used $q_{\\text{enc}} = \\rho(R)\\cdot\\pi R^2\\ell$, as if the whole cylinder had its surface density; the density is smaller nearer the axis."
+    },
+    {
+      "id": "annulus-axis-field",
+      "type": "numeric",
+      "prompt": "A thin flat annulus (a disk with a concentric circular hole) has inner radius 0.25 m and outer radius 0.80 m. It carries uniform charge per area $\\sigma = 8.85 \\times 10^{-8}\\ \\text{C/m}^2$, and there are no other charges. Find the electric field strength on its axis, 0.60 m from its center, in N/C. Use $\\varepsilon_0 = 8.85 \\times 10^{-12}\\ \\text{C}^2/(\\text{N·m}^2)$.",
+      "answer": 1615,
+      "unit": "N/C",
+      "tolerance": 0.02,
+      "explanation": "Cut the annulus into thin rings of radius $s$ and width $ds$, each with charge $dq = \\sigma(2\\pi s)\\,ds$. On the axis at distance $x$, a ring's sideways components cancel and its axial field is $dE = \\frac{k\\,dq\\,x}{(x^2 + s^2)^{3/2}}$. Integrate from $a = 0.25\\ \\text{m}$ to $b = 0.80\\ \\text{m}$: $E = 2\\pi k\\sigma x\\int_a^b \\frac{s\\,ds}{(x^2 + s^2)^{3/2}} = 2\\pi k\\sigma x\\left[\\frac{1}{\\sqrt{x^2 + a^2}} - \\frac{1}{\\sqrt{x^2 + b^2}}\\right] = \\frac{\\sigma x}{2\\varepsilon_0}\\left[\\frac{1}{\\sqrt{x^2 + a^2}} - \\frac{1}{\\sqrt{x^2 + b^2}}\\right]$. With $x = 0.60\\ \\text{m}$: $\\sqrt{0.36 + 0.0625} = 0.65\\ \\text{m}$ and $\\sqrt{0.36 + 0.64} = 1.00\\ \\text{m}$. Also $\\frac{\\sigma}{2\\varepsilon_0} = \\frac{8.85 \\times 10^{-8}}{2(8.85 \\times 10^{-12})} = 5000\\ \\text{N/C}$. So $E = 5000\\left(\\frac{0.60}{0.65} - \\frac{0.60}{1.00}\\right) = 5000(0.9231 - 0.6000) = 5000(0.3231) = 1.62 \\times 10^3\\ \\text{N/C}$, pointing away from the annulus along the axis."
+    },
+    {
+      "id": "inverse-r-sphere",
+      "type": "mc",
+      "prompt": "An insulating sphere of radius $R$ has charge per volume $\\rho(r) = \\frac{A}{r}$ for $r \\le R$, where $r$ is the distance from the center and $A$ is a positive constant (in $\\text{C/m}^2$). There are no other charges. What is the electric field strength at a distance $r$ inside the sphere?",
+      "choices": [
+        "$\\frac{A}{2\\varepsilon_0}$, the same at every $r$ inside",
+        "$\\frac{A}{3\\varepsilon_0}$, the same at every $r$ inside",
+        "$\\frac{AR}{2\\varepsilon_0 r}$, growing toward the center",
+        "$\\frac{A}{2\\varepsilon_0}\\cdot\\frac{r}{R}$, growing from zero at the center"
+      ],
+      "answer": 0,
+      "explanation": "The charge is spherically symmetric, so a Gaussian sphere of radius $r$ gives $E(4\\pi r^2) = \\frac{q_{\\text{enc}}}{\\varepsilon_0}$. Adding thin shells of volume $4\\pi r'^2\\,dr'$: $q_{\\text{enc}} = \\int_0^r \\frac{A}{r'}4\\pi r'^2\\,dr' = 4\\pi A\\int_0^r r'\\,dr' = 2\\pi A r^2$. Then $E = \\frac{2\\pi A r^2}{4\\pi\\varepsilon_0 r^2} = \\frac{A}{2\\varepsilon_0}$. The enclosed charge grows as $r^2$, exactly as fast as the area of the Gaussian sphere, so the field is the same everywhere inside. Outside it falls as $\\frac{1}{r^2}$: $E = \\frac{AR^2}{2\\varepsilon_0 r^2}$.",
+      "whyWrong": {
+        "1": "This multiplies the density at radius $r$ by the whole volume, $\\frac{A}{r}\\cdot\\frac{4}{3}\\pi r^3$. The density is larger closer in, so you must integrate shell by shell, which gives $2\\pi A r^2$ instead of $\\frac{4}{3}\\pi A r^2$.",
+        "2": "A density that falls as $\\frac{1}{r}$ does not make a field that falls as $\\frac{1}{r}$. Gauss's law ties the field to the total charge enclosed, which goes to zero at the center.",
+        "3": "This is how a uniform sphere behaves. Here more of the charge is packed near the center, and the enclosed charge grows as $r^2$, not $r^3$, so the field does not start from zero."
+      }
+    },
+    {
+      "id": "quarter-flux-disk",
+      "type": "numeric",
+      "prompt": "A point charge $q$ sits 0.30 m from the center of an imaginary flat disk, on the line through the disk's center perpendicular to it. What disk radius makes the electric flux through the disk exactly one quarter of the charge's total flux $\\frac{q}{\\varepsilon_0}$? Answer in m.",
+      "answer": 0.52,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Let $x = 0.30\\ \\text{m}$. Cut the disk into rings of radius $s$ and area $dA = 2\\pi s\\,ds$. A ring is $\\sqrt{x^2 + s^2}$ from the charge, and the field makes an angle with the disk's normal whose cosine is $\\frac{x}{\\sqrt{x^2 + s^2}}$. So $\\Phi = \\int_0^R \\frac{kq}{x^2 + s^2}\\cdot\\frac{x}{\\sqrt{x^2 + s^2}}\\,2\\pi s\\,ds = 2\\pi kqx\\left[\\frac{1}{x} - \\frac{1}{\\sqrt{x^2 + R^2}}\\right] = \\frac{q}{2\\varepsilon_0}\\left(1 - \\frac{x}{\\sqrt{x^2 + R^2}}\\right)$. Setting this equal to $\\frac{q}{4\\varepsilon_0}$ gives $1 - \\frac{x}{\\sqrt{x^2 + R^2}} = \\frac{1}{2}$, so $\\sqrt{x^2 + R^2} = 2x$ and $R = \\sqrt{3}\\,x = (1.732)(0.30) = 0.520\\ \\text{m}$. Check: an infinitely large disk gets $\\frac{q}{2\\varepsilon_0}$, half the total, because half the field lines go the other way. The value of $q$ is not needed."
+    },
+    {
+      "id": "rod-end-direction",
+      "type": "mc",
+      "prompt": "A thin rod with uniform positive charge lies on the $x$ axis from $x = 0$ to $x = 0.40\\ \\text{m}$. Point P is at $(0, 0.30\\ \\text{m})$, directly above the rod's left end. There are no other charges. The field at P points up and to the left. What angle does it make with the $+y$ direction?",
+      "choices": [
+        "$53.1^\\circ$",
+        "$0^\\circ$",
+        "$33.7^\\circ$",
+        "$26.6^\\circ$"
+      ],
+      "answer": 3,
+      "explanation": "Let $a = 0.30\\ \\text{m}$, $L = 0.40\\ \\text{m}$, and $\\lambda$ the charge per length. A piece at $x$ is $r = \\sqrt{x^2 + a^2}$ from P, and the vector from it to P is $(-x, a)$. So $E_x = -k\\lambda\\int_0^L \\frac{x\\,dx}{(x^2 + a^2)^{3/2}} = -k\\lambda\\left[\\frac{1}{a} - \\frac{1}{\\sqrt{L^2 + a^2}}\\right] = -k\\lambda\\left(\\frac{1}{0.30\\ \\text{m}} - \\frac{1}{0.50\\ \\text{m}}\\right) = -k\\lambda\\,(1.333\\ \\text{m}^{-1})$, and $E_y = k\\lambda a\\int_0^L \\frac{dx}{(x^2 + a^2)^{3/2}} = \\frac{k\\lambda}{a}\\cdot\\frac{L}{\\sqrt{L^2 + a^2}} = \\frac{k\\lambda}{0.30\\ \\text{m}}(0.80) = k\\lambda\\,(2.667\\ \\text{m}^{-1})$. The angle from $+y$ is $\\tan^{-1}\\frac{\\lvert E_x \\rvert}{E_y} = \\tan^{-1}\\frac{1.333}{2.667} = \\tan^{-1}(0.5) = 26.6^\\circ$. The rod spans $53.1^\\circ$ as seen from P, and the field points straight away from the rod along the line that bisects that angle.",
+      "whyWrong": {
+        "0": "$53.1^\\circ$ is the angle the whole rod spans as seen from P, $\\tan^{-1}\\frac{0.40}{0.30}$. The field from a straight rod points along half of that angle.",
+        "1": "Straight up would need the horizontal components to cancel, as they do on a rod's perpendicular bisector. Here all the charge is to the right of P, so every piece pushes P to the left.",
+        "2": "This treats the rod as a point charge at its center, $(0.20, 0)$, giving $\\tan^{-1}\\frac{0.20}{0.30}$. The near pieces push almost straight up and are closer, so they count more, and the field tilts less than that."
+      }
+    },
+    {
+      "id": "split-ring-center",
+      "type": "mc",
+      "prompt": "A thin ring of radius $R$ is split by a vertical diameter into two halves. The left half carries $+Q$ and the right half carries $-Q$, each spread uniformly along its half. There are no other charges. Let $k = \\frac{1}{4\\pi\\varepsilon_0}$. What is the electric field at the center of the ring?",
+      "choices": [
+        "Zero",
+        "$\\frac{4kQ}{\\pi R^2}$, pointing right",
+        "$\\frac{2kQ}{\\pi R^2}$, pointing right",
+        "$\\frac{4kQ}{\\pi R^2}$, pointing left"
+      ],
+      "answer": 1,
+      "explanation": "Each half has charge per length $\\lambda = \\frac{Q}{\\pi R}$. For the left half, measure the angle $\\phi$ of a piece from the horizontal axis, from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$. A piece has $dq = \\lambda R\\,d\\phi$ and is a distance $R$ from the center, so $dE = \\frac{k\\lambda R\\,d\\phi}{R^2} = \\frac{k\\lambda}{R}\\,d\\phi$. Pieces above and below the axis cancel vertically, and the horizontal parts add: $E_{\\text{half}} = \\frac{k\\lambda}{R}\\int_{-\\pi/2}^{\\pi/2}\\cos\\phi\\,d\\phi = \\frac{2k\\lambda}{R} = \\frac{2kQ}{\\pi R^2}$. The positive left half pushes the field at the center away from itself, to the right. The negative right half pulls the field toward itself, also to the right, with the same size. So $E = 2 \\times \\frac{2kQ}{\\pi R^2} = \\frac{4kQ}{\\pi R^2}$, pointing right.",
+      "whyWrong": {
+        "0": "Zero would be right for a ring with the same sign all the way around, where opposite pieces cancel. Here opposite pieces have opposite signs, so their fields at the center point the same way and add.",
+        "2": "This is the field of one half alone. The other half, with the opposite charge on the opposite side, makes an equal field in the same direction.",
+        "3": "The field points away from positive charge and toward negative charge. The positive half is on the left and the negative half is on the right, so both push the field to the right."
+      }
     }
   ]
 }

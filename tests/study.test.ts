@@ -137,7 +137,7 @@ describe('progress', () => {
     getItem = (k: string) => this.data.get(k) ?? null;
     setItem = (k: string, v: string) => void this.data.set(k, v);
   }
-  const empty = { questions: {}, visited: [] };
+  const empty = { questions: {}, frqs: {}, visited: [] };
 
   beforeEach(() => useProgressStore.getState().reset());
 
@@ -156,7 +156,7 @@ describe('progress', () => {
 
   it('saves and restores, and ignores bad or hostile data', () => {
     const st = new Fake();
-    const data = { questions: { '8:a': { attempts: 3, solved: true, firstTry: false } }, visited: [8] };
+    const data = { questions: { '8:a': { attempts: 3, solved: true, firstTry: false } }, frqs: { 'frq:8:x': { best: 7, total: 12 } }, visited: [8] };
     expect(saveProgress(st, data)).toBe(true);
     expect(loadProgress(st)).toEqual(data);
     st.setItem(PROGRESS_KEY, '{not json');

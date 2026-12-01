@@ -1,16 +1,19 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router';
-import { progressId, UNIT_CONTENT, UNIT_QUESTIONS } from '../content/load';
+import { progressId } from '../content/load-ids';
 import { COURSE_NAME, UNITS, type Course } from '../content/units';
 import { unitScore, useProgressStore } from '../store/progressStore';
 import { accuracyByUnit, fmtRate, missedQuestions, questionPool } from './practice';
+import { useAllQuestions } from './useContent';
 
 /** Unit list for all 13 units, in College Board order, with progress. */
 export default function StudyPage() {
   const questions = useProgressStore((s) => s.questions);
   const visited = useProgressStore((s) => s.visited);
   const saveOk = useProgressStore((s) => s.saveOk);
-  const pool = useMemo(() => questionPool(UNIT_QUESTIONS), []);
+  // Every unit is written; the questions load in the background for the scores.
+  const all = useAllQuestions();
+  const pool = useMemo(() => questionPool(all ?? new Map()), [all]);
   const acc = accuracyByUnit(pool, questions);
   const unsolvedMisses = missedQuestions(pool, questions).filter((m) => !m.solved).length;
 
@@ -65,8 +68,8 @@ export default function StudyPage() {
           <h2 className="text-lg font-semibold">{COURSE_NAME[course]}</h2>
           <ul className="grid gap-2 sm:grid-cols-2">
             {UNITS.filter((u) => u.course === course).map((u) => {
-              const ready = UNIT_CONTENT.has(u.unit);
-              const qs = UNIT_QUESTIONS.get(u.unit) ?? [];
+              const ready = all ? all.has(u.unit) : true;
+              const qs = all?.get(u.unit) ?? [];
               const score = unitScore(
                 questions,
                 qs.map((q) => progressId(u.unit, q.id)),

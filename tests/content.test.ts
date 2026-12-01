@@ -11,8 +11,8 @@ import {
 import { UNITS } from '../src/content/units';
 import { contentProblems } from '../src/study/markdown';
 
-/** PLANNING.md: 5 original questions per unit. */
-const QUESTIONS_PER_UNIT = 5;
+/** 25 original questions per unit (5 when the units were first written, 20 more added later). */
+const QUESTIONS_PER_UNIT = 25;
 
 describe('content files (rule from PLANNING.md Testing and verification)', () => {
   it('lists all 13 units in College Board order: Mechanics 1-7, E&M 8-13', () => {
@@ -57,7 +57,7 @@ describe('content files (rule from PLANNING.md Testing and verification)', () =>
     }
   });
 
-  it('every written unit has a question file with exactly 5 questions, and no question file is orphaned', () => {
+  it('every written unit has a question file with exactly 25 questions, and no question file is orphaned', () => {
     const numbers = new Set([...UNIT_CONTENT.keys(), ...UNIT_QUESTIONS.keys()]);
     for (const n of numbers) {
       expect(UNIT_CONTENT.has(n), `unit ${n} notes`).toBe(true);

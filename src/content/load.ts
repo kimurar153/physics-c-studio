@@ -1,14 +1,17 @@
-// Loads every unit and question file at build time. No React here.
+// Loads every unit, question, and FRQ file at once. No React here. The tests use this; the app
+// loads content one unit at a time through library.ts, so it never bundles everything together.
 //
 // Files named `_something` are format references (templates). They are checked by the content
 // test but not shown in the unit list. The template preview page loads them on purpose.
 // Question files are read as text, so one file with invalid JSON is reported by name instead of
 // breaking the build for every unit.
 
+import { parseFrqText, type Frq } from './frq';
 import { parseQuestionText, parseUnit, type Question, type UnitContent } from './parse';
 
 const unitFiles = import.meta.glob('./units/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const questionFiles = import.meta.glob('./questions/*.json', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const frqFiles = import.meta.glob('./frq/*.json', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 export interface ContentFile<T> {
   path: string;
@@ -41,6 +44,10 @@ export const ALL_QUESTION_FILES: ContentFile<Question[]>[] = Object.entries(ques
   loadFile(path, parseQuestionText(text), 'json', (f) => f.questions),
 );
 
+export const ALL_FRQ_FILES: ContentFile<Frq[]>[] = Object.entries(frqFiles).map(([path, text]) =>
+  loadFile(path, parseFrqText(text), 'json', (f) => f.frqs),
+);
+
 const byUnit = <T,>(files: ContentFile<T>[]): Map<number, T> => {
   const m = new Map<number, T>();
   for (const f of files) if (!f.template && f.unit !== null && f.value) m.set(f.unit, f.value);
@@ -51,10 +58,12 @@ const byUnit = <T,>(files: ContentFile<T>[]): Map<number, T> => {
 export const UNIT_CONTENT = byUnit(ALL_UNIT_FILES);
 /** Practice questions by unit number. */
 export const UNIT_QUESTIONS = byUnit(ALL_QUESTION_FILES);
+/** Free response questions by unit number. */
+export const UNIT_FRQS = byUnit(ALL_FRQ_FILES);
 
 /** The format reference files, for the template preview page. */
 export const TEMPLATE_UNIT = ALL_UNIT_FILES.find((f) => f.template)?.value ?? null;
 export const TEMPLATE_QUESTIONS = ALL_QUESTION_FILES.find((f) => f.template)?.value ?? null;
+export const TEMPLATE_FRQS = ALL_FRQ_FILES.find((f) => f.template)?.value ?? null;
 
-/** Stable id for progress: unit number plus the question's own id. Template ids start "template:". */
-export const progressId = (unit: number | 'template', questionId: string) => `${unit}:${questionId}`;
+export { progressId } from './load-ids';

@@ -16,9 +16,10 @@ describe('question pool', () => {
     ]);
   });
 
-  it('holds all 13 units and 65 questions, with no template', () => {
+  it('holds all 13 units and 325 questions, with no template', () => {
     const pool = questionPool(UNIT_QUESTIONS);
-    expect(pool).toHaveLength(65);
+    expect(pool).toHaveLength(325);
+    expect(new Set(pool.map((p) => p.pid)).size).toBe(325);
     expect(new Set(pool.map((p) => p.unit)).size).toBe(13);
     expect(pool.some((p) => p.pid.startsWith('template'))).toBe(false);
   });
@@ -34,9 +35,9 @@ describe('mixed quizzes', () => {
   });
 
   it('use only the chosen units, never repeat a question, and stop when the units run out', () => {
-    const quiz = buildQuiz(pool, [1, 7], 20, 7);
-    expect(quiz).toHaveLength(10);
-    expect(new Set(quiz.map((p) => p.pid)).size).toBe(10);
+    const quiz = buildQuiz(pool, [1, 7], 60, 7);
+    expect(quiz).toHaveLength(50);
+    expect(new Set(quiz.map((p) => p.pid)).size).toBe(50);
     expect(quiz.every((p) => p.unit === 1 || p.unit === 7)).toBe(true);
     expect(buildQuiz(pool, [], 5, 1)).toEqual([]);
   });
@@ -48,11 +49,11 @@ describe('mixed quizzes', () => {
   });
 
   it('put questions not solved yet first', () => {
-    // Unit 8 with 3 of its 5 solved: a 2-question quiz holds exactly the 2 unsolved ones.
+    // Unit 8 with all but 2 of its questions solved: a 2-question quiz holds exactly the 2 unsolved ones.
     const unit8 = pool.filter((p) => p.unit === 8).map((p) => p.pid);
-    const solved = new Set(unit8.slice(0, 3));
+    const solved = new Set(unit8.slice(0, unit8.length - 2));
     for (const seed of [1, 2, 3, 4, 5]) {
-      expect(new Set(buildQuiz(pool, [8], 2, seed, solved).map((p) => p.pid))).toEqual(new Set(unit8.slice(3)));
+      expect(new Set(buildQuiz(pool, [8], 2, seed, solved).map((p) => p.pid))).toEqual(new Set(unit8.slice(-2)));
     }
   });
 

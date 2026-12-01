@@ -72,6 +72,276 @@
         "2": "This is the net work on the box, which equals its change in kinetic energy. The question asks for the person's work alone, and gravity did $-98\\ \\text{J}$ that the person had to make up.",
         "3": "This subtracts the kinetic energy instead of adding it. The person must supply both the 98 J of potential energy and the 10 J of kinetic energy."
       }
+    },
+    {
+      "id": "comet-outbound-work",
+      "type": "mc",
+      "prompt": "A comet follows an elliptical orbit around the Sun. Treat the Sun as fixed and ignore every force on the comet except the Sun's gravity. As the comet travels from its closest point to the Sun out to its farthest point, what can you say about the work done on it by the Sun's gravity?",
+      "choices": [
+        "It is zero, because gravity is always perpendicular to the comet's velocity",
+        "It is negative, and it equals the comet's change in kinetic energy",
+        "It is positive, because gravity always pulls the comet toward the Sun",
+        "It is zero, because gravity is a conservative force"
+      ],
+      "answer": 1,
+      "explanation": "On the outbound half of the orbit the comet's distance from the Sun grows, so its velocity has a component pointing away from the Sun. Gravity points toward the Sun, so the angle between the force and each small displacement is more than $90^\\circ$, and every bit of work $\\vec{F}\\cdot d\\vec{r}$ is negative. The energy view agrees: $W = -\\Delta U = -(U_{\\text{far}} - U_{\\text{near}})$, and since $U_G = -\\frac{GMm}{r}$ is less negative at the larger distance, $\\Delta U > 0$ and $W < 0$. Gravity is the only force doing work, so by the work-energy theorem this negative work equals $\\Delta K$: the comet slows down on its way out.",
+      "whyWrong": {
+        "0": "Gravity is perpendicular to the velocity only in a circular orbit. On an ellipse the distance changes, so the velocity has a component along the line to the Sun except at the closest and farthest points.",
+        "2": "The direction of the force alone does not set the sign of the work. What matters is the angle between the force and the displacement. Moving outward, the comet moves partly against the inward pull, so the work is negative.",
+        "3": "A conservative force does zero work around a closed path, back to the starting point. This trip goes from one point to a different point, farther from the Sun, so the work is $-\\Delta U$, which is not zero."
+      }
+    },
+    {
+      "id": "slope-gives-force",
+      "type": "mc",
+      "prompt": "A particle moves along the $x$ axis, and the only force on it is conservative. At $x = 3.0\\ \\text{m}$ its potential energy is $U = 5.0\\ \\text{J}$, and the slope of the potential energy curve there is $\\frac{dU}{dx} = -2.0\\ \\text{J/m}$. What is the force on the particle at that point?",
+      "choices": [
+        "$2.0\\ \\text{N}$ in the $-x$ direction",
+        "$5.0\\ \\text{N}$ in the $-x$ direction",
+        "$5.0\\ \\text{N}$ in the $+x$ direction",
+        "$2.0\\ \\text{N}$ in the $+x$ direction"
+      ],
+      "answer": 3,
+      "explanation": "A conservative force is the negative slope of its potential energy: $F_x = -\\frac{dU}{dx} = -(-2.0\\ \\text{J/m}) = +2.0\\ \\text{N}$. Note that 1 J/m is 1 N. The force points in the $+x$ direction, which is downhill on the $U(x)$ curve: $U$ falls as $x$ increases, and the force always points toward lower $U$. The value $U = 5.0\\ \\text{J}$ does not enter, because adding a constant to $U$ changes its value but not its slope or the force.",
+      "whyWrong": {
+        "0": "This drops the minus sign in $F_x = -\\frac{dU}{dx}$. The force points toward lower potential energy, and here $U$ gets lower as $x$ increases, so the force is in $+x$.",
+        "1": "This uses the value of $U$ instead of its slope. The force depends only on how fast $U$ changes with position. Shifting the zero of $U$ would change 5.0 J to anything without changing the force.",
+        "2": "The direction is right, but the size comes from the value of $U$, not its slope. The size of the force is $\\left\\vert \\frac{dU}{dx} \\right\\vert = 2.0\\ \\text{N}$."
+      }
+    },
+    {
+      "id": "spring-second-stretch",
+      "type": "mc",
+      "prompt": "Slowly stretching an ideal spring from its natural length by a distance $d$ takes work $W$. How much additional work does it take to slowly stretch the same spring from a stretch of $d$ to a stretch of $2d$?",
+      "choices": [
+        "$W$",
+        "$2W$",
+        "$3W$",
+        "$4W$"
+      ],
+      "answer": 2,
+      "explanation": "Pulled slowly, the hand's force balances the spring force $kx$, which grows with the stretch, so the work is $\\int kx\\,dx$. From 0 to $d$: $W = \\int_0^d kx\\,dx = \\frac{1}{2}kd^2$. From $d$ to $2d$: $\\int_d^{2d} kx\\,dx = \\frac{1}{2}k(2d)^2 - \\frac{1}{2}kd^2 = \\frac{1}{2}k(4d^2 - d^2) = 3\\left(\\frac{1}{2}kd^2\\right) = 3W$. On a force against stretch graph, the first part is a triangle and the second part is a trapezoid three times its area, because the force is larger the whole time.",
+      "whyWrong": {
+        "0": "This treats the force as the same in both parts. The spring force grows with the stretch, so the second $d$ takes more force at every point and more work.",
+        "1": "Doubling the force at the end does not double the work. The work is the area under the force graph, and from $d$ to $2d$ that area is three times the first triangle.",
+        "3": "$4W$ is the total work from the natural length to $2d$, which is $\\frac{1}{2}k(2d)^2$. The question asks only for the extra work after the first $W$ was done, which is $4W - W = 3W$."
+      }
+    },
+    {
+      "id": "two-tracks-two-masses",
+      "type": "mc",
+      "prompt": "Block A, of mass $m$, slides down a steep straight ramp. Block B, of mass $2m$, slides down a gently curving track. Both surfaces are frictionless, air resistance is negligible, and both blocks start from rest and drop the same vertical height $h$. Which statement is true when they reach the bottom?",
+      "choices": [
+        "They have the same speed, and B has twice the kinetic energy of A",
+        "A is faster, because its ramp is steeper",
+        "B is faster, because it is heavier",
+        "They have the same kinetic energy, so A is faster"
+      ],
+      "answer": 0,
+      "explanation": "On a frictionless surface the normal force is perpendicular to the motion at every point, so it does no work, whatever the track's shape. Only gravity does work, and gravity's work depends only on the vertical drop: $W = mgh$. By the work-energy theorem, $\\frac{1}{2}mv^2 = mgh$, so $v = \\sqrt{2gh}$ for each block. The mass cancels and the path does not matter, so the speeds are equal. Kinetic energy does depend on mass: $K_A = mgh$ and $K_B = (2m)gh = 2mgh$, twice as much. The shape of each track can change how long the trip takes, but not the speed at the bottom.",
+      "whyWrong": {
+        "1": "A steeper ramp gives a larger acceleration but over a shorter path. The speed at the bottom depends only on the height dropped, $v = \\sqrt{2gh}$, not on the slope.",
+        "2": "Gravity's pull on B is twice as large, but B also has twice the mass to speed up. In $\\frac{1}{2}mv^2 = mgh$ the mass cancels, so both reach the same speed.",
+        "3": "Gravity does twice as much work on B ($2mgh$ against $mgh$), so B has twice the kinetic energy, not the same. With equal speeds, the heavier block carries more energy."
+      }
+    },
+    {
+      "id": "winch-twice-as-fast",
+      "type": "mc",
+      "prompt": "A winch pulls a cart up a frictionless incline with a cable parallel to the incline, from the bottom to the top, at a steady speed $v$ the whole way (ignore the brief speeding up and slowing down at the ends). The same cart is then pulled up the same incline at a steady speed $2v$. Compared with the first run, in the second run the work done by the cable and the power it delivers are:",
+      "choices": [
+        "work doubled, power doubled",
+        "work doubled, power the same",
+        "work the same, power the same",
+        "work the same, power doubled"
+      ],
+      "answer": 3,
+      "explanation": "At steady speed the net force on the cart is zero, so the cable tension balances gravity's component along the incline: $T = mg\\sin\\theta$ in both runs. The cable does work $W = TL = mg\\sin\\theta\\,L = mgh$, where $L$ is the incline's length and $h$ its height, so the work is the same in both runs; it all becomes gravitational potential energy. The power is $P = \\vec{T}\\cdot\\vec{v} = Tv$, with the same tension and twice the speed, so the power doubles. Check: the same work done in half the time, $P = \\frac{W}{\\Delta t}$, is twice the power.",
+      "whyWrong": {
+        "0": "The faster run does not need a larger force, because at steady speed the tension just balances $mg\\sin\\theta$. The same force over the same distance does the same work.",
+        "1": "This swaps the two. The work is fixed by the force and the distance, which are the same. Power is how fast that work is done, and the faster run does it in half the time.",
+        "2": "The work is the same, but power is work per time. The second run finishes in half the time, so $P = Tv$ doubles."
+      }
+    },
+    {
+      "id": "dot-product-work",
+      "type": "mc",
+      "prompt": "A constant force $\\vec{F} = (3.0\\,\\hat{i} + 4.0\\,\\hat{j})\\ \\text{N}$ acts on a puck while the puck moves in a straight line through the displacement $\\Delta\\vec{r} = (2.0\\,\\hat{i} - 1.0\\,\\hat{j})\\ \\text{m}$. How much work does this force do on the puck?",
+      "choices": [
+        "$2.0\\ \\text{J}$",
+        "$10\\ \\text{J}$",
+        "$11.2\\ \\text{J}$",
+        "$6.0\\ \\text{J}$"
+      ],
+      "answer": 0,
+      "explanation": "For a constant force on a straight path, $W = \\vec{F}\\cdot\\Delta\\vec{r} = F_x\\Delta x + F_y\\Delta y = (3.0)(2.0) + (4.0)(-1.0) = 6.0 - 4.0 = 2.0\\ \\text{J}$. The $x$ part of the force does $+6.0\\ \\text{J}$ because it points along the $x$ motion. The $y$ part does $-4.0\\ \\text{J}$ because it points in $+y$ while the puck moves in $-y$. Only the part of the force along the displacement does work.",
+      "whyWrong": {
+        "1": "This adds $6.0$ and $4.0$, ignoring that $\\Delta y$ is negative. The $y$ component of the force opposes the $y$ motion, so its work is $-4.0\\ \\text{J}$.",
+        "2": "This multiplies the sizes, $\\vert\\vec{F}\\vert\\,\\vert\\Delta\\vec{r}\\vert = (5.0)(2.24) = 11.2\\ \\text{J}$, which assumes the force points along the displacement. It does not, so you need the dot product (or the cosine of the angle between them).",
+        "3": "This keeps only the $x$ terms. The $y$ component of the force also acts along part of the motion, and it does $-4.0\\ \\text{J}$."
+      }
+    },
+    {
+      "id": "piecewise-force-cart",
+      "type": "numeric",
+      "prompt": "A 1.5 kg cart moves in the $+x$ direction on a straight, level, frictionless track, and at $x = 0$ its speed is 3.0 m/s. A horizontal force in the $+x$ direction acts on it. The size of the force rises linearly from 0 at $x = 0$ to 6.0 N at $x = 2.0\\ \\text{m}$, stays at 6.0 N until $x = 5.0\\ \\text{m}$, then falls linearly to 0 at $x = 6.0\\ \\text{m}$. What is the cart's speed at $x = 6.0\\ \\text{m}$, in m/s?",
+      "answer": 6.71,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "The work is the area under the force against position graph, in three pieces. From 0 to 2.0 m (a triangle): $\\frac{1}{2}(2.0)(6.0) = 6.0\\ \\text{J}$. From 2.0 m to 5.0 m (a rectangle): $(3.0)(6.0) = 18\\ \\text{J}$. From 5.0 m to 6.0 m (a triangle): $\\frac{1}{2}(1.0)(6.0) = 3.0\\ \\text{J}$. Total $W = 27\\ \\text{J}$. Gravity and the normal force are perpendicular to the level track and do no work. The starting kinetic energy is $K_i = \\frac{1}{2}(1.5)(3.0)^2 = 6.75\\ \\text{J}$. By the work-energy theorem, $K_f = K_i + W = 6.75 + 27 = 33.75\\ \\text{J}$, so $v_f = \\sqrt{\\frac{2K_f}{m}} = \\sqrt{\\frac{2(33.75)}{1.5}} = \\sqrt{45} = 6.71\\ \\text{m/s}$. If you found 6.00 m/s, you left out the starting kinetic energy; if you found 9.00 m/s, you added the speed from the work, 6.00 m/s, to the starting 3.0 m/s, but energies add, not speeds."
+    },
+    {
+      "id": "round-trip-incline",
+      "type": "numeric",
+      "prompt": "A block is launched up a straight incline that rises at $30^\\circ$ above horizontal, starting at the bottom with a speed of 6.0 m/s along the incline. The coefficient of kinetic friction between the block and the incline is 0.20. The block slides up, stops for an instant, and then slides back down to the bottom. What is its speed when it gets back to the bottom, in m/s? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "answer": 4.18,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "The normal force is $mg\\cos30^\\circ$, so kinetic friction has size $\\mu_k mg\\cos30^\\circ$ and opposes the motion both ways. Going up, gravity and friction both do negative work over a distance $d$ along the incline: $-\\frac{1}{2}mv_0^2 = -mgd\\sin30^\\circ - \\mu_k mgd\\cos30^\\circ$, so $d = \\frac{v_0^2}{2g(\\sin30^\\circ + \\mu_k\\cos30^\\circ)} = \\frac{36}{2(9.8)(0.500 + 0.20 \\times 0.866)} = \\frac{36}{19.6 \\times 0.6732} = \\frac{36}{13.195} = 2.728\\ \\text{m}$. Coming down the same distance, gravity does positive work and friction negative work: $\\frac{1}{2}mv^2 = mgd(\\sin30^\\circ - \\mu_k\\cos30^\\circ)$, so $v^2 = 2(9.8)(2.728)(0.500 - 0.1732) = 53.48 \\times 0.3268 = 17.48$, and $v = 4.18\\ \\text{m/s}$. The mass cancels. As a check, $v = v_0\\sqrt{\\frac{0.3268}{0.6732}} = 6.0 \\times 0.6967 = 4.18\\ \\text{m/s}$. Friction removed energy on both legs, so the block returns slower than it left. If you found 6.0 m/s, you left out friction."
+    },
+    {
+      "id": "max-speed-in-well",
+      "type": "numeric",
+      "prompt": "A 0.50 kg particle moves along the positive $x$ axis, and the only force on it is conservative, with potential energy $U(x) = \\frac{A}{x} + Bx$ for $x > 0$, where $A = 6.0\\ \\text{J·m}$ and $B = 1.5\\ \\text{J/m}$. The particle is released from rest at $x = 1.0\\ \\text{m}$. What is the greatest speed it reaches, in m/s?",
+      "answer": 2.45,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "Mechanical energy is conserved, so the particle is fastest where $U$ is smallest. The total energy is $E = U(1.0) = \\frac{6.0}{1.0} + 1.5(1.0) = 7.5\\ \\text{J}$. The particle stays where $U \\le E$: solving $\\frac{6.0}{x} + 1.5x = 7.5$ gives $1.5x^2 - 7.5x + 6.0 = 0$, or $x^2 - 5x + 4 = 0$, so it moves between the turning points $x = 1.0\\ \\text{m}$ and $x = 4.0\\ \\text{m}$. The minimum of $U$ is where $\\frac{dU}{dx} = -\\frac{A}{x^2} + B = 0$, so $x = \\sqrt{\\frac{A}{B}} = \\sqrt{\\frac{6.0}{1.5}} = 2.0\\ \\text{m}$, which lies between the turning points. There $U = \\frac{6.0}{2.0} + 1.5(2.0) = 6.0\\ \\text{J}$, so $K_{\\max} = 7.5 - 6.0 = 1.5\\ \\text{J}$ and $v_{\\max} = \\sqrt{\\frac{2(1.5)}{0.50}} = \\sqrt{6.0} = 2.45\\ \\text{m/s}$. The force there is zero, which is why the speed stops growing at that point."
+    },
+    {
+      "id": "elevator-average-power",
+      "type": "numeric",
+      "prompt": "An 800 kg elevator car starts from rest and rises 12 m in 8.0 s, reaching an upward speed of 4.0 m/s at the end of that time. Its motion is not uniform during the trip. The only forces on it are gravity and the pull of the motor's cable; ignore friction and the cable's mass. What average power does the cable deliver to the car over the 8.0 s, in W? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "answer": 12560,
+      "unit": "W",
+      "tolerance": 0.02,
+      "explanation": "The work-energy theorem gives $W_{\\text{cable}} + W_{\\text{gravity}} = \\Delta K$. Gravity does $W_{\\text{gravity}} = -mgh = -(800)(9.8)(12) = -94{,}080\\ \\text{J}$. The kinetic energy gained is $\\Delta K = \\frac{1}{2}(800)(4.0)^2 - 0 = 6400\\ \\text{J}$. So $W_{\\text{cable}} = 6400 + 94{,}080 = 100{,}480\\ \\text{J}$. The details of the motion do not matter, only the start and end states. The average power is $P_{\\text{avg}} = \\frac{W}{\\Delta t} = \\frac{100{,}480\\ \\text{J}}{8.0\\ \\text{s}} = 12{,}560\\ \\text{W} \\approx 1.26 \\times 10^4\\ \\text{W}$. If you found 11,760 W, you counted only the potential energy and left out the 6400 J of kinetic energy the car gained."
+    },
+    {
+      "id": "gravity-power-projectile",
+      "type": "numeric",
+      "prompt": "A 0.20 kg ball is launched from the ground with a velocity of 9.0 m/s horizontally and 12.0 m/s upward. Air resistance is negligible. What power does gravity deliver to the ball 0.50 s after launch, in W? Include the sign. Use $g = 9.8\\ \\text{m/s}^2$.",
+      "answer": -13.9,
+      "unit": "W",
+      "tolerance": 0.02,
+      "explanation": "The power a force delivers is $P = \\vec{F}\\cdot\\vec{v}$. Gravity is $\\vec{F} = -mg\\,\\hat{j}$, so only the vertical velocity matters: $P = -mg\\,v_y$. The horizontal velocity stays 9.0 m/s and is perpendicular to gravity, so it contributes nothing. At $t = 0.50\\ \\text{s}$, $v_y = 12.0 - (9.8)(0.50) = 12.0 - 4.9 = 7.1\\ \\text{m/s}$, still upward. So $P = -(0.20)(9.8)(7.1) = -1.96 \\times 7.1 = -13.9\\ \\text{W}$. The sign is negative because the ball is still rising against gravity, which is taking kinetic energy away at 13.9 J/s. If you used the full speed $\\sqrt{9.0^2 + 7.1^2} = 11.5\\ \\text{m/s}$, you got $-22.5\\ \\text{W}$, but the dot product keeps only the velocity component along the force."
+    },
+    {
+      "id": "lowered-onto-spring",
+      "type": "mc",
+      "prompt": "A 2.0 kg block is attached to the lower end of a vertical ideal spring ($k = 196\\ \\text{N/m}$) that starts at its natural length. A hand supports the block and lowers it slowly until the block hangs at rest at its equilibrium position, then lets go; the block stays at rest. How much work did the hand do on the block? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "choices": [
+        "$-1.96\\ \\text{J}$",
+        "$-0.98\\ \\text{J}$",
+        "$0$",
+        "$+0.98\\ \\text{J}$"
+      ],
+      "answer": 1,
+      "explanation": "At equilibrium the spring force balances gravity: $kd = mg$, so the stretch is $d = \\frac{mg}{k} = \\frac{(2.0)(9.8)}{196} = 0.10\\ \\text{m}$. The block starts and ends at rest, so the net work is $\\Delta K = 0$: $W_{\\text{hand}} + W_{\\text{gravity}} + W_{\\text{spring}} = 0$. Gravity does $W_{\\text{gravity}} = mgd = (2.0)(9.8)(0.10) = +1.96\\ \\text{J}$. The spring does $W_{\\text{spring}} = -\\frac{1}{2}kd^2 = -\\frac{1}{2}(196)(0.10)^2 = -0.98\\ \\text{J}$. So $W_{\\text{hand}} = -1.96 + 0.98 = -0.98\\ \\text{J}$. The hand pushes up while the block moves down, so its work is negative. Of the 1.96 J of gravitational potential energy released, half is stored in the spring and the other half is taken by the hand.",
+      "whyWrong": {
+        "0": "This assumes the hand removes all the gravitational potential energy lost. Half of it, $\\frac{1}{2}kd^2 = 0.98\\ \\text{J}$, ends up stored in the spring, so the hand only has to take the other half.",
+        "2": "The hand does push on the block as it moves down, so it does work. If the hand did nothing, the block would fall freely, overshoot the equilibrium point, and oscillate.",
+        "3": "This has the size right but the sign wrong. The hand's force points up while the block moves down, so its work is negative."
+      }
+    },
+    {
+      "id": "ramping-power-cart",
+      "type": "numeric",
+      "prompt": "A motor drives a 3.0 kg cart that starts from rest on a level, frictionless track. The power the motor delivers to the cart grows with time as $P(t) = ct$, where $c = 6.0\\ \\text{W/s}$, and all of it goes into the cart's kinetic energy. What is the cart's speed at $t = 4.0\\ \\text{s}$, in m/s?",
+      "answer": 5.66,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "Power is the rate of doing work, $P = \\frac{dW}{dt}$, so the work is the integral of power over time: $W = \\int_0^{4.0} ct\\,dt = \\frac{1}{2}ct^2\\Big|_0^{4.0} = \\frac{1}{2}(6.0)(4.0)^2 = 48\\ \\text{J}$. All of it becomes kinetic energy, so $\\frac{1}{2}mv^2 = 48\\ \\text{J}$ and $v = \\sqrt{\\frac{2(48)}{3.0}} = \\sqrt{32} = 5.66\\ \\text{m/s}$. If you found 8.0 m/s, you multiplied the final power, $P(4.0) = 24\\ \\text{W}$, by the whole 4.0 s, which gives 96 J and treats the power as if it had been 24 W from the start."
+    },
+    {
+      "id": "fall-from-one-radius",
+      "type": "mc",
+      "prompt": "A probe is released from rest at a height $R$ above the surface of an airless planet of mass $M$ and radius $R$, so it starts a distance $2R$ from the planet's center. Only the planet's gravity acts on it, and the planet stays fixed. What is the probe's speed just before it hits the surface?",
+      "choices": [
+        "$\\sqrt{\\frac{2GM}{R}}$",
+        "$\\sqrt{\\frac{3GM}{R}}$",
+        "$\\sqrt{\\frac{GM}{R}}$",
+        "$\\sqrt{\\frac{GM}{2R}}$"
+      ],
+      "answer": 2,
+      "explanation": "Gravity weakens with distance, so over a drop of one radius $mgh$ does not apply; use $U_G = -\\frac{GMm}{r}$. Mechanical energy is conserved: $0 + \\left(-\\frac{GMm}{2R}\\right) = \\frac{1}{2}mv^2 + \\left(-\\frac{GMm}{R}\\right)$. So $\\frac{1}{2}mv^2 = \\frac{GMm}{R} - \\frac{GMm}{2R} = \\frac{GMm}{2R}$, and $v^2 = \\frac{GM}{R}$, giving $v = \\sqrt{\\frac{GM}{R}}$. The probe's mass cancels.",
+      "whyWrong": {
+        "0": "This uses the surface value of gravity, $g = \\frac{GM}{R^2}$, as if it stayed that strong all the way up, giving $v^2 = 2gR = \\frac{2GM}{R}$. Gravity is four times weaker at $2R$, so the real work is less. This is also the speed of a probe falling all the way from infinitely far away.",
+        "1": "This adds $\\frac{GM}{R}$ and $\\frac{GM}{2R}$ instead of subtracting, a sign slip with the negative potential energies. The probe gains only the difference between $-\\frac{GMm}{2R}$ and $-\\frac{GMm}{R}$.",
+        "3": "This uses gravity at the starting point, $\\frac{GM}{(2R)^2} = \\frac{GM}{4R^2}$, as if it stayed that weak, giving $v^2 = 2\\left(\\frac{GM}{4R^2}\\right)R = \\frac{GM}{2R}$. Gravity gets stronger as the probe falls, so the true speed is larger."
+      }
+    },
+    {
+      "id": "spring-friction-max-speed",
+      "type": "numeric",
+      "prompt": "A 1.0 kg block on a level floor is attached to a horizontal ideal spring ($k = 200\\ \\text{N/m}$). The block is pulled out so the spring is stretched 0.10 m, then released from rest, and it starts to slide back. The coefficient of kinetic friction between the block and the floor is 0.50. What is the block's greatest speed as it moves back toward the spring's natural length, in m/s? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "answer": 1.07,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "Let $x$ be the stretch. While the block slides back, the spring pulls it toward $x = 0$ with force $kx$ and friction opposes it with a constant $\\mu_k mg = (0.50)(1.0)(9.8) = 4.9\\ \\text{N}$. The block speeds up while $kx > \\mu_k mg$ and slows down after, so its speed is greatest where the forces balance: $x_1 = \\frac{\\mu_k mg}{k} = \\frac{4.9}{200} = 0.0245\\ \\text{m}$, not at the natural length. From $x_0 = 0.10\\ \\text{m}$ to $x_1$, energy gives $\\frac{1}{2}mv^2 = \\frac{1}{2}k(x_0^2 - x_1^2) - \\mu_k mg(x_0 - x_1)$. The spring term is $\\frac{1}{2}(200)(0.0100 - 0.000600) = 0.9400\\ \\text{J}$ and the friction term is $(4.9)(0.0755) = 0.3700\\ \\text{J}$, so $K = 0.5700\\ \\text{J}$ and $v = \\sqrt{\\frac{2(0.5700)}{1.0}} = \\sqrt{1.140} = 1.07\\ \\text{m/s}$. A shortcut: since $\\mu_k mg = kx_1$, this simplifies to $K = \\frac{1}{2}k(x_0 - x_1)^2$, so $v = (x_0 - x_1)\\sqrt{\\frac{k}{m}} = (0.0755)(14.14) = 1.07\\ \\text{m/s}$. If you found 1.01 m/s, you found the speed at the natural length, where friction has already started slowing the block."
+    },
+    {
+      "id": "quartic-turning-point",
+      "type": "numeric",
+      "prompt": "A 0.25 kg particle moves along the $x$ axis, and the only force on it is $F(x) = -(8.0\\ \\text{N/m})\\,x + (2.0\\ \\text{N/m}^3)\\,x^3$, which is conservative. The particle passes through $x = 0$ moving in the $+x$ direction at 6.0 m/s. At what positive $x$ does it first turn around, in m?",
+      "answer": 1.16,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "First find the potential energy, choosing $U(0) = 0$: $U(x) = -\\int_0^x F\\,dx' = -\\int_0^x (-8.0x' + 2.0x'^3)\\,dx' = 4.0x^2 - 0.50x^4$ (in joules, with $x$ in meters). The total energy is $E = \\frac{1}{2}(0.25)(6.0)^2 + 0 = 4.5\\ \\text{J}$. The particle turns around where $U = E$: $4.0x^2 - 0.50x^4 = 4.5$, or $x^4 - 8x^2 + 9 = 0$. This is a quadratic in $x^2$: $x^2 = \\frac{8 \\pm \\sqrt{64 - 36}}{2} = 4 \\pm \\sqrt{7}$. The barrier top is where $F = 0$: $x^2 = 4$, $x = 2.0\\ \\text{m}$, with $U = 16 - 8 = 8.0\\ \\text{J}$, more than $E$. So the particle never gets past $x = 2.0\\ \\text{m}$, and the root that counts is the smaller one, $x^2 = 4 - \\sqrt{7} = 4 - 2.646 = 1.354$, giving $x = 1.16\\ \\text{m}$. The larger root, $x = \\sqrt{6.646} = 2.58\\ \\text{m}$, is on the far side of the barrier and cannot be reached. If you found 1.06 m, you used only the spring-like term, $4.0x^2 = 4.5$, and ignored the $x^3$ part of the force that weakens the pull back."
+    },
+    {
+      "id": "path-dependent-work",
+      "type": "mc",
+      "prompt": "In a horizontal plane, a puck feels the force $\\vec{F} = (2.0\\ \\text{N/m})\\,y\\,\\hat{i}$: it always points in $+x$, with a size proportional to the puck's $y$ coordinate. The puck is moved from the origin to the point $(2.0\\ \\text{m},\\ 2.0\\ \\text{m})$ along three paths. Path A: along the $x$ axis to $(2.0, 0)$, then straight up to $(2.0, 2.0)$. Path B: up the $y$ axis to $(0, 2.0)$, then straight across to $(2.0, 2.0)$. Path C: along the straight line $y = x$. What work does this force do on paths A, B and C?",
+      "choices": [
+        "A: 0 J, B: 8.0 J, C: 4.0 J, so the force is not conservative",
+        "8.0 J on all three, so the force is conservative",
+        "4.0 J on all three, because work depends only on the endpoints",
+        "A: 8.0 J, B: 0 J, C: 4.0 J, so the force is not conservative"
+      ],
+      "answer": 0,
+      "explanation": "Use $W = \\int \\vec{F}\\cdot d\\vec{r} = \\int F_x\\,dx$, since the force has only an $x$ component. Path A: on the $x$ axis $y = 0$, so $F = 0$ and the work is 0; on the vertical leg $dx = 0$, so the force is perpendicular to the motion and does no work. Total 0 J. Path B: the vertical leg again does no work; on the top leg $y = 2.0\\ \\text{m}$, so $F_x = (2.0)(2.0) = 4.0\\ \\text{N}$ over 2.0 m, giving $8.0\\ \\text{J}$. Path C: along $y = x$, $F_x = 2.0x$, so $W = \\int_0^{2.0} 2.0x\\,dx = (2.0)^2 = 4.0\\ \\text{J}$. The work depends on the path, so this force is not conservative, and no potential energy function exists for it.",
+      "whyWrong": {
+        "1": "8.0 J is only the work on path B. On path A the puck moves in $x$ only where $y = 0$, where the force is zero, so path A gives 0 J. Different paths give different work, which means the force is not conservative.",
+        "2": "Work depends only on the endpoints for a conservative force, but you cannot assume that; you have to check. 4.0 J is right only for path C, and paths A and B give 0 J and 8.0 J.",
+        "3": "This swaps paths A and B. On path A the $x$ motion happens along $y = 0$, where the force is zero, so path A does no work. Path B moves in $x$ at $y = 2.0\\ \\text{m}$, where the force is 4.0 N."
+      }
+    },
+    {
+      "id": "cubic-motion-net-work",
+      "type": "numeric",
+      "prompt": "A 0.50 kg particle moves along the $x$ axis with position $x(t) = (2.0\\ \\text{m/s}^3)\\,t^3$. How much net work is done on it from $t = 1.0\\ \\text{s}$ to $t = 2.0\\ \\text{s}$, in J?",
+      "answer": 135,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "The velocity is $v = \\frac{dx}{dt} = 6.0t^2$ (in m/s, with $t$ in seconds), so $v(1.0) = 6.0\\ \\text{m/s}$ and $v(2.0) = 24\\ \\text{m/s}$. By the work-energy theorem, $W_{\\text{net}} = \\Delta K = \\frac{1}{2}(0.50)(24^2 - 6.0^2) = 0.25(576 - 36) = 0.25 \\times 540 = 135\\ \\text{J}$. Check with power: the net force is $F = ma = m\\frac{dv}{dt} = (0.50)(12t) = 6.0t$, so $P = Fv = (6.0t)(6.0t^2) = 36t^3$, and $W = \\int_{1.0}^{2.0} 36t^3\\,dt = 9.0t^4\\Big|_{1.0}^{2.0} = 9.0(16 - 1) = 135\\ \\text{J}$. If you found 144 J, you used the kinetic energy at 2.0 s and forgot the particle was already moving at 1.0 s."
+    },
+    {
+      "id": "spring-power-peak",
+      "type": "mc",
+      "prompt": "A block on a frictionless, level floor is attached to an ideal horizontal spring. It is pulled out so the spring is stretched by $A$ and released from rest. As the block moves from a stretch of $A$ to the spring's natural length, at what stretch $x$ is the power delivered by the spring force to the block largest?",
+      "choices": [
+        "$x = A$, where the spring force is largest",
+        "$x = \\frac{A}{\\sqrt{2}} \\approx 0.71A$",
+        "$x = \\frac{A}{2}$",
+        "$x = 0$, where the block is fastest"
+      ],
+      "answer": 1,
+      "explanation": "The spring force, of size $kx$, points along the block's velocity on this trip, so the power is $P = kx\\,v$. Energy conservation gives the speed: $\\frac{1}{2}mv^2 = \\frac{1}{2}k(A^2 - x^2)$, so $v = \\sqrt{\\frac{k}{m}}\\sqrt{A^2 - x^2}$. Then $P = k\\sqrt{\\frac{k}{m}}\\;x\\sqrt{A^2 - x^2}$. To maximize it, maximize $P^2 \\propto x^2(A^2 - x^2) = A^2x^2 - x^4$: its derivative with respect to $x$ is $2A^2x - 4x^3 = 2x(A^2 - 2x^2)$, which is zero at $x^2 = \\frac{A^2}{2}$, so $x = \\frac{A}{\\sqrt{2}}$. At the two ends the power is zero, so this is a maximum, where $P_{\\max} = \\frac{1}{2}kA^2\\sqrt{\\frac{k}{m}}$.",
+      "whyWrong": {
+        "0": "The force is largest at $x = A$, but the block is at rest there, so $P = Fv = 0$. Power needs both force and speed.",
+        "2": "Halfway is not where the product $x\\sqrt{A^2 - x^2}$ peaks. At $x = \\frac{A}{2}$ it is $0.5 \\times 0.866\\,A^2 = 0.433A^2$, less than $0.5A^2$ at $x = \\frac{A}{\\sqrt{2}}$.",
+        "3": "The block is fastest at the natural length, but the spring force is zero there, so the power is zero too. The power peaks between the two ends, where neither factor is zero."
+      }
+    },
+    {
+      "id": "nonlinear-bumper",
+      "type": "numeric",
+      "prompt": "A 2.0 kg block slides at 2.0 m/s on a frictionless, level floor into a stiffening bumper. When the bumper is compressed by $x$, it pushes back on the block with force of size $F(x) = (100\\ \\text{N/m})\\,x + (5000\\ \\text{N/m}^3)\\,x^3$. What is the bumper's greatest compression, in m?",
+      "answer": 0.2,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "The bumper's force grows faster than linearly, so its work is an integral. Over a compression $s$, the bumper does work $-\\int_0^s (100x + 5000x^3)\\,dx = -(50s^2 + 1250s^4)$ on the block. At greatest compression the block is momentarily at rest, so by the work-energy theorem this equals $-K_i = -\\frac{1}{2}(2.0)(2.0)^2 = -4.0\\ \\text{J}$. So $1250s^4 + 50s^2 - 4.0 = 0$, a quadratic in $s^2$: $s^2 = \\frac{-50 + \\sqrt{50^2 + 4(1250)(4.0)}}{2(1250)} = \\frac{-50 + \\sqrt{2500 + 20{,}000}}{2500} = \\frac{-50 + 150}{2500} = 0.040\\ \\text{m}^2$. The other root is negative and not allowed. So $s = 0.200\\ \\text{m}$. Check: $50(0.040) + 1250(0.0016) = 2.0 + 2.0 = 4.0\\ \\text{J}$. If you found 0.283 m, you kept only the linear term, $50s^2 = 4.0$, and left out the stiffening that stops the block sooner."
     }
   ]
 }

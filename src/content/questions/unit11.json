@@ -14,7 +14,12 @@
       "id": "second-heater-power",
       "type": "mc",
       "prompt": "A battery with constant emf and internal resistance $r$ powers one heater, a resistor of resistance $2r$. The heater dissipates power $P_0$. A second, identical heater is then connected in parallel with the first. What power does the first heater dissipate now?",
-      "choices": ["$P_0$", "$\\dfrac{3}{4}P_0$", "$\\dfrac{9}{16}P_0$", "$\\dfrac{1}{4}P_0$"],
+      "choices": [
+        "$P_0$",
+        "$\\dfrac{3}{4}P_0$",
+        "$\\dfrac{9}{16}P_0$",
+        "$\\dfrac{1}{4}P_0$"
+      ],
       "answer": 2,
       "explanation": "With one heater, the current is $I = \\dfrac{\\mathcal{E}}{r + 2r} = \\dfrac{\\mathcal{E}}{3r}$, so the heater voltage is $\\Delta V = I(2r) = \\dfrac{2}{3}\\mathcal{E}$. Two heaters in parallel have equivalent resistance $\\dfrac{2r}{2} = r$, so the battery current is $\\dfrac{\\mathcal{E}}{r + r} = \\dfrac{\\mathcal{E}}{2r}$ and the voltage across both heaters is $\\dfrac{\\mathcal{E}}{2r}(r) = \\dfrac{1}{2}\\mathcal{E}$. The first heater's resistance has not changed, so its power is proportional to the square of its voltage: $\\dfrac{P}{P_0} = \\left(\\dfrac{1/2}{2/3}\\right)^2 = \\left(\\dfrac{3}{4}\\right)^2 = \\dfrac{9}{16}$.",
       "whyWrong": {
@@ -36,7 +41,12 @@
       "id": "voltmeter-loading",
       "type": "mc",
       "prompt": "An ideal 15 V battery is connected to a $20\\,\\text{k}\\Omega$ resistor in series with a $30\\,\\text{k}\\Omega$ resistor. A student connects a voltmeter across the $30\\,\\text{k}\\Omega$ resistor. The voltmeter is not ideal: its own resistance is $60\\,\\text{k}\\Omega$. What does it read?",
-      "choices": ["6.0 V", "7.5 V", "9.0 V", "12.3 V"],
+      "choices": [
+        "6.0 V",
+        "7.5 V",
+        "9.0 V",
+        "12.3 V"
+      ],
       "answer": 1,
       "explanation": "The voltmeter is in parallel with the $30\\,\\text{k}\\Omega$ resistor, so together they act as $R_p = \\dfrac{(30)(60)}{30 + 60}\\,\\text{k}\\Omega = 20\\,\\text{k}\\Omega$. This is in series with the $20\\,\\text{k}\\Omega$ resistor, so the battery current is $I = \\dfrac{15\\,\\text{V}}{40\\,\\text{k}\\Omega} = 0.375\\,\\text{mA}$. The meter reads the voltage across the parallel pair: $(0.375\\,\\text{mA})(20\\,\\text{k}\\Omega) = 7.5\\,\\text{V}$. Connecting the meter lowered the voltage it was meant to measure, which was $9.0\\,\\text{V}$.",
       "whyWrong": {
@@ -53,6 +63,276 @@
       "unit": "s",
       "tolerance": 0.02,
       "explanation": "The loop rule gives $\\mathcal{E} - R\\dfrac{dq}{dt} - \\dfrac{q}{C} = 0$. Solving it with $q(0) = 0$ gives $V_C = \\mathcal{E}(1 - e^{-t/\\tau})$ and $I = \\dfrac{\\mathcal{E}}{R}e^{-t/\\tau}$, with $\\tau = RC = (10 \\times 10^3\\,\\Omega)(40 \\times 10^{-6}\\,\\text{F}) = 0.40\\,\\text{s}$. The rate at which the capacitor stores energy is $P_C = V_C I = \\dfrac{\\mathcal{E}^2}{R}\\left(e^{-t/\\tau} - e^{-2t/\\tau}\\right)$. Set the derivative to zero: $\\dfrac{dP_C}{dt} = \\dfrac{\\mathcal{E}^2}{R\\tau}\\left(-e^{-t/\\tau} + 2e^{-2t/\\tau}\\right) = 0$, so $e^{-t/\\tau} = \\dfrac{1}{2}$ and $t = \\tau\\ln 2 = (0.40\\,\\text{s})(0.693) = 0.277\\,\\text{s}$. It is a maximum because $P_C$ is zero at $t = 0$ (no voltage yet), goes back to zero as $t \\to \\infty$ (no current left), and is positive in between. The battery's emf cancels out. An answer of $0$ is when the current is greatest, and $0.40\\,\\text{s}$ is just one time constant, when the power is already falling."
+    },
+    {
+      "id": "narrow-section-drift-speed",
+      "type": "mc",
+      "prompt": "A copper wire carries a steady current. Partway along its length the wire narrows: the first section has cross-sectional area $A$ and the second section has area $A/2$. Both sections are the same copper at the same temperature, so they have the same number of free electrons per unit volume. How does the electrons' drift speed in the narrow section compare with their drift speed in the wide section?",
+      "choices": [
+        "It is half as large.",
+        "It is the same.",
+        "It is twice as large.",
+        "It is four times as large."
+      ],
+      "answer": 2,
+      "explanation": "In a steady state no charge piles up anywhere, so the same current $I$ passes through every cross section of the wire, wide or narrow. The current is $I = n e v_d A$, where $n$ is the free electron density, $e$ the electron charge, and $v_d$ the drift speed. With $I$, $n$, and $e$ the same in both sections, $v_d = \\dfrac{I}{neA}$ is inversely proportional to the area. Halving the area doubles the drift speed: $\\dfrac{v_{\\text{narrow}}}{v_{\\text{wide}}} = \\dfrac{A}{A/2} = 2$. The electrons must move faster through the narrow part to carry the same charge per second, the way water speeds up in a narrower pipe.",
+      "whyWrong": {
+        "0": "The narrow section does have more resistance per unit length, but that does not slow the electrons. The current is the same everywhere in the series path, so fewer electrons per length of wire must move faster, not slower.",
+        "1": "The same current does not mean the same drift speed. Current is charge per second, and the narrow section has half as many electrons in each slice, so each must drift twice as fast.",
+        "3": "A factor of four would come from halving the diameter, which makes the area a quarter as large. Here the area itself is halved, and $v_d$ depends on the area, not on the square of it."
+      }
+    },
+    {
+      "id": "ammeter-across-resistor",
+      "type": "mc",
+      "prompt": "An ideal 9.0 V battery is connected in series with resistors $R_1 = 3.0\\,\\Omega$ and $R_2 = 6.0\\,\\Omega$. A student meaning to measure the current instead connects an ideal ammeter (zero resistance) directly across $R_2$, with one lead on each end of $R_2$. The rest of the circuit is unchanged. What does the ammeter read?",
+      "choices": [
+        "3.0 A",
+        "1.0 A",
+        "0 A",
+        "1.5 A"
+      ],
+      "answer": 0,
+      "explanation": "The ammeter has zero resistance and is in parallel with $R_2$, so the two ends of $R_2$ are at the same potential. $R_2$ then has zero voltage across it and carries zero current: it is shorted out, and all the current takes the meter's path. The circuit is now the battery and $R_1$ alone, so the current is $I = \\dfrac{9.0\\,\\text{V}}{3.0\\,\\Omega} = 3.0\\,\\text{A}$, and all of it passes through the ammeter. This is why an ammeter must go in series: placed across a part, it shorts that part and changes the circuit.",
+      "whyWrong": {
+        "1": "This is the series current before the meter was connected, $\\dfrac{9.0\\,\\text{V}}{3.0\\,\\Omega + 6.0\\,\\Omega} = 1.0\\,\\text{A}$. Connecting a zero resistance path across $R_2$ removes $R_2$ from the circuit, so the current rises.",
+        "2": "It is $R_2$ that carries zero current, not the meter. The meter is the zero resistance path, so it carries all of the current.",
+        "3": "This is $9.0\\,\\text{V}$ divided by $6.0\\,\\Omega$, as if $R_1$ were the part shorted out. The meter is across $R_2$, so $R_1$ is the only resistance left to limit the current."
+      }
+    },
+    {
+      "id": "wire-diameter-length-ratio",
+      "type": "mc",
+      "prompt": "Wires A and B are made of the same metal and are at the same temperature. Each has a uniform circular cross section. Wire B is twice as long as wire A and has twice the diameter of wire A. What is the ratio of their resistances, $R_B/R_A$?",
+      "choices": [
+        "$4$",
+        "$1$",
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{1}{2}$"
+      ],
+      "answer": 3,
+      "explanation": "For a uniform wire, $R = \\dfrac{\\rho L}{A}$ with $A = \\dfrac{\\pi d^2}{4}$. Both wires have the same resistivity $\\rho$. Doubling the length doubles $R$. Doubling the diameter multiplies the area by $2^2 = 4$, which divides $R$ by 4. Together, $\\dfrac{R_B}{R_A} = \\dfrac{L_B}{L_A}\\cdot\\dfrac{A_A}{A_B} = 2 \\times \\dfrac{1}{4} = \\dfrac{1}{2}$.",
+      "whyWrong": {
+        "0": "This multiplies by the diameter change as if a thicker wire had more resistance. A larger area gives the current more room, so it lowers the resistance.",
+        "1": "This treats the area as proportional to the diameter, so the two factors of 2 cancel. The area of a circle goes as the diameter squared, so doubling $d$ makes $A$ four times larger.",
+        "2": "This accounts for the four times larger area but leaves out the doubled length, which doubles the resistance."
+      }
+    },
+    {
+      "id": "charging-battery-terminal-voltage",
+      "type": "mc",
+      "prompt": "A battery has emf $\\mathcal{E}$ and internal resistance $r$. It is being recharged: an external charger drives a steady current $I$ into the battery's positive terminal, through the battery, and out of its negative terminal. What is the battery's terminal voltage, the potential of its positive terminal minus the potential of its negative terminal?",
+      "choices": [
+        "$\\mathcal{E} - Ir$",
+        "$\\mathcal{E} + Ir$",
+        "$\\mathcal{E}$",
+        "$Ir$"
+      ],
+      "answer": 1,
+      "explanation": "Model the battery as an ideal emf $\\mathcal{E}$ in series with a resistor $r$. Walk through the battery from its negative terminal to its positive terminal. Crossing the ideal emf from $-$ to $+$ raises the potential by $\\mathcal{E}$. Inside the battery the current flows from the positive terminal toward the negative one, so this walk crosses $r$ against the current, which raises the potential by another $Ir$. The terminal voltage is therefore $\\Delta V_T = \\mathcal{E} + Ir$. Put another way, the charger must push the current against the emf and also supply the voltage lost across the internal resistance, so it must apply more than $\\mathcal{E}$.",
+      "whyWrong": {
+        "0": "This is the terminal voltage of a battery that is delivering current, with the current leaving its positive terminal. Here the current enters the positive terminal, so the $Ir$ term changes sign.",
+        "2": "The terminal voltage equals the emf only when the current is zero or the internal resistance is zero. Here a current $I$ flows through $r$.",
+        "3": "This is only the voltage across the internal resistance. The terminal voltage also includes the emf, which is still there while the battery charges."
+      }
+    },
+    {
+      "id": "capacitor-energy-quarter-current",
+      "type": "mc",
+      "prompt": "At $t = 0$ an uncharged capacitor is connected in series with a resistor and an ideal battery. At the moment the current has fallen to one quarter of its initial value, what fraction of its final stored energy does the capacitor hold?",
+      "choices": [
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{1}{16}$",
+        "$\\dfrac{9}{16}$"
+      ],
+      "answer": 3,
+      "explanation": "The loop rule holds at every instant: $\\mathcal{E} = IR + V_C$. At $t = 0$ the capacitor voltage is zero, so $I_0 = \\mathcal{E}/R$. When $I = I_0/4$, the resistor voltage is $IR = \\mathcal{E}/4$, so the capacitor voltage is $V_C = \\mathcal{E} - \\dfrac{\\mathcal{E}}{4} = \\dfrac{3}{4}\\mathcal{E}$. The final state has $V_C = \\mathcal{E}$, and stored energy is $U = \\dfrac{1}{2}CV_C^2$, so the fraction is $\\left(\\dfrac{3}{4}\\right)^2 = \\dfrac{9}{16}$. No exponentials are needed: the loop rule links the current and the capacitor voltage directly.",
+      "whyWrong": {
+        "0": "This uses the current fraction as if it were the energy fraction. A small current means the capacitor is nearly full, so its energy fraction must be large.",
+        "1": "This is the fraction of the final voltage. The stored energy goes as the voltage squared, so the energy fraction is $(3/4)^2$.",
+        "2": "This squares the current fraction, which gives the resistor's power as a fraction of its initial power, $I^2R$. It says nothing directly about the capacitor's energy."
+      }
+    },
+    {
+      "id": "removed-branch-power",
+      "type": "mc",
+      "prompt": "Three identical resistors A, B, and C are connected to an ideal battery. Resistor A is in series with the battery and with a pair made of B and C connected in parallel with each other. Then the wire to C is cut, so C carries no current, and the rest of the circuit is unchanged. Compared with before the cut, what happens to the power dissipated in A and the power dissipated in B?",
+      "choices": [
+        "A's power decreases and B's power increases.",
+        "Both powers increase.",
+        "A's power increases and B's power decreases.",
+        "Both powers stay the same."
+      ],
+      "answer": 0,
+      "explanation": "Let each resistor be $R$ and the emf be $\\mathcal{E}$. Before the cut, B and C in parallel make $R/2$, so the total is $1.5R$ and the battery current is $\\dfrac{2\\mathcal{E}}{3R}$. A carries all of it: $P_A = \\left(\\dfrac{2\\mathcal{E}}{3R}\\right)^2 R = \\dfrac{4\\mathcal{E}^2}{9R}$. B carries half: $P_B = \\left(\\dfrac{\\mathcal{E}}{3R}\\right)^2 R = \\dfrac{\\mathcal{E}^2}{9R}$. After the cut, A and B are in series, total $2R$, current $\\dfrac{\\mathcal{E}}{2R}$, so $P_A = P_B = \\dfrac{\\mathcal{E}^2}{4R}$. A falls from $\\dfrac{4}{9}$ to $\\dfrac{1}{4}$ (in units of $\\mathcal{E}^2/R$), a decrease, and B rises from $\\dfrac{1}{9}$ to $\\dfrac{1}{4}$, an increase. In words: removing a parallel branch raises the total resistance, so the battery current and A's share fall, which leaves more of the battery voltage for B, and B now carries all the current that is left.",
+      "whyWrong": {
+        "1": "The total resistance goes up from $1.5R$ to $2R$, so the battery current goes down. A carries the whole battery current, so A's power must fall.",
+        "2": "This has both changes backwards. Opening a parallel branch lowers the total current, so A gets less, while B's voltage rises from $\\mathcal{E}/3$ to $\\mathcal{E}/2$.",
+        "3": "An ideal battery holds its voltage fixed, not its current. Changing the circuit changes the current, so the powers change."
+      }
+    },
+    {
+      "id": "electron-drift-time",
+      "type": "numeric",
+      "prompt": "A copper wire with cross-sectional area $1.0\\,\\text{mm}^2$ carries a steady current of 2.72 A spread evenly over its cross section. Copper has $8.5 \\times 10^{28}$ free electrons per cubic meter, each with charge of magnitude $1.60 \\times 10^{-19}\\,\\text{C}$. On average, how long does it take an electron to drift 0.50 m along the wire, in seconds?",
+      "answer": 2500,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "The current is $I = n e v_d A$, so the drift speed is $v_d = \\dfrac{I}{neA}$. The area is $1.0\\,\\text{mm}^2 = 1.0 \\times 10^{-6}\\,\\text{m}^2$, so $neA = (8.5 \\times 10^{28})(1.60 \\times 10^{-19})(1.0 \\times 10^{-6}) = 1.36 \\times 10^{4}\\,\\text{C/m}$. Then $v_d = \\dfrac{2.72\\,\\text{A}}{1.36 \\times 10^4\\,\\text{C/m}} = 2.0 \\times 10^{-4}\\,\\text{m/s}$, and the time is $t = \\dfrac{0.50\\,\\text{m}}{2.0 \\times 10^{-4}\\,\\text{m/s}} = 2500\\,\\text{s}$, about 42 minutes. A lamp still lights at once when switched on, because the electric field spreads through the circuit almost at the speed of light and sets the electrons already in every part of the wire drifting together. If you forgot to convert $\\text{mm}^2$ to $\\text{m}^2$, your answer was off by a factor of $10^6$."
+    },
+    {
+      "id": "electrons-from-current-ramp",
+      "type": "numeric",
+      "prompt": "Starting from zero at $t = 0$, the current in a wire grows as $I(t) = bt^2$, with $b = 0.75\\,\\text{A/s}^2$, until $t = 2.0\\,\\text{s}$. How many electrons pass through a cross section of the wire between $t = 0$ and $t = 2.0\\,\\text{s}$? Each electron has charge of magnitude $1.60 \\times 10^{-19}\\,\\text{C}$. Give the number of electrons as a plain number.",
+      "answer": 1.25e+19,
+      "unit": "",
+      "tolerance": 0.02,
+      "explanation": "Current is $I = dq/dt$, so the charge that passes is the integral of the current over time: $q = \\displaystyle\\int_0^{2.0} bt^2\\,dt = \\frac{b t^3}{3}\\Big|_0^{2.0} = \\frac{(0.75\\,\\text{A/s}^2)(2.0\\,\\text{s})^3}{3} = \\frac{(0.75)(8.0)}{3}\\,\\text{C} = 2.0\\,\\text{C}$. The number of electrons is $N = \\dfrac{q}{e} = \\dfrac{2.0\\,\\text{C}}{1.60 \\times 10^{-19}\\,\\text{C}} = 1.25 \\times 10^{19}$. If you multiplied the final current, $3.0\\,\\text{A}$, by $2.0\\,\\text{s}$, you got $6.0\\,\\text{C}$, three times too much, because the current was smaller than $3.0\\,\\text{A}$ for the whole interval except the last instant."
+    },
+    {
+      "id": "ladder-network-power",
+      "type": "numeric",
+      "prompt": "An ideal 12 V battery is connected between points P and Q. Two paths join P and Q. Path 1 is a single $12\\,\\Omega$ resistor. Path 2 is a $4.0\\,\\Omega$ resistor in series with a pair of resistors, $6.0\\,\\Omega$ and $3.0\\,\\Omega$, that are connected in parallel with each other. What power, in watts, is dissipated in the $3.0\\,\\Omega$ resistor?",
+      "answer": 5.33,
+      "unit": "W",
+      "tolerance": 0.02,
+      "explanation": "Both paths connect directly across the ideal battery, so each has the full 12 V across it, and path 1 does not affect path 2 at all. In path 2, the parallel pair has $R_p = \\dfrac{(6.0)(3.0)}{6.0 + 3.0}\\,\\Omega = 2.0\\,\\Omega$, so the path's resistance is $4.0 + 2.0 = 6.0\\,\\Omega$ and its current is $\\dfrac{12\\,\\text{V}}{6.0\\,\\Omega} = 2.0\\,\\text{A}$. The voltage across the parallel pair is $(2.0\\,\\text{A})(2.0\\,\\Omega) = 4.0\\,\\text{V}$, so the $3.0\\,\\Omega$ resistor dissipates $P = \\dfrac{(\\Delta V)^2}{R} = \\dfrac{(4.0\\,\\text{V})^2}{3.0\\,\\Omega} = 5.33\\,\\text{W}$. Check: its current is $\\dfrac{4.0}{3.0} = 1.33\\,\\text{A}$ and $I^2R = (1.33)^2(3.0) = 5.33\\,\\text{W}$. If you combined the $12\\,\\Omega$ path with path 2 first, you found the battery current correctly, $3.0\\,\\text{A}$, but that current splits between the two paths before reaching the pair."
+    },
+    {
+      "id": "bridge-middle-current",
+      "type": "numeric",
+      "prompt": "An ideal 10 V battery has its positive terminal at point A and its negative terminal at point B. Four resistors connect these points through two other points, C and D: $2.0\\,\\Omega$ from A to C, $4.0\\,\\Omega$ from C to B, $4.0\\,\\Omega$ from A to D, and $2.0\\,\\Omega$ from D to B. A fifth resistor, $4.0\\,\\Omega$, connects C to D. What is the magnitude of the current in the resistor between C and D, in amperes?",
+      "answer": 0.5,
+      "unit": "A",
+      "tolerance": 0.02,
+      "explanation": "No two resistors here are in series or in parallel, so use the junction rule with node potentials. Take $V_B = 0$, so $V_A = 10\\,\\text{V}$. At C, the current in from A equals the current out to B and to D: $\\dfrac{10 - V_C}{2} = \\dfrac{V_C}{4} + \\dfrac{V_C - V_D}{4}$. At D: $\\dfrac{10 - V_D}{4} = \\dfrac{V_D}{2} + \\dfrac{V_D - V_C}{4}$. Multiplying each by 4 gives $20 - 2V_C = 2V_C - V_D$ and $10 - V_D = 3V_D - V_C$, that is, $4V_C - V_D = 20$ and $4V_D - V_C = 10$. From the first, $V_D = 4V_C - 20$; substituting, $16V_C - 80 - V_C = 10$, so $V_C = 6.0\\,\\text{V}$ and $V_D = 4.0\\,\\text{V}$. The current from C to D is $\\dfrac{6.0 - 4.0}{4.0\\,\\Omega} = 0.50\\,\\text{A}$. Check at C: $2.0\\,\\text{A}$ comes in from A, and $1.5\\,\\text{A}$ goes to B plus $0.50\\,\\text{A}$ goes to D. The battery supplies $2.0 + 1.5 = 3.5\\,\\text{A}$. The bridge current is not zero because the bridge is unbalanced: $2/4 \\neq 4/2$."
+    },
+    {
+      "id": "discharge-find-resistance",
+      "type": "numeric",
+      "prompt": "A $50\\,\\mu\\text{F}$ capacitor charged to 20 V is disconnected from its source and, at $t = 0$, connected across a single resistor, with nothing else in the circuit. At $t = 3.0\\,\\text{s}$ the capacitor's voltage is 5.0 V. What is the resistance, in ohms?",
+      "answer": 43300,
+      "unit": "Ω",
+      "tolerance": 0.02,
+      "explanation": "During discharge, $V(t) = V_0 e^{-t/RC}$. So $\\dfrac{5.0}{20} = \\dfrac{1}{4} = e^{-(3.0\\,\\text{s})/RC}$, which gives $\\dfrac{3.0\\,\\text{s}}{RC} = \\ln 4 = 1.386$ and $RC = \\dfrac{3.0\\,\\text{s}}{1.386} = 2.164\\,\\text{s}$. Then $R = \\dfrac{2.164\\,\\text{s}}{50 \\times 10^{-6}\\,\\text{F}} = 4.33 \\times 10^{4}\\,\\Omega$, or $43.3\\,\\text{k}\\Omega$. Another way to see it: falling to one quarter is two halvings, so the half-life $RC\\ln 2$ is $1.5\\,\\text{s}$. If you set $RC = 3.0\\,\\text{s}$, you assumed one time constant had passed, but after one time constant the voltage is $36.8\\%$ of the start, not $25\\%$."
+    },
+    {
+      "id": "heater-wire-length",
+      "type": "numeric",
+      "prompt": "A heating element is to be made from wire with resistivity $1.0 \\times 10^{-6}\\,\\Omega\\cdot\\text{m}$ (its value at the operating temperature) and uniform cross-sectional area $2.0 \\times 10^{-7}\\,\\text{m}^2$. The element must dissipate 600 W when connected to a constant 120 V. What length of wire is needed, in meters?",
+      "answer": 4.8,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "With the voltage fixed, use $P = \\dfrac{(\\Delta V)^2}{R}$, so $R = \\dfrac{(120\\,\\text{V})^2}{600\\,\\text{W}} = \\dfrac{14400}{600}\\,\\Omega = 24\\,\\Omega$. For a uniform wire $R = \\dfrac{\\rho L}{A}$, so $L = \\dfrac{RA}{\\rho} = \\dfrac{(24\\,\\Omega)(2.0 \\times 10^{-7}\\,\\text{m}^2)}{1.0 \\times 10^{-6}\\,\\Omega\\cdot\\text{m}} = 4.8\\,\\text{m}$. Note that a longer wire would give less power at the same voltage, because its resistance would be higher and the current smaller."
+    },
+    {
+      "id": "ammeter-inside-voltmeter",
+      "type": "mc",
+      "prompt": "To measure an unknown resistor, a student connects it in series with an ammeter whose resistance is $2.0\\,\\Omega$ and a battery. An ideal voltmeter is connected across the resistor and the ammeter together, so it measures the voltage across both of them. The voltmeter reads 12.0 V and the ammeter reads 0.50 A. What is the resistance of the unknown resistor?",
+      "choices": [
+        "$24\\,\\Omega$",
+        "$26\\,\\Omega$",
+        "$22\\,\\Omega$",
+        "$23\\,\\Omega$"
+      ],
+      "answer": 2,
+      "explanation": "The ideal voltmeter draws no current, so the ammeter's 0.50 A is the current in the resistor. The voltmeter reads the voltage across the series pair of resistor and ammeter, whose resistance is $R + 2.0\\,\\Omega$. So $R + 2.0\\,\\Omega = \\dfrac{12.0\\,\\text{V}}{0.50\\,\\text{A}} = 24\\,\\Omega$, and $R = 22\\,\\Omega$. Check: the ammeter's voltage is $(0.50)(2.0) = 1.0\\,\\text{V}$, the resistor's is $(0.50)(22) = 11\\,\\text{V}$, and $1.0 + 11 = 12.0\\,\\text{V}$.",
+      "whyWrong": {
+        "0": "This is the reading ratio, $V/I$, which includes the ammeter's own resistance because the voltmeter spans both parts.",
+        "1": "This adds the ammeter's resistance instead of subtracting it. The meter's $2.0\\,\\Omega$ is part of the $24\\,\\Omega$ the readings give, so it must be taken out.",
+        "3": "This subtracts the ammeter's voltage, $1.0\\,\\text{V}$, from a resistance in ohms. Subtract the voltage from the voltage ($12.0 - 1.0 = 11\\,\\text{V}$) and then divide by the current."
+      }
+    },
+    {
+      "id": "opposing-batteries-power",
+      "type": "mc",
+      "prompt": "An ideal 12 V battery, an ideal 3.0 V battery, and a $3.0\\,\\Omega$ resistor form a single loop. A wire joins the positive terminals of the two batteries, and each battery's negative terminal is connected to one end of the resistor. Which statement describes the 3.0 V battery?",
+      "choices": [
+        "It delivers 9.0 W to the rest of the circuit.",
+        "It absorbs 9.0 W from the rest of the circuit.",
+        "It absorbs 15 W from the rest of the circuit.",
+        "It absorbs 36 W from the rest of the circuit."
+      ],
+      "answer": 1,
+      "explanation": "Go around the loop starting at the 12 V battery's negative terminal and moving through that battery. Crossing it from $-$ to $+$ is a rise of 12 V. The wire leads to the 3.0 V battery's positive terminal, and crossing it from $+$ to $-$ is a drop of 3.0 V. Then the resistor, crossed along the assumed current, is a drop of $3.0I$. The loop rule gives $12 - 3.0 - 3.0I = 0$, so $I = 3.0\\,\\text{A}$, positive, so the current really goes this way. The current enters the 3.0 V battery at its positive terminal, so that battery is being charged: it absorbs $P = \\mathcal{E}I = (3.0\\,\\text{V})(3.0\\,\\text{A}) = 9.0\\,\\text{W}$. Energy check: the 12 V battery supplies $(12)(3.0) = 36\\,\\text{W}$, which equals $9.0\\,\\text{W}$ into the small battery plus $I^2R = (3.0)^2(3.0) = 27\\,\\text{W}$ in the resistor.",
+      "whyWrong": {
+        "0": "The power is the right size but the direction is wrong. The current leaves the 3.0 V battery through its negative terminal, against its emf, so it takes in energy rather than giving it.",
+        "2": "This adds the two emfs, giving a current of $15/3.0 = 5.0\\,\\text{A}$. With the positive terminals joined, the emfs oppose each other around the loop, so they subtract.",
+        "3": "This is the power the 12 V battery supplies, $(12\\,\\text{V})(3.0\\,\\text{A})$. The 3.0 V battery absorbs only $\\mathcal{E}I$ with its own emf; the rest goes into the resistor."
+      }
+    },
+    {
+      "id": "max-power-from-measured-battery",
+      "type": "numeric",
+      "prompt": "A battery has an unknown constant emf and an unknown internal resistance. When a $4.0\\,\\Omega$ resistor is connected across its terminals, the terminal voltage is 8.0 V. When a $10\\,\\Omega$ resistor replaces it, the terminal voltage is 10.0 V. What is the greatest power, in watts, that this battery can deliver to a single external resistor of any resistance?",
+      "answer": 18,
+      "unit": "W",
+      "tolerance": 0.02,
+      "explanation": "First find the battery. With $4.0\\,\\Omega$ the current is $\\dfrac{8.0\\,\\text{V}}{4.0\\,\\Omega} = 2.0\\,\\text{A}$, and with $10\\,\\Omega$ it is $\\dfrac{10.0\\,\\text{V}}{10\\,\\Omega} = 1.0\\,\\text{A}$. The terminal voltage is $\\mathcal{E} - Ir$, so $\\mathcal{E} - 2.0r = 8.0$ and $\\mathcal{E} - 1.0r = 10.0$. Subtracting gives $r = 2.0\\,\\Omega$, and then $\\mathcal{E} = 12\\,\\text{V}$. The power in an external resistor $R$ is $P(R) = I^2R = \\dfrac{\\mathcal{E}^2 R}{(R + r)^2}$. Its derivative is $\\dfrac{dP}{dR} = \\mathcal{E}^2\\,\\dfrac{(R + r)^2 - 2R(R + r)}{(R + r)^4} = \\mathcal{E}^2\\,\\dfrac{r - R}{(R + r)^3}$, which is zero at $R = r$; it is positive below and negative above, so this is a maximum. Then $P_{\\max} = \\dfrac{\\mathcal{E}^2 r}{(2r)^2} = \\dfrac{\\mathcal{E}^2}{4r} = \\dfrac{(12\\,\\text{V})^2}{4(2.0\\,\\Omega)} = \\dfrac{144}{8.0}\\,\\text{W} = 18\\,\\text{W}$. If you got $72\\,\\text{W}$, you used $\\mathcal{E}^2/r$, which is the power at $R = 0$ but all of it would go into the internal resistance, with none delivered outside."
+    },
+    {
+      "id": "precharged-capacitor-time",
+      "type": "numeric",
+      "prompt": "A $200\\,\\mu\\text{F}$ capacitor already has 2.0 V across it. At $t = 0$ it is connected in series with a $5.0\\,\\text{k}\\Omega$ resistor and an ideal 12 V battery, with its positive plate connected through the resistor to the battery's positive terminal, so it continues to charge in the same direction. At what time, in seconds, does the capacitor voltage reach 10 V?",
+      "answer": 1.61,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "The loop rule gives $\\mathcal{E} - IR - V = 0$ with $I = C\\,\\dfrac{dV}{dt}$, so $RC\\,\\dfrac{dV}{dt} = \\mathcal{E} - V$. The time constant is $\\tau = RC = (5.0 \\times 10^3\\,\\Omega)(200 \\times 10^{-6}\\,\\text{F}) = 1.0\\,\\text{s}$. Separate and integrate from $V = 2.0\\,\\text{V}$ at $t = 0$: $\\displaystyle\\int_{2.0}^{V} \\frac{dV'}{\\mathcal{E} - V'} = \\int_0^t \\frac{dt'}{\\tau}$, which gives $\\ln\\dfrac{\\mathcal{E} - 2.0}{\\mathcal{E} - V} = \\dfrac{t}{\\tau}$, or $V(t) = \\mathcal{E} - (\\mathcal{E} - 2.0\\,\\text{V})e^{-t/\\tau}$. The gap to the final voltage starts at $12 - 2.0 = 10\\,\\text{V}$ and must shrink to $12 - 10 = 2.0\\,\\text{V}$, a factor of 5. So $t = \\tau\\ln 5 = (1.0\\,\\text{s})(1.609) = 1.61\\,\\text{s}$. If you got $1.79\\,\\text{s} = \\tau\\ln 6$, you used $V = \\mathcal{E}(1 - e^{-t/\\tau})$, which assumes the capacitor started uncharged. (Subtracting the time an uncharged capacitor would take to reach 2.0 V, $\\tau\\ln 1.2 = 0.18\\,\\text{s}$, also gives $1.61\\,\\text{s}$.)"
+    },
+    {
+      "id": "resistor-heat-first-tau",
+      "type": "numeric",
+      "prompt": "At $t = 0$ an uncharged $100\\,\\mu\\text{F}$ capacitor is connected in series with a resistor and an ideal 10 V battery. How much thermal energy, in joules, is produced in the resistor between $t = 0$ and $t = \\tau$, where $\\tau$ is the circuit's time constant? The resistance is not given, and the answer does not depend on it.",
+      "answer": 0.00432,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "While charging, $I = \\dfrac{\\mathcal{E}}{R}e^{-t/\\tau}$ with $\\tau = RC$. The thermal energy is $W = \\displaystyle\\int_0^\\tau I^2R\\,dt = \\frac{\\mathcal{E}^2}{R}\\int_0^\\tau e^{-2t/\\tau}\\,dt = \\frac{\\mathcal{E}^2}{R}\\cdot\\frac{\\tau}{2}\\left(1 - e^{-2}\\right) = \\frac{1}{2}C\\mathcal{E}^2\\left(1 - e^{-2}\\right)$, since $\\tau/R = C$. With numbers, $\\frac{1}{2}C\\mathcal{E}^2 = \\frac{1}{2}(100 \\times 10^{-6}\\,\\text{F})(10\\,\\text{V})^2 = 5.0 \\times 10^{-3}\\,\\text{J}$ and $1 - e^{-2} = 1 - 0.1353 = 0.8647$, so $W = 4.32 \\times 10^{-3}\\,\\text{J}$. Energy check: by $t = \\tau$ the charge is $q = C\\mathcal{E}(1 - e^{-1}) = 6.32 \\times 10^{-4}\\,\\text{C}$, so the battery has done $q\\mathcal{E} = 6.32 \\times 10^{-3}\\,\\text{J}$ of work, and the capacitor holds $\\frac{1}{2}C\\left(6.32\\,\\text{V}\\right)^2 = 2.00 \\times 10^{-3}\\,\\text{J}$. The difference, $6.32 - 2.00 = 4.32\\,\\text{mJ}$, is the heat."
+    },
+    {
+      "id": "current-density-inner-half",
+      "type": "numeric",
+      "prompt": "A long straight wire of radius $a$ carries a steady current along its length. The current density points along the wire and depends only on the distance $r$ from the wire's central axis: $J(r) = J_0\\left(1 - \\dfrac{r}{a}\\right)$ for $0 \\le r \\le a$, where $J_0$ is a constant. What fraction of the wire's total current flows within the central region $r < a/2$? Give a plain number.",
+      "answer": 0.5,
+      "unit": "",
+      "tolerance": 0.02,
+      "explanation": "The current density is not uniform, so $I = JA$ does not apply. Split the cross section into thin rings of radius $r$ and width $dr$; each has area $2\\pi r\\,dr$ and carries $dI = J(r)\\,2\\pi r\\,dr$. The current inside radius $s$ is $I(s) = 2\\pi J_0\\displaystyle\\int_0^s \\left(r - \\frac{r^2}{a}\\right)dr = 2\\pi J_0\\left(\\frac{s^2}{2} - \\frac{s^3}{3a}\\right)$. The total, at $s = a$, is $2\\pi J_0\\left(\\dfrac{a^2}{2} - \\dfrac{a^2}{3}\\right) = 2\\pi J_0\\,\\dfrac{a^2}{6}$. At $s = a/2$ it is $2\\pi J_0\\left(\\dfrac{a^2}{8} - \\dfrac{a^2}{24}\\right) = 2\\pi J_0\\,\\dfrac{a^2}{12}$. The fraction is $\\dfrac{1/12}{1/6} = 0.50$. The central region is only a quarter of the area, but it carries half the current because the current density is largest near the axis. If you got $0.25$, you treated the density as uniform."
+    },
+    {
+      "id": "capacitor-branch-time-constant",
+      "type": "mc",
+      "prompt": "An ideal 12 V battery is connected in series with a switch and a resistor $R_1 = 6.0\\,\\text{k}\\Omega$. After $R_1$ the circuit splits into two branches, and both return to the battery's other terminal. One branch is a resistor $R_3 = 3.0\\,\\text{k}\\Omega$ alone. The other branch is a resistor $R_2 = 1.0\\,\\text{k}\\Omega$ in series with an uncharged capacitor $C = 50\\,\\mu\\text{F}$. The switch closes at $t = 0$. What is the time constant with which the capacitor charges?",
+      "choices": [
+        "0.050 s",
+        "0.50 s",
+        "0.20 s",
+        "0.15 s"
+      ],
+      "answer": 3,
+      "explanation": "The time constant uses the resistance the capacitor sees with the ideal battery replaced by a wire. Looking out from the capacitor, $R_2$ is in series with it, and then the path splits: one way through $R_3$, the other through $R_1$ and the (now shorted) battery. So $R_1$ and $R_3$ are in parallel with each other: $\\dfrac{(6.0)(3.0)}{6.0 + 3.0}\\,\\text{k}\\Omega = 2.0\\,\\text{k}\\Omega$. Adding $R_2$ gives $3.0\\,\\text{k}\\Omega$, so $\\tau = (3.0 \\times 10^3\\,\\Omega)(50 \\times 10^{-6}\\,\\text{F}) = 0.15\\,\\text{s}$. To check with the loop and junction rules: let $V_n$ be the potential where the branches split and $v$ the capacitor voltage. The junction rule gives $\\dfrac{12 - V_n}{R_1} = \\dfrac{V_n}{R_3} + i$ with $V_n = v + iR_2$ and $i = C\\,dv/dt$. Solving the first for $V_n$ gives $V_n = 4.0\\,\\text{V} - (2.0\\,\\text{k}\\Omega)\\,i$, so $4.0 - 2000i = v + 1000i$ and $i = \\dfrac{4.0 - v}{3000\\,\\Omega}$. Then $(3000\\,\\Omega)C\\,\\dfrac{dv}{dt} = 4.0 - v$, an exponential approach to 4.0 V with $\\tau = 0.15\\,\\text{s}$.",
+      "whyWrong": {
+        "0": "This uses only $R_2$, the resistor directly in series with the capacitor. The current into the capacitor also has to come through the rest of the circuit, so $R_1$ and $R_3$ matter too.",
+        "1": "This adds all three resistors as if they were in series. From the capacitor's point of view, $R_1$ and $R_3$ form two parallel paths between the same two points.",
+        "2": "This uses $R_2 + R_3$ and leaves out $R_1$. With the battery treated as a wire, $R_1$ provides a second path in parallel with $R_3$, which lowers the resistance to $2.0\\,\\text{k}\\Omega$."
+      }
+    },
+    {
+      "id": "parallel-discharge-energy-share",
+      "type": "mc",
+      "prompt": "A $40\\,\\mu\\text{F}$ capacitor charged to 50 V is disconnected from its source. At $t = 0$ it is connected across a $2.0\\,\\text{k}\\Omega$ resistor and a $3.0\\,\\text{k}\\Omega$ resistor that are connected in parallel with each other, and nothing else. How much thermal energy is produced in the $2.0\\,\\text{k}\\Omega$ resistor by the time the capacitor has fully discharged?",
+      "choices": [
+        "0.030 J",
+        "0.020 J",
+        "0.050 J",
+        "0.025 J"
+      ],
+      "answer": 0,
+      "explanation": "The stored energy is $U = \\frac{1}{2}CV_0^2 = \\frac{1}{2}(40 \\times 10^{-6}\\,\\text{F})(50\\,\\text{V})^2 = 0.050\\,\\text{J}$, and all of it becomes heat in the two resistors. Both resistors always have the same voltage $v(t)$, the capacitor's, so their powers are $v^2/R$ and at every instant $\\dfrac{P_{2\\text{k}}}{P_{3\\text{k}}} = \\dfrac{3.0}{2.0}$. The $2.0\\,\\text{k}\\Omega$ resistor gets $\\dfrac{3}{3 + 2} = \\dfrac{3}{5}$ of the energy: $\\dfrac{3}{5}(0.050\\,\\text{J}) = 0.030\\,\\text{J}$. With calculus: $\\tau = R_pC = (1.2\\,\\text{k}\\Omega)(40\\,\\mu\\text{F}) = 0.048\\,\\text{s}$ and $v = V_0e^{-t/\\tau}$, so $W = \\displaystyle\\int_0^\\infty \\frac{V_0^2e^{-2t/\\tau}}{R}\\,dt = \\frac{V_0^2\\tau}{2R} = \\frac{(2500)(0.048)}{2(2000)}\\,\\text{J} = 0.030\\,\\text{J}$.",
+      "whyWrong": {
+        "1": "This is the $3.0\\,\\text{k}\\Omega$ resistor's share: it gives the larger share to the larger resistor. In parallel the voltages are equal, so the smaller resistor carries more current and dissipates more power.",
+        "2": "This is the total stored energy, which is shared between both resistors.",
+        "3": "This splits the energy equally. Equal sharing would need equal resistances, since each resistor's power is $v^2/R$."
+      }
     }
   ]
 }

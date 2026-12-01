@@ -72,6 +72,276 @@
       "unit": "rad",
       "tolerance": 0.02,
       "explanation": "The wheel's rotational inertia is $I = \\frac{1}{2}MR^2 = \\frac{1}{2}(5.0)(0.10)^2 = 0.025\\ \\text{kg·m}^2$. The normal force points at the axle, so it has no torque. The friction force is tangent to the rim, with size $\\mu_k N = (0.50)(20) = 10\\ \\text{N}$, so its torque is $\\tau = (10)(0.10) = 1.0\\ \\text{N·m}$, opposing the spin. It stays the same as the wheel slows, so the angular acceleration is constant: $\\alpha = \\frac{\\tau}{I} = \\frac{1.0}{0.025} = 40\\ \\text{rad/s}^2$, slowing the wheel. With $\\omega^2 = \\omega_0^2 - 2\\alpha\\theta$ and $\\omega = 0$: $\\theta = \\frac{\\omega_0^2}{2\\alpha} = \\frac{(120)^2}{2(40)} = \\frac{14400}{80} = 180\\ \\text{rad}$, about 28.6 turns. It takes $\\frac{120}{40} = 3.0\\ \\text{s}$. If you found 360, you used $I = MR^2$, which is a hoop, not a solid disk. If you found 90, you used the 20 N normal force in place of the 10 N friction force."
+    },
+    {
+      "id": "door-push-ranking",
+      "type": "mc",
+      "prompt": "A door hangs on hinges along one vertical edge. Each force below acts alone, horizontally, at the stated distance from the hinge line, measured along the door. Which one gives the largest torque about the hinge line?",
+      "choices": [
+        "$40\\ \\text{N}$ perpendicular to the door, $0.50\\ \\text{m}$ from the hinge line",
+        "$60\\ \\text{N}$ at $30^\\circ$ to the door's surface, $0.80\\ \\text{m}$ from the hinge line",
+        "$100\\ \\text{N}$ along the door, pointed straight at the hinge line, $0.80\\ \\text{m}$ from it",
+        "$30\\ \\text{N}$ perpendicular to the door, $0.70\\ \\text{m}$ from the hinge line"
+      ],
+      "answer": 1,
+      "explanation": "Use $\\tau = rF\\sin\\theta$, where $\\vec{r}$ runs from the hinge line along the door to the point of the push and $\\theta$ is the angle between $\\vec{r}$ and $\\vec{F}$. The 40 N push: $\\tau = (0.50)(40)\\sin 90^\\circ = 20\\ \\text{N·m}$. The 60 N push makes $30^\\circ$ with the door's surface, which is the direction of $\\vec{r}$, so $\\tau = (0.80)(60)\\sin 30^\\circ = (0.80)(60)(0.50) = 24\\ \\text{N·m}$. The 100 N push points at the hinge, opposite to $\\vec{r}$, so $\\theta = 180^\\circ$, $\\sin 180^\\circ = 0$, and $\\tau = 0$. The 30 N push: $\\tau = (0.70)(30)\\sin 90^\\circ = 21\\ \\text{N·m}$. The largest is 24 N·m, from the angled 60 N push. Only its perpendicular part, $60\\sin 30^\\circ = 30\\ \\text{N}$, turns the door, but that part acts 0.80 m from the hinge.",
+      "whyWrong": {
+        "0": "A perpendicular push gets the full $rF$, but here that is only $(0.50)(40) = 20\\ \\text{N·m}$. Being perpendicular does not beat a larger force farther out: the 60 N push still gives 24 N·m.",
+        "2": "This is the largest force at the largest distance, but it points straight at the hinge line. Then $\\vec{r}$ and $\\vec{F}$ are opposite, $\\sin 180^\\circ = 0$, and the torque is zero. It only presses the door into its hinges.",
+        "3": "This gives $(0.70)(30) = 21\\ \\text{N·m}$, the second largest. It beats the 40 N push because of its longer lever arm, but the 60 N push has a perpendicular part of 30 N acting at 0.80 m, which is 24 N·m."
+      }
+    },
+    {
+      "id": "constant-alpha-from-angle",
+      "type": "numeric",
+      "prompt": "A potter's wheel has a constant angular acceleration. During a 4.0 s interval it turns through 60 rad, and at the end of that interval its angular velocity is 20 rad/s. Find its angular acceleration, in rad/s².",
+      "answer": 2.5,
+      "unit": "rad/s²",
+      "tolerance": 0.02,
+      "explanation": "With constant $\\alpha$, the average angular velocity is the average of the starting and final values, so $\\theta = \\frac{\\omega_0 + \\omega}{2}t$. Then $60 = \\frac{\\omega_0 + 20}{2}(4.0)$, so $\\omega_0 + 20 = 30$ and $\\omega_0 = 10\\ \\text{rad/s}$. Then $\\alpha = \\frac{\\omega - \\omega_0}{t} = \\frac{20 - 10}{4.0} = 2.5\\ \\text{rad/s}^2$. Check: $\\theta = \\omega_0 t + \\frac{1}{2}\\alpha t^2 = (10)(4.0) + \\frac{1}{2}(2.5)(4.0)^2 = 40 + 20 = 60\\ \\text{rad}$. If you found 5.0, you divided 20 rad/s by 4.0 s, which assumes the wheel started from rest; then it would turn only $\\frac{1}{2}(5.0)(4.0)^2 = 40\\ \\text{rad}$. If you found 7.5, you used $\\theta = \\frac{1}{2}\\alpha t^2$, which also assumes a start from rest."
+    },
+    {
+      "id": "dumbbell-masses-inward",
+      "type": "mc",
+      "prompt": "Two small beads of equal mass are fixed at the ends of a light rod of length $L$. Treat the rod as massless and the beads as points. The rod turns on a frictionless axle through its center, perpendicular to the rod, and a motor applies a constant torque $\\tau$. The beads are then moved and fixed halfway between the axle and the ends, and the same torque is applied. How does the new angular acceleration compare with the old one?",
+      "choices": [
+        "Half as large",
+        "The same, because the mass and the torque did not change",
+        "Twice as large",
+        "Four times as large"
+      ],
+      "answer": 3,
+      "explanation": "Before, each bead of mass $m$ is $\\frac{L}{2}$ from the axle, so $I_1 = 2m\\left(\\frac{L}{2}\\right)^2 = \\frac{mL^2}{2}$. After, each is $\\frac{L}{4}$ away, so $I_2 = 2m\\left(\\frac{L}{4}\\right)^2 = \\frac{mL^2}{8}$, one quarter of $I_1$. With $\\alpha = \\frac{\\tau}{I}$ and the same $\\tau$, $\\frac{\\alpha_2}{\\alpha_1} = \\frac{I_1}{I_2} = \\frac{mL^2/2}{mL^2/8} = 4$. Halving every distance divides $I$ by $2^2 = 4$, because mass enters as $r^2$.",
+      "whyWrong": {
+        "0": "Moving mass toward the axle makes the rod easier to spin, not harder. $I$ goes down, so $\\alpha = \\frac{\\tau}{I}$ goes up.",
+        "1": "Rotational inertia depends on where the mass is, not only on how much there is. The same mass closer to the axle has a smaller $I$.",
+        "2": "This treats $I$ as proportional to $r$. It is proportional to $r^2$, so halving every distance cuts $I$ by a factor of 4, not 2."
+      }
+    },
+    {
+      "id": "flywheel-rope-length",
+      "type": "numeric",
+      "prompt": "A flywheel is a uniform solid disk of mass 8.0 kg and radius 0.25 m, starting at rest. A light rope is wound around its rim, and you pull the free end with a constant 12 N force, always tangent to the rim. The axle's bearing exerts a constant friction torque of 0.50 N·m that opposes the turning. The rope does not slip. How much rope, in m, has come off the wheel when the flywheel reaches 40 rad/s?",
+      "answer": 20,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Rotational inertia: $I = \\frac{1}{2}MR^2 = \\frac{1}{2}(8.0)(0.25)^2 = 0.25\\ \\text{kg·m}^2$. The pull's torque is $FR = (12)(0.25) = 3.0\\ \\text{N·m}$, and friction subtracts 0.50 N·m, so $\\sum\\tau = 2.5\\ \\text{N·m}$ and $\\alpha = \\frac{2.5}{0.25} = 10\\ \\text{rad/s}^2$, constant. From rest, $\\omega^2 = 2\\alpha\\theta$ gives $\\theta = \\frac{(40)^2}{2(10)} = \\frac{1600}{20} = 80\\ \\text{rad}$. Each radian of turning unwinds a length $R$ of rope, so the length is $s = R\\theta = (0.25)(80) = 20\\ \\text{m}$. It takes $\\frac{40}{10} = 4.0\\ \\text{s}$. If you found 16.7 m, you left out the friction torque, which gives $\\alpha = 12\\ \\text{rad/s}^2$. If you found 40 m, you used $I = MR^2$, which is a hoop, not a solid disk."
+    },
+    {
+      "id": "couple-on-free-stick",
+      "type": "mc",
+      "prompt": "A meter stick lies along the $x$ axis from $x = 0$ to $x = 1.00\\ \\text{m}$, floating in space with no other forces on it. A force of $5.0\\ \\text{N}$ in the $+y$ direction acts at $x = 0.20\\ \\text{m}$, and a force of $5.0\\ \\text{N}$ in the $-y$ direction acts at $x = 0.80\\ \\text{m}$. What is the size of the net torque on the stick about the point $x = 0.20\\ \\text{m}$, and about the end $x = 0$?",
+      "choices": [
+        "0 about $x = 0.20\\ \\text{m}$, and $3.0\\ \\text{N·m}$ about the end",
+        "$3.0\\ \\text{N·m}$ about $x = 0.20\\ \\text{m}$, and $5.0\\ \\text{N·m}$ about the end",
+        "$3.0\\ \\text{N·m}$ about both points",
+        "0 about both points, because the net force is zero"
+      ],
+      "answer": 2,
+      "explanation": "For a force along $y$ acting at a point $x$ on the $x$ axis, the torque about the point $x_0$ on the axis is $\\tau_z = (x - x_0)F_y$. About $x_0 = 0.20\\ \\text{m}$: the upward force acts at that point, so its torque is 0, and the downward force gives $(0.80 - 0.20)(-5.0) = -3.0\\ \\text{N·m}$. Net: $-3.0\\ \\text{N·m}$. About $x_0 = 0$: $(0.20)(5.0) + (0.80)(-5.0) = 1.0 - 4.0 = -3.0\\ \\text{N·m}$. Both are $3.0\\ \\text{N·m}$, clockwise as seen from $+z$. Two equal and opposite forces that do not act along the same line form a couple. The net force is zero, so the net torque is the same about every point: one force times the distance between their lines, $(5.0)(0.60) = 3.0\\ \\text{N·m}$. The stick's center of mass does not accelerate, but the stick starts to spin.",
+      "whyWrong": {
+        "0": "About the 0.20 m mark the upward force has no torque, but the downward force is 0.60 m away and gives $(0.60)(5.0) = 3.0\\ \\text{N·m}$. The net torque is not zero about any point.",
+        "1": "About the end, this adds the sizes, $1.0 + 4.0$. The two torques have opposite senses: the upward force turns the stick counterclockwise and the downward force clockwise, so they partly cancel, leaving 3.0 N·m.",
+        "3": "Zero net force means the center of mass does not accelerate, but it does not mean zero torque. These forces act along different lines, so together they turn the stick."
+      }
+    },
+    {
+      "id": "beam-two-ropes-crate",
+      "type": "numeric",
+      "prompt": "A uniform beam 3.0 m long with a mass of 40 kg hangs level from two vertical ropes, one at each end. A 60 kg crate, small enough to treat as a point, is set on the beam. How far from the left end, in m, must the crate be placed so that the tension in the left rope is exactly twice the tension in the right rope?",
+      "answer": 0.667,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Total weight: $(40 + 60)(9.8) = 980\\ \\text{N}$. The vertical forces balance, $T_L + T_R = 980\\ \\text{N}$, and $T_L = 2T_R$, so $T_R = \\frac{980}{3} = 326.7\\ \\text{N}$ and $T_L = 653.3\\ \\text{N}$. Take torques about the left end, where $T_L$ acts. The right rope, 3.0 m away, gives $(326.7)(3.0) = 980\\ \\text{N·m}$ in one sense. In the other sense, the beam's weight, $(40)(9.8) = 392\\ \\text{N}$ at 1.5 m, gives $588\\ \\text{N·m}$, and the crate's weight, $(60)(9.8) = 588\\ \\text{N}$ at distance $x$, gives $588x$. So $980 = 588 + 588x$, and $x = \\frac{392}{588} = 0.667\\ \\text{m}$. Check with torques about the right end: $T_L(3.0) = 1960\\ \\text{N·m}$, and $(392)(1.5) + (588)(3.0 - 0.667) = 588 + 1372 = 1960\\ \\text{N·m}$. If you found 1.0 m, you left out the beam's own weight."
+    },
+    {
+      "id": "rim-acceleration-parts",
+      "type": "mc",
+      "prompt": "A wheel starts from rest and turns about a fixed axle with a constant angular acceleration. Consider a point on its rim. As the wheel speeds up, what happens to the tangential and centripetal parts of that point's acceleration?",
+      "choices": [
+        "The tangential part stays the same and the centripetal part grows.",
+        "Both stay the same, because the angular acceleration is constant.",
+        "The tangential part grows and the centripetal part stays the same.",
+        "Both grow."
+      ],
+      "answer": 0,
+      "explanation": "The tangential part is $a_t = r\\alpha$. Both $r$ and $\\alpha$ are constant, so $a_t$ is constant. The centripetal part is $a_c = \\omega^2 r$, and $\\omega = \\alpha t$ grows, so $a_c = \\alpha^2 t^2 r$ grows as the square of the time. For example, with $r = 0.50\\ \\text{m}$ and $\\alpha = 2.0\\ \\text{rad/s}^2$, $a_t = (0.50)(2.0) = 1.0\\ \\text{m/s}^2$ at all times, while $a_c$ is 0 at the start, $(2.0)^2(0.50) = 2.0\\ \\text{m/s}^2$ at 1.0 s, and $(4.0)^2(0.50) = 8.0\\ \\text{m/s}^2$ at 2.0 s. So the total acceleration grows and turns more and more toward the axle.",
+      "whyWrong": {
+        "1": "A constant $\\alpha$ keeps $a_t = r\\alpha$ constant, but the centripetal part depends on $\\omega$, not $\\alpha$. As $\\omega$ grows, $a_c = \\omega^2 r$ grows.",
+        "2": "This swaps the two. $a_t = r\\alpha$ depends only on the constant $\\alpha$, while $a_c = \\omega^2 r$ depends on the growing $\\omega$.",
+        "3": "Only the centripetal part grows. The tangential part, $r\\alpha$, contains nothing that changes."
+      }
+    },
+    {
+      "id": "table-block-pulley-mass",
+      "type": "numeric",
+      "prompt": "A 2.0 kg block slides on a level frictionless table. A light string ties it to a 1.0 kg block that hangs over the table's edge, passing over a pulley that is a uniform disk on a frictionless axle. The string does not slip on the pulley. What pulley mass, in kg, makes the blocks accelerate at exactly $2.45\\ \\text{m/s}^2$? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "answer": 2,
+      "unit": "kg",
+      "tolerance": 0.02,
+      "explanation": "Let $T_1$ be the tension on the table side and $T_2$ the tension on the hanging side, with pulley mass $M$ and radius $R$. Table block: $T_1 = (2.0)a$. Hanging block: $(1.0)g - T_2 = (1.0)a$. Pulley: $(T_2 - T_1)R = I\\alpha = \\frac{1}{2}MR^2\\cdot\\frac{a}{R}$, so $T_2 - T_1 = \\frac{M}{2}a$. Adding the three equations cancels both tensions: $(1.0)g = \\left(2.0 + 1.0 + \\frac{M}{2}\\right)a$. With $a = 2.45\\ \\text{m/s}^2$: $3.0 + \\frac{M}{2} = \\frac{9.8}{2.45} = 4.0$, so $\\frac{M}{2} = 1.0\\ \\text{kg}$ and $M = 2.0\\ \\text{kg}$. Check: $T_1 = (2.0)(2.45) = 4.90\\ \\text{N}$, $T_2 = (1.0)(9.8 - 2.45) = 7.35\\ \\text{N}$, and $T_2 - T_1 = 2.45\\ \\text{N}$, which equals $\\frac{2.0}{2}(2.45)$. The pulley's radius cancels. If you found 1.0 kg, you used $I = MR^2$, which is a hoop, not a disk."
+    },
+    {
+      "id": "plate-edge-axes",
+      "type": "mc",
+      "prompt": "A thin uniform rectangular plate is 0.40 m long and 0.20 m wide. It can turn on a frictionless hinge along one edge. Hinge A runs along a long (0.40 m) edge, and hinge B runs along a short (0.20 m) edge. Both hinges are vertical, like door hinges, so gravity has no torque about them. The same torque is applied about each hinge in turn, with the plate starting from rest each time. About which hinge is the angular acceleration larger, and by what factor?",
+      "choices": [
+        "Hinge B, by a factor of 2",
+        "Hinge A, by a factor of 4",
+        "Hinge A, by a factor of 2",
+        "Neither: the mass and the area are the same, so the angular accelerations are equal"
+      ],
+      "answer": 1,
+      "explanation": "Cut the plate into thin strips parallel to the hinge. Let $w$ be the plate's size perpendicular to the hinge. A strip a distance $x$ from the hinge, of width $dx$, has mass $dm = \\frac{M}{w}\\,dx$, and all of it is the same distance $x$ from the hinge. So $I = \\int_0^w x^2\\,\\frac{M}{w}\\,dx = \\frac{1}{3}Mw^2$, the same as a rod about its end. The plate's length along the hinge does not appear. For hinge A, $w = 0.20\\ \\text{m}$, so $I_A = \\frac{1}{3}M(0.20)^2 = (0.0133\\ \\text{m}^2)M$. For hinge B, $w = 0.40\\ \\text{m}$, so $I_B = \\frac{1}{3}M(0.40)^2 = (0.0533\\ \\text{m}^2)M$, which is 4 times larger. With the same torque, $\\alpha = \\frac{\\tau}{I}$, so $\\alpha_A = 4\\alpha_B$.",
+      "whyWrong": {
+        "0": "About hinge B the plate reaches 0.40 m from the axis instead of 0.20 m. More mass far out makes $I_B$ larger, so the angular acceleration about B is smaller, not larger.",
+        "2": "The ratio of the widths is 2, but $I$ depends on the square of the distance, so the ratio of the inertias, and of the angular accelerations, is $2^2 = 4$.",
+        "3": "Rotational inertia depends on how far the mass is from the axis, not only on the mass. About hinge B the mass spreads out to 0.40 m, about hinge A only to 0.20 m."
+      }
+    },
+    {
+      "id": "rim-acceleration-45-degrees",
+      "type": "numeric",
+      "prompt": "A wheel of radius 0.50 m starts from rest and spins up about a fixed axle with a constant angular acceleration of $4.0\\ \\text{rad/s}^2$. A point on its rim has an acceleration with a tangential part and a centripetal part. Through what angle, in rad, has the wheel turned at the moment the two parts are equal in size, so that the point's total acceleration makes a $45^\\circ$ angle with the line from the point to the axle?",
+      "answer": 0.5,
+      "unit": "rad",
+      "tolerance": 0.02,
+      "explanation": "The parts are equal when $\\omega^2 r = r\\alpha$, so $\\omega^2 = \\alpha$. From rest with constant $\\alpha$, $\\omega^2 = 2\\alpha\\theta$. Setting $2\\alpha\\theta = \\alpha$ gives $\\theta = \\frac{1}{2}\\ \\text{rad} = 0.50\\ \\text{rad}$, whatever the values of $\\alpha$ and $r$. Check with numbers: $\\omega = \\sqrt{4.0} = 2.0\\ \\text{rad/s}$, reached at $t = \\frac{2.0}{4.0} = 0.50\\ \\text{s}$, when $\\theta = \\frac{1}{2}(4.0)(0.50)^2 = 0.50\\ \\text{rad}$. Then $a_c = (2.0)^2(0.50) = 2.0\\ \\text{m/s}^2$ and $a_t = (0.50)(4.0) = 2.0\\ \\text{m/s}^2$, equal as required. That is about $29^\\circ$ of turning. If you found 2.0 rad, you set $\\omega = \\alpha$ instead of $\\omega^2 = \\alpha$; the two quantities do not even have the same units."
+    },
+    {
+      "id": "torque-right-hand-rule",
+      "type": "mc",
+      "prompt": "A force $\\vec{F} = 6.0\\,\\hat{k}\\ \\text{N}$ acts at the point $\\vec{r} = 0.50\\,\\hat{i}\\ \\text{m}$. What is the torque of this force about the origin?",
+      "choices": [
+        "$+3.0\\,\\hat{j}\\ \\text{N·m}$",
+        "$+3.0\\,\\hat{k}\\ \\text{N·m}$",
+        "$+3.0\\,\\hat{i}\\ \\text{N·m}$",
+        "$-3.0\\,\\hat{j}\\ \\text{N·m}$"
+      ],
+      "answer": 3,
+      "explanation": "$\\vec{\\tau} = \\vec{r}\\times\\vec{F} = (0.50\\,\\hat{i})\\times(6.0\\,\\hat{k}) = 3.0\\,(\\hat{i}\\times\\hat{k})\\ \\text{N·m}$. The unit vectors follow the cycle $\\hat{i}\\times\\hat{j} = \\hat{k}$, $\\hat{j}\\times\\hat{k} = \\hat{i}$, $\\hat{k}\\times\\hat{i} = \\hat{j}$, and going against the cycle flips the sign, so $\\hat{i}\\times\\hat{k} = -\\hat{j}$. So $\\vec{\\tau} = -3.0\\,\\hat{j}\\ \\text{N·m}$. Check with the right hand rule: point your fingers along $+x$ (along $\\vec{r}$) and curl them toward $+z$ (along $\\vec{F}$); your thumb points along $-y$. The size is $rF\\sin 90^\\circ = (0.50)(6.0) = 3.0\\ \\text{N·m}$.",
+      "whyWrong": {
+        "0": "This uses $\\hat{k}\\times\\hat{i} = +\\hat{j}$, which is $\\vec{F}\\times\\vec{r}$. Torque is $\\vec{r}\\times\\vec{F}$, and reversing the order flips the sign.",
+        "1": "A cross product is perpendicular to both of its vectors. This torque points along $\\vec{F}$ itself, so it cannot be right.",
+        "2": "This torque points along $\\vec{r}$. A cross product is perpendicular to both $\\vec{r}$ and $\\vec{F}$, so the only possible directions here are $+\\hat{j}$ and $-\\hat{j}$."
+      }
+    },
+    {
+      "id": "hinged-board-push",
+      "type": "mc",
+      "prompt": "A uniform board 2.0 m long with a mass of 12 kg sticks straight out from a wall, attached to it at one end by a hinge. The board is held at rest and horizontal only by a person pushing straight up on it at a point 0.80 m from the wall. What force does the hinge exert on the board? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "choices": [
+        "$29.4\\ \\text{N}$ downward",
+        "$29.4\\ \\text{N}$ upward",
+        "$58.8\\ \\text{N}$ upward",
+        "Zero, since the person holds the board up"
+      ],
+      "answer": 0,
+      "explanation": "Take torques about the hinge, so the unknown hinge force drops out. The weight, $(12)(9.8) = 117.6\\ \\text{N}$, acts at the center, 1.0 m from the wall, and the push $P$ acts 0.80 m from the wall. Both are perpendicular to the board, so $P(0.80) = (117.6)(1.0)$ and $P = 147\\ \\text{N}$. All the other forces are vertical, so the hinge force is vertical too. Taking up as positive, $H + 147 - 117.6 = 0$ gives $H = -29.4\\ \\text{N}$: 29.4 N downward. The push acts closer to the wall than the center of mass, so it must be larger than the weight to supply enough torque, and the hinge pulls down to cancel the extra force. Check with torques about the push point: the weight is 0.20 m beyond it, giving $(117.6)(0.20) = 23.52\\ \\text{N·m}$, and the downward hinge force is 0.80 m on the other side, giving $(29.4)(0.80) = 23.52\\ \\text{N·m}$ in the opposite sense.",
+      "whyWrong": {
+        "1": "This has the right size but the wrong direction. If the hinge pushed up, the upward forces would total $147 + 29.4 = 176.4\\ \\text{N}$, more than the 117.6 N weight, and the board would accelerate upward.",
+        "2": "This splits the weight equally between the hinge and the person, which would be true only if they were equal distances from the center. The push is 0.20 m from the center and the hinge 1.0 m, and the torque balance requires a 147 N push.",
+        "3": "The torque balance about the hinge needs a 147 N push, more than the 117.6 N weight. Without a 29.4 N downward hinge force, the net force on the board would be upward."
+      }
+    },
+    {
+      "id": "pendulum-rod-ball-inertia",
+      "type": "mc",
+      "prompt": "A uniform rod of length 0.80 m and mass 1.5 kg has a small 0.50 kg ball, which you may treat as a point, fixed to one end, end B. The rod swings about an axle perpendicular to it through a point 0.10 m from the other end, end A. What is the rotational inertia of the rod and ball together about this axle?",
+      "choices": [
+        "$0.215\\ \\text{kg·m}^2$",
+        "$0.325\\ \\text{kg·m}^2$",
+        "$0.46\\ \\text{kg·m}^2$",
+        "$0.565\\ \\text{kg·m}^2$"
+      ],
+      "answer": 2,
+      "explanation": "Add the parts, each taken about the same axle. Rod: about its center, $I_{\\text{cm}} = \\frac{1}{12}(1.5)(0.80)^2 = 0.080\\ \\text{kg·m}^2$. The center is 0.40 m from end A, so it is $d = 0.40 - 0.10 = 0.30\\ \\text{m}$ from the axle, and the parallel axis theorem gives $I_{\\text{rod}} = 0.080 + (1.5)(0.30)^2 = 0.080 + 0.135 = 0.215\\ \\text{kg·m}^2$. Ball: it is $0.80 - 0.10 = 0.70\\ \\text{m}$ from the axle, so $I_{\\text{ball}} = (0.50)(0.70)^2 = 0.245\\ \\text{kg·m}^2$. Total: $I = 0.215 + 0.245 = 0.46\\ \\text{kg·m}^2$.",
+      "whyWrong": {
+        "0": "This is the rod alone. The ball, 0.70 m from the axle, adds $(0.50)(0.70)^2 = 0.245\\ \\text{kg·m}^2$, more than the rod itself.",
+        "1": "This adds the ball to the rod's inertia about its own center, 0.080 kg·m². The rod turns about the axle, 0.30 m from its center, so it needs the parallel axis term $(1.5)(0.30)^2 = 0.135\\ \\text{kg·m}^2$.",
+        "3": "This uses $\\frac{1}{3}ML^2 = 0.32\\ \\text{kg·m}^2$ for the rod, which is its inertia about end A itself. The axle is 0.10 m in from that end, closer to the center, so use $I_{\\text{cm}} + Md^2$ with $d = 0.30\\ \\text{m}$."
+      }
+    },
+    {
+      "id": "washer-inertia",
+      "type": "mc",
+      "prompt": "A flat uniform washer, a thin disk with a centered round hole, has mass 2.0 kg, inner radius 0.10 m, and outer radius 0.30 m. What is its rotational inertia about the axis through its center, perpendicular to its face?",
+      "choices": [
+        "$0.080\\ \\text{kg·m}^2$",
+        "$0.10\\ \\text{kg·m}^2$",
+        "$0.090\\ \\text{kg·m}^2$",
+        "$0.20\\ \\text{kg·m}^2$"
+      ],
+      "answer": 1,
+      "explanation": "Cut the washer into thin rings. A ring of radius $r$ and width $dr$ has area $dA = 2\\pi r\\,dr$ and mass $dm = \\sigma\\,2\\pi r\\,dr$, where $\\sigma = \\frac{M}{\\pi(R_2^2 - R_1^2)}$ is the mass per area. All of the ring is a distance $r$ from the axis, so $I = \\int_{R_1}^{R_2} r^2\\,\\sigma\\,2\\pi r\\,dr = \\frac{\\pi\\sigma}{2}(R_2^4 - R_1^4)$. Since $R_2^4 - R_1^4 = (R_2^2 - R_1^2)(R_2^2 + R_1^2)$, the first factor cancels against $\\sigma$, leaving $I = \\frac{1}{2}M(R_1^2 + R_2^2)$. Numbers: $I = \\frac{1}{2}(2.0)(0.10^2 + 0.30^2) = (1.0)(0.010 + 0.090) = 0.10\\ \\text{kg·m}^2$. As a check, it lies between a full disk of the same mass, $\\frac{1}{2}(2.0)(0.30)^2 = 0.090\\ \\text{kg·m}^2$, and a hoop of the same mass at the rim, $(2.0)(0.30)^2 = 0.18\\ \\text{kg·m}^2$. Removing the middle puts the same mass farther out.",
+      "whyWrong": {
+        "0": "This is $\\frac{1}{2}M(R_2^2 - R_1^2)$. The hole does not subtract from $R^2$ like that. Integrating from $R_1$ to $R_2$ gives $R_2^4 - R_1^4 = (R_2^2 - R_1^2)(R_2^2 + R_1^2)$, and the difference cancels against the mass per area, leaving a sum.",
+        "2": "This treats the washer as a full disk of radius 0.30 m. With the middle gone, the same 2.0 kg sits farther from the axis, so $I$ is larger.",
+        "3": "This is $M(R_1^2 + R_2^2)$, missing the $\\frac{1}{2}$ from the integral. It is more than a hoop of the same mass at the rim, 0.18 kg·m², which is impossible because no part of the washer is farther out than the rim."
+      }
+    },
+    {
+      "id": "density-grows-outward-disk",
+      "type": "numeric",
+      "prompt": "A thin disk of mass 5.0 kg and radius 0.20 m is made so that its mass per area grows in proportion to the distance from its center: $\\sigma(r) = kr$, where $k$ is a constant. Find its rotational inertia, in kg·m², about the axis through its center perpendicular to its face.",
+      "answer": 0.12,
+      "unit": "kg·m²",
+      "tolerance": 0.02,
+      "explanation": "Cut the disk into thin rings of radius $r$ and width $dr$, each of area $2\\pi r\\,dr$, so $dm = \\sigma\\,2\\pi r\\,dr = 2\\pi k r^2\\,dr$. First find $k$ from the mass: $M = \\int_0^R 2\\pi k r^2\\,dr = \\frac{2\\pi k R^3}{3}$, so $k = \\frac{3M}{2\\pi R^3} = \\frac{3(5.0)}{2\\pi(0.20)^3} = 298\\ \\text{kg/m}^3$. Then $I = \\int_0^R r^2\\,2\\pi k r^2\\,dr = \\frac{2\\pi k R^5}{5}$. Dividing by the mass, $\\frac{I}{M} = \\frac{2\\pi k R^5/5}{2\\pi k R^3/3} = \\frac{3R^2}{5}$, so $I = \\frac{3}{5}MR^2 = \\frac{3}{5}(5.0)(0.20)^2 = 0.12\\ \\text{kg·m}^2$. With the number for $k$: $\\frac{2\\pi(298)(0.20)^5}{5} = 0.12\\ \\text{kg·m}^2$. This is more than a uniform disk's $\\frac{1}{2}MR^2 = 0.10\\ \\text{kg·m}^2$, because more of the mass sits near the rim. If you found 0.10, you used the uniform disk result."
+    },
+    {
+      "id": "box-tip-or-slide",
+      "type": "mc",
+      "prompt": "A uniform crate 1.2 m tall rests on a level floor. Its base is 0.60 m deep in the direction you push. You push horizontally on the middle of its back face, at a height $h$ above the floor, and slowly increase the push from zero. The coefficient of static friction between the crate and the floor is 0.40. For which heights does the crate start to tip over its front bottom edge before it starts to slide?",
+      "choices": [
+        "$h > 0.75\\ \\text{m}$",
+        "$h > 0.60\\ \\text{m}$, above the center of mass",
+        "None: it would need $h > 1.5\\ \\text{m}$, above the top, so it always slides first",
+        "$h > 0.24\\ \\text{m}$"
+      ],
+      "answer": 0,
+      "explanation": "Let the crate's weight be $mg$. Sliding: static friction can supply at most $\\mu_s mg$, so the crate slides once the push reaches $F_{\\text{slide}} = 0.40\\,mg$. Tipping: just as it starts to tip, the floor's normal force and friction act only at the front bottom edge, so take torques about that edge, where they have none. The push, at height $h$, has torque $Fh$ toward tipping. The weight acts at the center, half the depth or 0.30 m behind the edge, so its torque against tipping is $mg(0.30)$. It tips once $Fh > mg(0.30)$, so $F_{\\text{tip}} = \\frac{0.30\\,mg}{h}$. It tips first when $F_{\\text{tip}} < F_{\\text{slide}}$: $\\frac{0.30}{h} < 0.40$, so $h > \\frac{0.30}{0.40} = 0.75\\ \\text{m}$. In general $h > \\frac{w}{2\\mu_s}$, where $w$ is the depth, and the mass does not matter. Check at the top, $h = 1.2\\ \\text{m}$: $F_{\\text{tip}} = \\frac{0.30}{1.2}mg = 0.25\\,mg$, less than $0.40\\,mg$, so it tips.",
+      "whyWrong": {
+        "1": "The height of the center of mass is not the dividing line. What matters is how the push's lever arm about the front edge, $h$, compares with the weight's lever arm, 0.30 m, given that the push can reach only $0.40\\,mg$ before the crate slides.",
+        "2": "This uses the full depth, 0.60 m, as the weight's lever arm. The weight acts at the center, half the depth or 0.30 m behind the front edge, which halves the height needed to 0.75 m.",
+        "3": "This is $\\mu_s w = (0.40)(0.60)$, which turns the ratio upside down. A smaller $\\mu_s$ lets the crate slide at a smaller push, so tipping first should need a higher push point. $\\frac{w}{2\\mu_s}$ rises as $\\mu_s$ falls, but $\\mu_s w$ wrongly falls."
+      }
+    },
+    {
+      "id": "linear-drag-total-angle",
+      "type": "numeric",
+      "prompt": "A flywheel with rotational inertia $0.50\\ \\text{kg·m}^2$ spins at 40 rad/s when its motor is switched off. From then on the only torque on it is a drag torque proportional to its angular velocity, $\\tau = -b\\omega$, with $b = 0.10\\ \\text{N·m·s}$. Its angular velocity keeps falling toward zero, and the total angle it turns from the moment the motor is switched off approaches a finite limit. Find that total angle, in rad.",
+      "answer": 200,
+      "unit": "rad",
+      "tolerance": 0.02,
+      "explanation": "Newton's second law for rotation: $I\\alpha = -b\\omega$. The torque depends on $\\omega$, so $\\alpha$ is not constant. Write $\\alpha = \\omega\\frac{d\\omega}{d\\theta}$: $I\\omega\\frac{d\\omega}{d\\theta} = -b\\omega$, so $\\frac{d\\omega}{d\\theta} = -\\frac{b}{I}$. The angular velocity drops by the same amount for each radian turned: $\\omega = \\omega_0 - \\frac{b}{I}\\theta$. It reaches zero at $\\theta = \\frac{I\\omega_0}{b} = \\frac{(0.50)(40)}{0.10} = 200\\ \\text{rad}$, about 32 turns. The time picture agrees: $I\\frac{d\\omega}{dt} = -b\\omega$ gives $\\omega = \\omega_0 e^{-t/T}$ with $T = \\frac{I}{b} = \\frac{0.50}{0.10} = 5.0\\ \\text{s}$, and $\\theta = \\int_0^\\infty \\omega_0 e^{-t/T}\\,dt = \\omega_0 T = (40)(5.0) = 200\\ \\text{rad}$. If you found 100 rad, you held the starting angular acceleration, $\\frac{b\\omega_0}{I} = \\frac{(0.10)(40)}{0.50} = 8.0\\ \\text{rad/s}^2$, constant and used $\\theta = \\frac{\\omega_0^2}{2\\alpha} = \\frac{1600}{16}$. The drag weakens as the wheel slows, so the wheel turns farther than that."
+    },
+    {
+      "id": "step-pulley-tension",
+      "type": "numeric",
+      "prompt": "A step pulley is two disks fixed together on one frictionless axle, with a total rotational inertia of $0.060\\ \\text{kg·m}^2$. A light string wound on the small step, of radius 0.10 m, holds a 6.0 kg block A. Another light string wound on the large step, of radius 0.20 m, holds a 2.0 kg block B on the opposite side of the axle, so the two weights turn the pulley in opposite senses. Neither string slips. The system is released from rest. Find the tension in block B's string, in N. Use $g = 9.8\\ \\text{m/s}^2$.",
+      "answer": 23.52,
+      "unit": "N",
+      "tolerance": 0.02,
+      "explanation": "First the direction: about the axle the weights give torques of $(6.0)(9.8)(0.10) = 5.88\\ \\text{N·m}$ from A and $(2.0)(9.8)(0.20) = 3.92\\ \\text{N·m}$ from B, so A goes down and B goes up. With angular acceleration $\\alpha$, A accelerates down at $(0.10)\\alpha$ and B up at $(0.20)\\alpha$. Block A: $58.8 - T_A = (6.0)(0.10)\\alpha$. Block B: $T_B - 19.6 = (2.0)(0.20)\\alpha$. Pulley: $(0.10)T_A - (0.20)T_B = 0.060\\,\\alpha$. Multiply the A equation by 0.10 and the B equation by 0.20, then add both to the pulley equation; the tensions cancel: $5.88 - 3.92 = (0.060 + 0.060 + 0.080)\\alpha$, so $\\alpha = \\frac{1.96}{0.20} = 9.8\\ \\text{rad/s}^2$. Block B accelerates up at $(0.20)(9.8) = 1.96\\ \\text{m/s}^2$, so $T_B = (2.0)(9.8 + 1.96) = 23.52\\ \\text{N} \\approx 23.5\\ \\text{N}$. Check with A: $T_A = (6.0)(9.8 - 0.98) = 52.92\\ \\text{N}$, and the pulley's net torque is $(52.92)(0.10) - (23.52)(0.20) = 5.292 - 4.704 = 0.588\\ \\text{N·m}$, which equals $(0.060)(9.8)$. If you found 19.6 N, you set the tension equal to B's weight, which holds only if the pulley does not turn."
+    },
+    {
+      "id": "best-pivot-for-rod",
+      "type": "numeric",
+      "prompt": "A thin uniform rod 1.2 m long can be mounted on a frictionless horizontal axle, perpendicular to the rod, through any point a distance $x$ from its center, with $0 < x \\le 0.60\\ \\text{m}$. Each time, it is held horizontal and released from rest. For what value of $x$, in m, is the rod's angular acceleration just after release the largest?",
+      "answer": 0.346,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Just after release, the weight $Mg$ acts at the center, a lever arm $x$ from the axle, and the axle force has no torque. The parallel axis theorem gives $I = \\frac{1}{12}ML^2 + Mx^2$. So $\\alpha(x) = \\frac{Mgx}{\\frac{1}{12}ML^2 + Mx^2} = \\frac{gx}{\\frac{L^2}{12} + x^2}$, and the mass cancels. Set the derivative to zero: $\\frac{d\\alpha}{dx} = g\\,\\frac{\\left(\\frac{L^2}{12} + x^2\\right) - x(2x)}{\\left(\\frac{L^2}{12} + x^2\\right)^2} = 0$, so $x^2 = \\frac{L^2}{12}$ and $x = \\frac{L}{\\sqrt{12}} = \\frac{1.2}{3.464} = 0.346\\ \\text{m}$. It is a maximum: $\\alpha$ is zero at $x = 0$, rises, and then falls. There $\\alpha = \\frac{gx}{2x^2} = \\frac{g}{2x} = \\frac{9.8}{0.693} = 14.1\\ \\text{rad/s}^2$, more than the $\\frac{3g}{2L} = \\frac{3(9.8)}{2(1.2)} = 12.25\\ \\text{rad/s}^2$ with the axle at the end, $x = 0.60\\ \\text{m}$. Near the center the lever arm is tiny; far from it the inertia grows as $x^2$; the best point balances the two. If you found 0.60 m, you assumed the longest lever arm wins, but the inertia grows faster than the torque."
+    },
+    {
+      "id": "quadratic-drag-half-speed",
+      "type": "numeric",
+      "prompt": "A model airplane propeller, with its motor switched off, slows down because of air drag. Its angular acceleration is $\\alpha = -k\\omega^2$, with $k = 0.020\\ \\text{rad}^{-1}$. It starts at 50 rad/s. Through what angle, in rad, does it turn while it slows to 25 rad/s?",
+      "answer": 34.66,
+      "unit": "rad",
+      "tolerance": 0.02,
+      "explanation": "$\\alpha$ depends on $\\omega$, so the constant acceleration equations do not apply. Use $\\alpha = \\omega\\frac{d\\omega}{d\\theta}$: $\\omega\\frac{d\\omega}{d\\theta} = -k\\omega^2$, so $\\frac{d\\omega}{\\omega} = -k\\,d\\theta$. Integrate from $\\omega_0 = 50\\ \\text{rad/s}$ to $\\omega = 25\\ \\text{rad/s}$: $\\ln\\frac{\\omega_0}{\\omega} = k\\theta$, so $\\theta = \\frac{\\ln 2}{k} = \\frac{0.6931}{0.020} = 34.7\\ \\text{rad}$, about 5.5 turns. The time it takes follows from $\\frac{d\\omega}{dt} = -k\\omega^2$, which integrates to $\\frac{1}{\\omega} - \\frac{1}{\\omega_0} = kt$, so $t = \\frac{1/25 - 1/50}{0.020} = \\frac{0.020}{0.020} = 1.0\\ \\text{s}$. If you found 18.75 rad, you held the starting value $\\alpha = -(0.020)(50)^2 = -50\\ \\text{rad/s}^2$ constant and used $\\theta = \\frac{50^2 - 25^2}{2(50)} = \\frac{1875}{100}$. The drag weakens as the propeller slows, so it turns farther than that."
     }
   ]
 }

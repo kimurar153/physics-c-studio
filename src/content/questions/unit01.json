@@ -72,6 +72,276 @@
         "2": "This adds the two speeds as plain numbers, $8.0 + 6.0$. The velocities are at right angles, so they combine as vectors: $\\sqrt{6.0^2 + 8.0^2} = 10\\ \\text{m/s}$.",
         "3": "$53.1^\\circ$ is the angle from the horizontal, $\\tan^{-1}\\frac{8.0}{6.0}$. Measured from vertical, the angle is $\\tan^{-1}\\frac{6.0}{8.0} = 36.9^\\circ$."
       }
+    },
+    {
+      "id": "vector-sum-range",
+      "type": "mc",
+      "prompt": "Displacement $\\vec{A}$ has magnitude 3.0 m and displacement $\\vec{B}$ has magnitude 4.0 m. Their directions can be anything. Which of these values can the magnitude of $\\vec{A} + \\vec{B}$ never have?",
+      "choices": [
+        "1.0 m",
+        "5.0 m",
+        "7.0 m",
+        "7.5 m"
+      ],
+      "answer": 3,
+      "explanation": "From the dot product, $\\lvert \\vec{A} + \\vec{B} \\rvert^2 = A^2 + B^2 + 2AB\\cos\\phi = 9.0 + 16 + 24\\cos\\phi$ (in m²), where $\\phi$ is the angle between the vectors. As $\\cos\\phi$ runs from $-1$ to $+1$, this runs from $25 - 24 = 1.0$ to $25 + 24 = 49$, so the magnitude runs from $1.0\\ \\text{m}$ to $7.0\\ \\text{m}$ and takes every value in between. 7.5 m is outside that range: the sum can never be longer than the two arrows laid end to end in the same direction, $3.0 + 4.0 = 7.0\\ \\text{m}$.",
+      "whyWrong": {
+        "0": "1.0 m happens when the vectors point in opposite directions: $\\phi = 180^\\circ$ gives $\\sqrt{25 - 24} = 1.0\\ \\text{m}$. It is the smallest possible value, but it is possible.",
+        "1": "5.0 m happens when the vectors are perpendicular: $\\phi = 90^\\circ$ gives $\\sqrt{9.0 + 16} = 5.0\\ \\text{m}$. Magnitudes only add as plain numbers when the vectors are parallel.",
+        "2": "7.0 m happens when the vectors point the same way: $\\phi = 0$ gives $\\sqrt{25 + 24} = 7.0\\ \\text{m}$. It is the largest possible value, but it is possible."
+      }
+    },
+    {
+      "id": "curving-position-graph",
+      "type": "mc",
+      "prompt": "A cart moves along the $x$ axis. At $t = 2\\ \\text{s}$, its position versus time graph $x(t)$ is sloping downward and is concave up (curving upward, like part of a U). Which describes the cart at that instant?",
+      "choices": [
+        "It is moving in the $-x$ direction and slowing down.",
+        "It is moving in the $-x$ direction and speeding up.",
+        "It is moving in the $+x$ direction and slowing down.",
+        "It is moving in the $+x$ direction and speeding up."
+      ],
+      "answer": 0,
+      "explanation": "The slope of $x(t)$ is $v = \\frac{dx}{dt}$. A downward slope means $v < 0$, so the cart moves in $-x$. The concavity is the second derivative, $a = \\frac{d^2x}{dt^2}$. Concave up means $a > 0$. The velocity and acceleration have opposite signs, so the speed $\\lvert v \\rvert$ is decreasing: the cart is slowing down. You can see it on the graph too: the downward slope is getting less steep as the curve bends up, and if it keeps bending that way the cart will momentarily stop at the bottom of the U.",
+      "whyWrong": {
+        "1": "Speeding up needs $v$ and $a$ to have the same sign. Here $v < 0$ (downward slope) but $a > 0$ (concave up), so the cart is slowing down.",
+        "2": "A downward slope means $x$ is decreasing, so the velocity is negative and the cart moves in $-x$. The concavity tells you about $a$, not about the direction of motion.",
+        "3": "Both parts are wrong: the downward slope means motion in $-x$, and with $a > 0$ opposite to $v < 0$ the cart is slowing down."
+      }
+    },
+    {
+      "id": "same-at-landing",
+      "type": "mc",
+      "prompt": "A ball is launched from level ground at $40^\\circ$ above the horizontal and lands on the same level ground. Ignore air resistance. Which quantity has the same value just after launch and just before landing?",
+      "choices": [
+        "Its velocity vector",
+        "Its speed",
+        "Its vertical velocity component $v_y$",
+        "The angle of its velocity above the horizontal"
+      ],
+      "answer": 1,
+      "explanation": "Call the launch speed $v_0$. Horizontally nothing changes: $v_x = v_0\\cos 40^\\circ$ the whole flight. Vertically, $v_y = v_0\\sin 40^\\circ - gt$, and the flight lasts $T = \\frac{2v_0\\sin 40^\\circ}{g}$, so at landing $v_y = v_0\\sin 40^\\circ - 2v_0\\sin 40^\\circ = -v_0\\sin 40^\\circ$. The vertical component has the same size but the opposite sign. The speed is $\\sqrt{v_x^2 + v_y^2}$, and squaring removes the sign, so the speed at landing is $\\sqrt{(v_0\\cos 40^\\circ)^2 + (v_0\\sin 40^\\circ)^2} = v_0$, the same as at launch.",
+      "whyWrong": {
+        "0": "A velocity vector includes direction. At launch it points $40^\\circ$ above the horizontal and at landing $40^\\circ$ below, so the vectors differ even though their magnitudes match.",
+        "2": "$v_y$ has the same size but reverses sign: $+v_0\\sin 40^\\circ$ at launch and $-v_0\\sin 40^\\circ$ at landing.",
+        "3": "At landing the velocity points $40^\\circ$ below the horizontal, which is $-40^\\circ$ above it. The angle has the same size but the opposite sense."
+      }
+    },
+    {
+      "id": "oncoming-cars",
+      "type": "mc",
+      "prompt": "On a straight road, car A drives east at 25 m/s and car B drives west at 15 m/s, both measured relative to the road. What is the velocity of car B relative to car A?",
+      "choices": [
+        "10 m/s west",
+        "40 m/s east",
+        "40 m/s west",
+        "10 m/s east"
+      ],
+      "answer": 2,
+      "explanation": "Take east as $+x$. Then $v_{A/\\text{road}} = +25\\ \\text{m/s}$ and $v_{B/\\text{road}} = -15\\ \\text{m/s}$. Use $v_{B/A} = v_{B/\\text{road}} + v_{\\text{road}/A}$ with $v_{\\text{road}/A} = -v_{A/\\text{road}} = -25\\ \\text{m/s}$: $v_{B/A} = -15 + (-25) = -40\\ \\text{m/s}$. The driver of A sees B coming toward them at 40 m/s, moving west.",
+      "whyWrong": {
+        "0": "This subtracts the speeds, $25 - 15$, as if the cars moved the same way. They move in opposite directions, so relative to A, car B's westward speed adds to the road's westward motion: $15 + 25 = 40\\ \\text{m/s}$.",
+        "1": "The size is right but the direction is reversed. 40 m/s east is the velocity of A relative to B, since $v_{A/B} = -v_{B/A}$.",
+        "3": "This subtracts the speeds and also flips the direction. With signs, $v_{B/A} = v_{B/\\text{road}} - v_{A/\\text{road}} = -15 - 25 = -40\\ \\text{m/s}$."
+      }
+    },
+    {
+      "id": "speed-versus-velocity",
+      "type": "mc",
+      "prompt": "For any motion of an object over any time interval, which statement must be true?",
+      "choices": [
+        "The average speed is greater than or equal to the magnitude of the average velocity.",
+        "The average speed equals the magnitude of the average velocity.",
+        "If the average velocity is zero, the object was at rest for the whole interval.",
+        "The magnitude of the average velocity is larger than the average speed whenever the object turns around."
+      ],
+      "answer": 0,
+      "explanation": "Average speed is $\\frac{\\text{distance}}{\\Delta t}$ and the magnitude of average velocity is $\\frac{\\lvert \\Delta \\vec{r} \\rvert}{\\Delta t}$, with the same $\\Delta t$. The distance is the total length of the path, and no path between two points is shorter than the straight line joining them, which has length $\\lvert \\Delta \\vec{r} \\rvert$. So distance $\\ge \\lvert \\Delta \\vec{r} \\rvert$, and dividing both by $\\Delta t$ gives average speed $\\ge \\lvert \\vec{v}_{\\text{avg}} \\rvert$. They are equal only for motion in a straight line without turning around.",
+      "whyWrong": {
+        "1": "This is only true for straight line motion that never turns around. A runner who does one lap of a 400 m track in 80 s has an average speed of 5 m/s but an average velocity of 0.",
+        "2": "Zero average velocity only means the object ended where it started. It can move the whole time, like the runner finishing a full lap.",
+        "3": "This has it backward. Turning around adds distance without adding displacement, so it makes the average speed larger than the magnitude of the average velocity, never smaller."
+      }
+    },
+    {
+      "id": "perpendicular-acceleration",
+      "type": "mc",
+      "prompt": "At one instant, a moving particle has a nonzero acceleration that is exactly perpendicular to its velocity. Which is true at that instant?",
+      "choices": [
+        "Its speed is increasing.",
+        "Its speed is decreasing.",
+        "Its velocity is not changing.",
+        "Its speed is momentarily not changing, but its direction of motion is changing."
+      ],
+      "answer": 3,
+      "explanation": "The rate of change of speed comes from the part of $\\vec{a}$ along $\\vec{v}$. In symbols, $\\frac{d}{dt}(v^2) = \\frac{d}{dt}(\\vec{v}\\cdot\\vec{v}) = 2\\,\\vec{v}\\cdot\\vec{a}$, and a perpendicular $\\vec{a}$ gives $\\vec{v}\\cdot\\vec{a} = 0$, so the speed is not changing at that instant. But $\\vec{a} = \\frac{d\\vec{v}}{dt} \\ne 0$, so the velocity is changing, and the only thing left to change is its direction. A projectile at its highest point is an example: $\\vec{v}$ is horizontal, $\\vec{a} = g$ points straight down, and the path is bending over the top while the speed is at its minimum.",
+      "whyWrong": {
+        "0": "Speeding up needs a component of $\\vec{a}$ along $\\vec{v}$. A perpendicular acceleration has none, so $\\vec{v}\\cdot\\vec{a} = 0$ and the speed is not changing at that instant.",
+        "1": "Slowing down needs a component of $\\vec{a}$ opposite to $\\vec{v}$. A perpendicular acceleration has none.",
+        "2": "A nonzero acceleration always means the velocity vector is changing, because $\\vec{a} = \\frac{d\\vec{v}}{dt}$. Here the size stays the same for the moment, but the direction turns."
+      }
+    },
+    {
+      "id": "drone-legs",
+      "type": "numeric",
+      "prompt": "A drone flies in a horizontal plane. It first moves 5.0 m in a direction $30^\\circ$ counterclockwise from the $+x$ axis, then moves 8.0 m in the $+y$ direction. What is the magnitude of its total displacement, in m?",
+      "answer": 11.4,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Add components. First leg: $A_x = 5.0\\cos 30^\\circ = 4.33\\ \\text{m}$ and $A_y = 5.0\\sin 30^\\circ = 2.50\\ \\text{m}$. Second leg: $B_x = 0$ and $B_y = 8.0\\ \\text{m}$. Total: $R_x = 4.33\\ \\text{m}$ and $R_y = 2.50 + 8.0 = 10.5\\ \\text{m}$. Magnitude: $R = \\sqrt{4.33^2 + 10.5^2} = \\sqrt{18.75 + 110.25} = \\sqrt{129} = 11.4\\ \\text{m}$. Check with the dot product: the angle between the legs is $90^\\circ - 30^\\circ = 60^\\circ$, so $R^2 = 5.0^2 + 8.0^2 + 2(5.0)(8.0)\\cos 60^\\circ = 25 + 64 + 40 = 129$. If you found 13 m, you added the magnitudes, which only works for legs in the same direction."
+    },
+    {
+      "id": "angle-between-displacements",
+      "type": "numeric",
+      "prompt": "Two displacements are $\\vec{A} = (3.0\\ \\text{m})\\,\\hat{x} + (4.0\\ \\text{m})\\,\\hat{y}$ and $\\vec{B} = (5.0\\ \\text{m})\\,\\hat{x} - (12.0\\ \\text{m})\\,\\hat{y}$. What is the angle between them, in degrees?",
+      "answer": 120.5,
+      "unit": "°",
+      "tolerance": 0.02,
+      "explanation": "Use $\\vec{A}\\cdot\\vec{B} = A_xB_x + A_yB_y = AB\\cos\\phi$. The dot product is $(3.0)(5.0) + (4.0)(-12.0) = 15 - 48 = -33\\ \\text{m}^2$. The magnitudes are $A = \\sqrt{3.0^2 + 4.0^2} = 5.0\\ \\text{m}$ and $B = \\sqrt{5.0^2 + 12.0^2} = 13\\ \\text{m}$. So $\\cos\\phi = \\frac{-33}{(5.0)(13)} = -0.5077$ and $\\phi = 120.5^\\circ$. The negative dot product says the angle is more than $90^\\circ$. Check with directions: $\\vec{A}$ points $\\tan^{-1}\\frac{4.0}{3.0} = 53.13^\\circ$ above $+x$ and $\\vec{B}$ points $\\tan^{-1}\\frac{12.0}{5.0} = 67.38^\\circ$ below $+x$, so the angle between them is $53.13^\\circ + 67.38^\\circ = 120.5^\\circ$."
+    },
+    {
+      "id": "back-to-back-intervals",
+      "type": "numeric",
+      "prompt": "A cart moves in one direction along a straight track with constant acceleration. It covers 20 m during one 2.0 s interval and 30 m during the next 2.0 s interval, right after the first. What was its speed at the start of the first interval, in m/s?",
+      "answer": 7.5,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "Let $v_0$ be the speed at the start and $T = 2.0\\ \\text{s}$. First interval: $20 = v_0T + \\frac{1}{2}aT^2 = 2.0v_0 + 2.0a$. Over both intervals together, the cart covers $50\\ \\text{m}$ in $4.0\\ \\text{s}$: $50 = 4.0v_0 + \\frac{1}{2}a(4.0)^2 = 4.0v_0 + 8.0a$. Doubling the first equation gives $40 = 4.0v_0 + 4.0a$, and subtracting it from the second gives $10 = 4.0a$, so $a = 2.5\\ \\text{m/s}^2$. Then $20 = 2.0v_0 + 2.0(2.5)$, so $v_0 = \\frac{20 - 5.0}{2.0} = 7.5\\ \\text{m/s}$. Check the second interval: at $t = 2.0\\ \\text{s}$ the speed is $7.5 + 2.5(2.0) = 12.5\\ \\text{m/s}$, and $12.5(2.0) + \\frac{1}{2}(2.5)(2.0)^2 = 25 + 5.0 = 30\\ \\text{m}$, as given. If you found 10 m/s, you used the first interval's average speed, $\\frac{20}{2.0}$, which is the speed at the middle of that interval, not at its start."
+    },
+    {
+      "id": "cliff-impact-angle",
+      "type": "numeric",
+      "prompt": "A stone is thrown from the top edge of a cliff 14.7 m high, with a velocity of 12 m/s horizontally and 9.8 m/s upward. It lands on flat ground level with the base of the cliff. Ignore air resistance and use $g = 9.8\\ \\text{m/s}^2$. Just before it lands, at what angle below the horizontal is the stone moving, in degrees?",
+      "answer": 58.5,
+      "unit": "°",
+      "tolerance": 0.02,
+      "explanation": "Take $+y$ up with $y = 0$ at the base. Flight time: $0 = 14.7 + 9.8t - 4.9t^2$. Divide by $-4.9$: $t^2 - 2t - 3 = 0$, so $(t - 3)(t + 1) = 0$ and $t = 3.0\\ \\text{s}$ (the negative root is before the throw). Vertical velocity at landing: $v_y = 9.8 - 9.8(3.0) = -19.6\\ \\text{m/s}$. Check with $v_y^2 = v_{y0}^2 + 2g(14.7) = 96.04 + 288.12 = 384.16$, so $\\lvert v_y \\rvert = 19.6\\ \\text{m/s}$. The horizontal velocity is still $12\\ \\text{m/s}$. The angle below the horizontal is $\\tan^{-1}\\frac{19.6}{12} = \\tan^{-1}(1.633) = 58.5^\\circ$. You cannot use the level ground range formula here, because the stone lands 14.7 m below its launch point."
+    },
+    {
+      "id": "walkway-round-trip",
+      "type": "mc",
+      "prompt": "An airport moving walkway is 60 m long, and its belt moves at 0.80 m/s relative to the floor. A traveler walks at a steady 1.2 m/s relative to the belt. They walk the full length in the direction the belt moves, turn around instantly, and walk on the belt back to where they started. How long does the round trip take?",
+      "choices": [
+        "100 s",
+        "180 s",
+        "150 s",
+        "60.0 s"
+      ],
+      "answer": 1,
+      "explanation": "Find each leg's velocity relative to the floor with $\\vec{v}_{\\text{traveler/floor}} = \\vec{v}_{\\text{traveler/belt}} + \\vec{v}_{\\text{belt/floor}}$. Going with the belt: $1.2 + 0.80 = 2.0\\ \\text{m/s}$, so that leg takes $\\frac{60}{2.0} = 30\\ \\text{s}$. Coming back against the belt: $-1.2 + 0.80 = -0.40\\ \\text{m/s}$, a speed of $0.40\\ \\text{m/s}$, so that leg takes $\\frac{60}{0.40} = 150\\ \\text{s}$. The round trip takes $30 + 150 = 180\\ \\text{s}$. The belt helps on one leg and hurts on the other, but it does not cancel out, because the traveler spends much longer on the slow leg.",
+      "whyWrong": {
+        "0": "This assumes the belt's help and hindrance cancel, giving $\\frac{120}{1.2} = 100\\ \\text{s}$. Times add, not speeds: the slow leg lasts 150 s while the fast leg saves only 20 s compared with walking on still ground.",
+        "2": "150 s is only the return leg. The forward leg adds another $\\frac{60}{2.0} = 30\\ \\text{s}$.",
+        "3": "This uses the forward ground speed of 2.0 m/s for both legs, $\\frac{120}{2.0}$. On the way back the belt moves against the traveler, so their ground speed is only $1.2 - 0.80 = 0.40\\ \\text{m/s}$."
+      }
+    },
+    {
+      "id": "trip-average-velocity",
+      "type": "numeric",
+      "prompt": "A train on a straight track starts from rest and speeds up uniformly to 12 m/s in 4.0 s. It then cruises at 12 m/s for 6.0 s, and finally slows uniformly to a stop in 3.0 s. It never reverses. What is its average velocity for the whole 13 s trip, in m/s?",
+      "answer": 8.77,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "The displacement is the area under the $v(t)$ graph, found stage by stage. Speeding up: a triangle, $\\frac{1}{2}(4.0)(12) = 24\\ \\text{m}$. Cruising: a rectangle, $(6.0)(12) = 72\\ \\text{m}$. Slowing: a triangle, $\\frac{1}{2}(3.0)(12) = 18\\ \\text{m}$. Total: $24 + 72 + 18 = 114\\ \\text{m}$. Average velocity: $\\frac{\\Delta x}{\\Delta t} = \\frac{114\\ \\text{m}}{13\\ \\text{s}} = 8.77\\ \\text{m/s}$. Averaging the three stage speeds ($6.0$, $12$, $6.0$) as plain numbers gives 8.0 m/s, which is wrong because the stages last different times; the time average weights the 12 m/s stage by its 6.0 s."
+    },
+    {
+      "id": "ledge-passed-twice",
+      "type": "mc",
+      "prompt": "A ball is thrown straight up from ground level. It passes a window ledge on the way up at $t = 0.50\\ \\text{s}$ and passes the same ledge on the way down at $t = 1.50\\ \\text{s}$, both measured from the throw. Ignore air resistance and use $g = 9.8\\ \\text{m/s}^2$. How high is the ledge above the launch point?",
+      "choices": [
+        "4.90 m",
+        "1.23 m",
+        "3.68 m",
+        "7.35 m"
+      ],
+      "answer": 2,
+      "explanation": "The motion is symmetric about the top, so the top comes halfway between the two passes, at $t = \\frac{0.50 + 1.50}{2} = 1.00\\ \\text{s}$. At the top $v_y = 0$, so $v_0 - 9.8(1.00) = 0$ and $v_0 = 9.8\\ \\text{m/s}$. The ledge height is $y(0.50) = 9.8(0.50) - 4.9(0.50)^2 = 4.90 - 1.225 = 3.675 = 3.68\\ \\text{m}$. Check the other pass: $y(1.50) = 9.8(1.50) - 4.9(1.50)^2 = 14.7 - 11.025 = 3.675\\ \\text{m}$. A shortcut: the two times are the roots of $\\frac{1}{2}gt^2 - v_0t + h = 0$, whose product is $\\frac{2h}{g}$, so $h = \\frac{1}{2}g\\,t_1t_2 = 4.9(0.50)(1.50) = 3.675\\ \\text{m}$.",
+      "whyWrong": {
+        "0": "4.90 m is the highest point, $\\frac{v_0^2}{2g} = \\frac{9.8^2}{19.6}$, reached at $t = 1.00\\ \\text{s}$. The ledge is below the top, since the ball passes it while still moving.",
+        "1": "This is $\\frac{1}{2}g(0.50)^2$, the distance a ball dropped from rest falls in 0.50 s. The thrown ball starts at 9.8 m/s upward, so its height also has the $v_0t$ term.",
+        "3": "This is $g\\,t_1t_2 = 9.8(0.50)(1.50)$, missing the factor $\\frac{1}{2}$. The product of the roots of $\\frac{1}{2}gt^2 - v_0t + h = 0$ is $\\frac{h}{g/2} = \\frac{2h}{g}$."
+      }
+    },
+    {
+      "id": "target-launch-speed",
+      "type": "numeric",
+      "prompt": "A ball is launched at $45^\\circ$ above the horizontal toward a small target that is 20 m away horizontally and 5.0 m higher than the launch point. Ignore air resistance and use $g = 9.8\\ \\text{m/s}^2$. What launch speed makes the ball pass through the target, in m/s?",
+      "answer": 16.2,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "Eliminate time. Horizontally $x = v_0\\cos 45^\\circ\\,t$, so $t = \\frac{x}{v_0\\cos 45^\\circ}$. Put this into $y = v_0\\sin 45^\\circ\\,t - \\frac{1}{2}gt^2$ to get the path $y = x\\tan 45^\\circ - \\frac{gx^2}{2v_0^2\\cos^2 45^\\circ}$. With $\\tan 45^\\circ = 1$ and $\\cos^2 45^\\circ = 0.5$: $5.0 = 20 - \\frac{9.8(20)^2}{v_0^2}$, so $\\frac{3920}{v_0^2} = 15$, $v_0^2 = 261.3\\ \\text{m}^2/\\text{s}^2$, and $v_0 = 16.2\\ \\text{m/s}$. Check: $v_x = 16.17(0.7071) = 11.43\\ \\text{m/s}$, so $t = \\frac{20}{11.43} = 1.750\\ \\text{s}$, and $y = 11.43(1.750) - 4.9(1.750)^2 = 20.0 - 15.0 = 5.0\\ \\text{m}$. At that moment $v_y = 11.43 - 9.8(1.750) = -5.7\\ \\text{m/s}$, so the ball is on its way down when it reaches the target."
+    },
+    {
+      "id": "velocity-points-up",
+      "type": "numeric",
+      "prompt": "A particle moves in the $xy$ plane with position $x(t) = t^3 - 3t$ and $y(t) = 3t^2$, where $x$ and $y$ are in meters and $t$ is in seconds. At the first instant after $t = 0$ when its velocity points straight in the $+y$ direction, what is the magnitude of its acceleration, in m/s²?",
+      "answer": 8.49,
+      "unit": "m/s²",
+      "tolerance": 0.02,
+      "explanation": "Differentiate each component. Velocity: $v_x = 3t^2 - 3$ and $v_y = 6t$ (m/s). Acceleration: $a_x = 6t$ and $a_y = 6$ (m/s²). The velocity points straight in $+y$ when $v_x = 0$ and $v_y > 0$. $3t^2 - 3 = 0$ gives $t = 1.0\\ \\text{s}$ (the root $t = -1$ is before $t = 0$), and there $v_y = 6.0\\ \\text{m/s} > 0$. The acceleration at $t = 1.0\\ \\text{s}$ is $(6.0, 6.0)$ m/s², with magnitude $\\sqrt{6.0^2 + 6.0^2} = 6\\sqrt{2} = 8.49\\ \\text{m/s}^2$. The acceleration is not zero just because one velocity component is: $a_x = 6.0\\ \\text{m/s}^2$ is what makes $v_x$ pass through zero and turn positive."
+    },
+    {
+      "id": "coasting-drag",
+      "type": "numeric",
+      "prompt": "A boat moving in a straight line at 12 m/s shuts off its engine. From then on, water drag gives it an acceleration $a = -kv$, where $v$ is its velocity and $k = 0.50\\ \\text{s}^{-1}$. How far does the boat travel while its speed drops from 12 m/s to 3.0 m/s, in m?",
+      "answer": 18,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "The acceleration depends on $v$, so the constant acceleration equations do not apply. Use the chain rule to trade $t$ for $x$: $a = \\frac{dv}{dt} = \\frac{dv}{dx}\\frac{dx}{dt} = v\\frac{dv}{dx}$. Then $v\\frac{dv}{dx} = -kv$ gives $\\frac{dv}{dx} = -k$, so the speed drops by the same amount for each meter traveled: $v = v_0 - kx$. Setting $v = 3.0$: $x = \\frac{v_0 - v}{k} = \\frac{12 - 3.0}{0.50} = 18\\ \\text{m}$. Check with time: $\\frac{dv}{dt} = -kv$ gives $v = v_0e^{-kt}$, so $3.0 = 12e^{-0.50t}$ and $t = \\frac{\\ln 4}{0.50} = 2.77\\ \\text{s}$. Integrating, $x = \\frac{v_0}{k}\\left(1 - e^{-kt}\\right) = 24(1 - 0.25) = 18\\ \\text{m}$."
+    },
+    {
+      "id": "speed-grows-with-root-x",
+      "type": "mc",
+      "prompt": "A bead slides along a straight wire in the $+x$ direction. For $x > 0$, its velocity depends on its position as $v = \\beta\\sqrt{x}$, where $\\beta = 4.0\\ \\text{m}^{1/2}/\\text{s}$ and $x$ is in meters. What is the bead's acceleration while $x > 0$?",
+      "choices": [
+        "A constant $8.0\\ \\text{m/s}^2$",
+        "A constant $16\\ \\text{m/s}^2$",
+        "It decreases as $x$ grows, because $\\frac{dv}{dx} = \\frac{\\beta}{2\\sqrt{x}}$ decreases.",
+        "Zero, because $v$ depends on $x$ and not directly on $t$."
+      ],
+      "answer": 0,
+      "explanation": "Use the chain rule: $a = \\frac{dv}{dt} = \\frac{dv}{dx}\\frac{dx}{dt} = \\frac{dv}{dx}\\,v$. Here $\\frac{dv}{dx} = \\frac{\\beta}{2\\sqrt{x}}$, so $a = \\frac{\\beta}{2\\sqrt{x}}\\cdot\\beta\\sqrt{x} = \\frac{\\beta^2}{2} = \\frac{(4.0)^2}{2} = 8.0\\ \\text{m/s}^2$, the same at every $x$. Check: squaring the given relation, $v^2 = \\beta^2x = 16x$, which matches the constant acceleration equation $v^2 = 2ax$ from rest at $x = 0$ with $a = 8.0\\ \\text{m/s}^2$.",
+      "whyWrong": {
+        "1": "This is $\\beta^2$, missing the factor $\\frac{1}{2}$ from $\\frac{d}{dx}\\sqrt{x} = \\frac{1}{2\\sqrt{x}}$. Equivalently, $v^2 = 16x$ means $2a = 16$, not $a = 16$.",
+        "2": "$\\frac{dv}{dx}$ is not the acceleration. The acceleration is $\\frac{dv}{dt} = v\\frac{dv}{dx}$, and the growing $v$ exactly cancels the shrinking $\\frac{dv}{dx}$.",
+        "3": "The bead's position changes with time, so $v = \\beta\\sqrt{x(t)}$ changes with time too. Writing $v$ in terms of $x$ hides the time dependence but does not remove it."
+      }
+    },
+    {
+      "id": "farthest-from-start",
+      "type": "numeric",
+      "prompt": "A particle moves along the $x$ axis with velocity $v(t) = t^2 - 5t + 4$, where $v$ is in m/s and $t$ is in seconds. During the interval $0 \\le t \\le 5.0\\ \\text{s}$, what is the greatest distance between the particle and the point where it was at $t = 0$, in m?",
+      "answer": 2.67,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "The displacement from the start is $\\Delta x(t) = \\int_0^t (t'^2 - 5t' + 4)\\,dt' = \\frac{t^3}{3} - \\frac{5t^2}{2} + 4t$ (m). Its largest and smallest values occur where $v = 0$ or at the ends of the interval. $v = (t - 1)(t - 4) = 0$ at $t = 1$ and $t = 4$. Evaluate: $\\Delta x(1) = \\frac{1}{3} - \\frac{5}{2} + 4 = 1.83\\ \\text{m}$; $\\Delta x(4) = \\frac{64}{3} - 40 + 16 = -\\frac{8}{3} = -2.67\\ \\text{m}$; $\\Delta x(5) = \\frac{125}{3} - \\frac{125}{2} + 20 = -0.83\\ \\text{m}$; and $\\Delta x(0) = 0$. The particle goes 1.83 m in $+x$, turns around, passes the start, reaches 2.67 m on the $-x$ side at $t = 4\\ \\text{s}$, then turns back. The greatest distance from the start is $\\lvert -2.67 \\rvert = 2.67\\ \\text{m}$. The final displacement, $-0.83\\ \\text{m}$, is smaller, because the particle had already turned back."
+    },
+    {
+      "id": "ships-closest-approach",
+      "type": "numeric",
+      "prompt": "Ship A sails due east at 8.0 m/s. At $t = 0$, ship B is 300 m due north of ship A and sails due south at 6.0 m/s. Both keep constant velocities. What is the smallest distance between the two ships, in m?",
+      "answer": 240,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Work in ship A's frame, with east as $+x$ and north as $+y$. B's velocity relative to A is $\\vec{v}_{B/A} = \\vec{v}_B - \\vec{v}_A = (0, -6.0) - (8.0, 0) = (-8.0, -6.0)$ m/s. B starts at $(0, 300)$ m relative to A, so its relative position is $\\vec{r}(t) = (-8.0t,\\ 300 - 6.0t)$ m. The squared distance is $r^2 = 64t^2 + (300 - 6.0t)^2 = 100t^2 - 3600t + 90000$. Set $\\frac{d(r^2)}{dt} = 200t - 3600 = 0$, so $t = 18\\ \\text{s}$. Then $r^2 = 100(324) - 3600(18) + 90000 = 32400 - 64800 + 90000 = 57600\\ \\text{m}^2$, and $r = 240\\ \\text{m}$. Check: at $t = 18\\ \\text{s}$, $\\vec{r} = (-144, 192)$ m and $\\vec{r}\\cdot\\vec{v}_{B/A} = (-144)(-8.0) + (192)(-6.0) = 1152 - 1152 = 0$, so the separation is perpendicular to the relative velocity, as it must be at closest approach."
+    },
+    {
+      "id": "launch-from-speeding-cart",
+      "type": "mc",
+      "prompt": "A cart rolls along a level track. At the instant its speed is 4.0 m/s, while it is speeding up at a constant 2.0 m/s², a launcher on the cart fires a ball straight up relative to the cart at 9.8 m/s. The cart keeps the same acceleration. Ignore air resistance and use $g = 9.8\\ \\text{m/s}^2$. When the ball comes back down to the launcher's height, where is it relative to the launcher?",
+      "choices": [
+        "Right at the launcher",
+        "4.0 m behind the launcher",
+        "4.0 m ahead of the launcher",
+        "8.0 m behind the launcher"
+      ],
+      "answer": 1,
+      "explanation": "Work in the ground frame. At launch the ball has the cart's horizontal velocity, 4.0 m/s, plus 9.8 m/s upward. Flight time: $T = \\frac{2(9.8)}{9.8} = 2.0\\ \\text{s}$. Horizontally nothing pushes the ball, so it moves $4.0(2.0) = 8.0\\ \\text{m}$. The cart keeps accelerating: it moves $4.0(2.0) + \\frac{1}{2}(2.0)(2.0)^2 = 8.0 + 4.0 = 12\\ \\text{m}$. The ball comes down $12 - 8.0 = 4.0\\ \\text{m}$ behind the launcher. In the cart's frame, which accelerates forward, the ball drifts backward with relative acceleration $-2.0\\ \\text{m/s}^2$, so $\\Delta x = -\\frac{1}{2}(2.0)(2.0)^2 = -4.0\\ \\text{m}$.",
+      "whyWrong": {
+        "0": "The ball returns to the launcher only if the cart's velocity stays constant. Here the cart speeds up after launch, but the ball keeps the 4.0 m/s it had at launch, so the cart pulls ahead.",
+        "2": "The ball ends up behind, not ahead. It keeps moving at 4.0 m/s while the cart speeds up beyond 4.0 m/s, so the cart gets ahead of the ball.",
+        "3": "This uses $a T^2 = 2.0(2.0)^2$ for the extra distance the cart covers, missing the factor $\\frac{1}{2}$. The cart's extra distance is $\\frac{1}{2}aT^2 = 4.0\\ \\text{m}$."
+      }
     }
   ]
 }

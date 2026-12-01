@@ -5,7 +5,12 @@
       "id": "two-cavities",
       "type": "mc",
       "prompt": "An isolated metal block has a net charge of $+4.0$ nC and contains two separate, closed cavities. A bead with charge $+3.0$ nC is held inside one cavity and a bead with charge $-5.0$ nC is held inside the other. Neither bead touches the metal. In equilibrium, what is the charge on the outer surface of the block?",
-      "choices": ["$-2.0$ nC", "$+2.0$ nC", "$+4.0$ nC", "$+6.0$ nC"],
+      "choices": [
+        "$-2.0$ nC",
+        "$+2.0$ nC",
+        "$+4.0$ nC",
+        "$+6.0$ nC"
+      ],
       "answer": 1,
       "explanation": "Draw a Gaussian surface inside the metal around one cavity. The field in the metal is zero, so the flux is zero and the surface encloses zero net charge. Each cavity wall must therefore carry the opposite of its bead: $-3.0$ nC on the first wall and $+5.0$ nC on the second. The block's own charge is still $+4.0$ nC, and it all lies on surfaces, so $Q_{\\text{outer}} + (-3.0) + (+5.0) = +4.0$, which gives $Q_{\\text{outer}} = +2.0$ nC. Check: from outside, the outer surface shows the total charge of block and beads, $4.0 + 3.0 - 5.0 = +2.0$ nC.",
       "whyWrong": {
@@ -27,7 +32,12 @@
       "id": "coaxial-wider-shell",
       "type": "mc",
       "prompt": "A long capacitor is made of a metal rod of radius $2.0$ mm inside a coaxial metal tube of inner radius $6.0$ mm, with air between them. Its capacitance is $C_0$. The tube is replaced by one of the same length with inner radius $18$ mm. Ignoring the ends, what is the new capacitance?",
-      "choices": ["$\\frac{C_0}{4}$", "$\\frac{C_0}{3}$", "$\\frac{C_0}{2}$", "$C_0$"],
+      "choices": [
+        "$\\frac{C_0}{4}$",
+        "$\\frac{C_0}{3}$",
+        "$\\frac{C_0}{2}$",
+        "$C_0$"
+      ],
       "answer": 2,
       "explanation": "Put charge $Q$ on the rod of length $L$. A cylindrical Gaussian surface of radius $r$ between rod and tube gives $E(2\\pi r L) = \\frac{Q}{\\varepsilon_0}$, so $E = \\frac{Q}{2\\pi\\varepsilon_0 L r}$. Integrate from the rod radius $a$ to the tube radius $b$: $\\Delta V = \\int_a^b \\frac{Q}{2\\pi\\varepsilon_0 L r}\\,dr = \\frac{Q}{2\\pi\\varepsilon_0 L}\\ln\\frac{b}{a}$. So $C = \\frac{Q}{\\Delta V} = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}$. The ratio $b/a$ goes from $3$ to $9$, and $\\ln 9 = 2\\ln 3$. The voltage for the same charge doubles, so the capacitance is halved to $\\frac{C_0}{2}$.",
       "whyWrong": {
@@ -40,7 +50,12 @@
       "id": "slab-connected-or-not",
       "type": "mc",
       "prompt": "Two identical air-filled parallel plate capacitors, A and B, are charged by identical batteries. B's battery is then disconnected while A's stays connected. A slab of dielectric constant $\\kappa$ is slid into each one so that it fills the gap. What is the ratio of the final stored energies, $\\frac{U_A}{U_B}$?",
-      "choices": ["$\\frac{1}{\\kappa^2}$", "$1$", "$\\kappa$", "$\\kappa^2$"],
+      "choices": [
+        "$\\frac{1}{\\kappa^2}$",
+        "$1$",
+        "$\\kappa$",
+        "$\\kappa^2$"
+      ],
       "answer": 3,
       "explanation": "Both start with capacitance $C$, voltage $V$, charge $Q = CV$, and energy $U_0 = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C}$. Both end with capacitance $\\kappa C$. A stays at voltage $V$, so use the formula with $V$: $U_A = \\frac{1}{2}(\\kappa C)V^2 = \\kappa U_0$. B keeps its charge $Q$, so use the formula with $Q$: $U_B = \\frac{Q^2}{2\\kappa C} = \\frac{U_0}{\\kappa}$. The ratio is $\\frac{U_A}{U_B} = \\frac{\\kappa U_0}{U_0/\\kappa} = \\kappa^2$. A gained energy because its battery supplied more charge, while B lost energy because its field did work pulling the slab in.",
       "whyWrong": {
@@ -53,10 +68,280 @@
       "id": "shared-charge-energy-loss",
       "type": "numeric",
       "prompt": "A $4.0$ µF capacitor is charged to $12$ V and disconnected from its battery. It is then connected across a $3.0$ µF capacitor and a $6.0$ µF capacitor that are in series with each other, both uncharged. Once the circuit settles, how much stored energy has been lost, in joules?",
-      "answer": 9.6e-5,
+      "answer": 9.6e-05,
       "unit": "J",
       "tolerance": 0.02,
       "explanation": "The charge available is $Q = (4.0\\ \\mu\\text{F})(12\\ \\text{V}) = 48$ µC, and the starting energy is $\\frac{1}{2}(4.0\\ \\mu\\text{F})(12\\ \\text{V})^2 = 288$ µJ. The series pair is equivalent to $\\frac{(3.0)(6.0)}{3.0 + 6.0} = 2.0$ µF. After the connection, the $4.0$ µF capacitor and the pair share one voltage, so they act in parallel as $4.0 + 2.0 = 6.0$ µF. Charge is conserved on the connected plates, so $\\Delta V = \\frac{48\\ \\mu\\text{C}}{6.0\\ \\mu\\text{F}} = 8.0$ V. The final energy is $\\frac{1}{2}(6.0\\ \\mu\\text{F})(8.0\\ \\text{V})^2 = 192$ µJ. The loss is $288 - 192 = 96$ µJ $= 9.6 \\times 10^{-5}$ J, mostly as heat in the wires while charge flows. Assuming that energy is conserved, or that the voltage stays at 12 V, gives a wrong result: it is charge that is conserved. Adding the series pair as $3.0 + 6.0 = 9.0$ µF is also a trap, since capacitances add directly only in parallel."
+    },
+    {
+      "id": "teardrop-tip-field",
+      "type": "mc",
+      "prompt": "An isolated metal object carries a net positive charge and is in electrostatic equilibrium. It is shaped like a teardrop: one end is a broad rounded bulb, and the other end narrows to a tip with a small radius of curvature. Which statement is true?",
+      "choices": [
+        "The potential at the tip is higher than the potential at the broad end.",
+        "The surface charge density is the same everywhere on the surface.",
+        "The whole object is at one potential, and the field just outside is strongest near the tip.",
+        "Near the tip, the field just outside the surface points along the surface, toward the point."
+      ],
+      "answer": 2,
+      "explanation": "In equilibrium the field inside the metal is zero, so no work is done moving a test charge between any two points in the metal: the whole object is one equipotential. To see how the charge spreads, model the bulb and the tip as two spheres of radii $R_{\\text{big}}$ and $R_{\\text{small}}$ joined by the metal. Equal potential means $\\frac{kQ_{\\text{big}}}{R_{\\text{big}}} = \\frac{kQ_{\\text{small}}}{R_{\\text{small}}}$, so $Q \\propto R$. The surface density is $\\sigma = \\frac{Q}{4\\pi R^2} \\propto \\frac{R}{R^2} = \\frac{1}{R}$, which is largest where the radius of curvature is smallest. The field just outside is $\\frac{\\sigma}{\\varepsilon_0}$, so it is strongest at the tip. This is why sharp points on charged objects are where sparks and corona discharge start.",
+      "whyWrong": {
+        "0": "A conductor in equilibrium has no potential differences inside it. If the tip were at a higher potential, charge would flow through the metal until the difference vanished.",
+        "1": "Uniform density happens only on an isolated sphere. Equal potential across regions of different curvature forces $\\sigma$ to be larger where the surface curves more sharply.",
+        "3": "Any field component along the surface would push the surface charges sideways, so they would not be in equilibrium. The field just outside a conductor in equilibrium is perpendicular to the surface everywhere, including at the tip."
+      }
+    },
+    {
+      "id": "grounded-shell-center-charge",
+      "type": "mc",
+      "prompt": "A point charge $+q$ is held at the center of a thick spherical metal shell that starts with no net charge. The shell is then connected to the ground by a wire, while the point charge stays at the center without touching the metal. Once everything settles, what are the charges on the shell's inner and outer surfaces?",
+      "choices": [
+        "Inner $-q$, outer $0$",
+        "Inner $-q$, outer $+q$",
+        "Inner $0$, outer $0$",
+        "Inner $0$, outer $-q$"
+      ],
+      "answer": 0,
+      "explanation": "First the inner surface: a spherical Gaussian surface inside the metal has zero field on it, so it encloses zero net charge. It encloses $+q$ and the inner surface charge, so $Q_{\\text{inner}} = -q$, whether or not the shell is grounded. Next the outer surface: grounding fixes the shell's potential at zero (taking ground and infinity as the same zero). Outside the shell everything is spherically symmetric, so the potential at the outer surface of radius $R$ is $V = \\frac{k(q + Q_{\\text{inner}} + Q_{\\text{outer}})}{R} = \\frac{kQ_{\\text{outer}}}{R}$. Setting $V = 0$ gives $Q_{\\text{outer}} = 0$. Before grounding the outer surface held $+q$; that charge flowed off to the ground, leaving the shell with net charge $-q$ and no field outside it.",
+      "whyWrong": {
+        "1": "That is the shell before it is grounded. Then the outer surface has $+q$, its potential is $\\frac{kq}{R} \\neq 0$, and the ground wire drains that charge away.",
+        "2": "The inner surface cannot be uncharged: the field inside the metal must be zero, and a Gaussian surface in the metal would otherwise enclose $+q$ alone.",
+        "3": "The inner surface must carry $-q$ to cancel the point charge's field in the metal. With $-q$ on the outer surface too, the potential would be $-\\frac{kq}{R}$, not zero."
+      }
+    },
+    {
+      "id": "series-trio-voltages",
+      "type": "mc",
+      "prompt": "Capacitors of $2.0$ µF, $4.0$ µF, and $8.0$ µF, all initially uncharged, are connected in series across a battery. Which statement is true once they are fully charged?",
+      "choices": [
+        "The $8.0$ µF capacitor has the largest voltage, because it has the largest capacitance.",
+        "All three have the same voltage, because they are in series.",
+        "The $8.0$ µF capacitor holds the most charge.",
+        "The $2.0$ µF capacitor has the largest voltage, 4 times the voltage of the $8.0$ µF capacitor."
+      ],
+      "answer": 3,
+      "explanation": "In series, the plates between capacitors are isolated islands that start with zero net charge, so every capacitor carries the same charge $Q$. Then each voltage is $V = \\frac{Q}{C}$, and the smallest capacitance has the largest voltage. The ratio is $\\frac{V_{2}}{V_{8}} = \\frac{Q/2.0\\ \\mu\\text{F}}{Q/8.0\\ \\mu\\text{F}} = \\frac{8.0}{2.0} = 4$. For a battery of voltage $V_0$: $\\frac{1}{C_{\\text{eq}}} = \\frac{1}{2.0} + \\frac{1}{4.0} + \\frac{1}{8.0} = \\frac{7}{8.0}$ per µF, so $C_{\\text{eq}} = \\frac{8}{7}$ µF and $Q = \\frac{8}{7}V_0$ (µC with $V_0$ in volts). The voltages are $\\frac{4}{7}V_0$, $\\frac{2}{7}V_0$, and $\\frac{1}{7}V_0$, which add to $V_0$.",
+      "whyWrong": {
+        "0": "With equal charge, $V = Q/C$ is smallest for the largest $C$. A big capacitor needs little voltage to hold a given charge.",
+        "1": "Parallel parts share a voltage. Series parts share a charge, and their voltages split in proportion to $1/C$.",
+        "2": "All three hold the same charge. Each charge that leaves one plate of a series pair arrives on the plate of the next, so there is no way for one to hold more."
+      }
+    },
+    {
+      "id": "doubled-battery-factors",
+      "type": "mc",
+      "prompt": "An air-filled parallel plate capacitor is connected to a $6.0$ V battery and fully charged. The battery is replaced by a $12$ V battery, and the plates, the gap, and the air are unchanged. Once it is fully charged again, by what factors have the capacitance $C$, the charge $Q$, and the stored energy $U$ changed?",
+      "choices": [
+        "$C \\times 2$, $Q \\times 2$, $U \\times 4$",
+        "$C$ unchanged, $Q \\times 2$, $U \\times 4$",
+        "$C$ unchanged, $Q \\times 2$, $U \\times 2$",
+        "$C \\times \\frac{1}{2}$, $Q$ unchanged, $U \\times 2$"
+      ],
+      "answer": 1,
+      "explanation": "Capacitance depends only on geometry and material: $C = \\frac{\\varepsilon_0 A}{d}$, and neither $A$ nor $d$ changed, so $C$ is unchanged. The charge is $Q = C\\,\\Delta V$, so doubling $\\Delta V$ from $6.0$ V to $12$ V doubles $Q$. The energy is $U = \\frac{1}{2}C(\\Delta V)^2$, so it changes by $2^2 = 4$. Check with the other form: $U = \\frac{1}{2}Q\\,\\Delta V$, and both $Q$ and $\\Delta V$ doubled, giving $2 \\times 2 = 4$.",
+      "whyWrong": {
+        "0": "$C$ is not proportional to the voltage. The ratio $Q/\\Delta V$ stays the same because $Q$ rises in step with $\\Delta V$.",
+        "2": "This uses $U = \\frac{1}{2}Q\\,\\Delta V$ but doubles only one factor. Both $Q$ and $\\Delta V$ doubled, so $U$ rises by 4.",
+        "3": "This treats $C = Q/\\Delta V$ as if $Q$ were fixed. With a battery connected, $\\Delta V$ is what is set, and charge flows in until $Q = C\\,\\Delta V$."
+      }
+    },
+    {
+      "id": "surface-density-to-field",
+      "type": "numeric",
+      "prompt": "At one spot on the surface of a charged metal object in electrostatic equilibrium, the surface charge density is $-4.0$ µC/m². Using $\\varepsilon_0 = 8.85 \\times 10^{-12}$ C²/(N·m²), what is the size of the electric field just outside the surface at that spot, in V/m?",
+      "answer": 451977,
+      "unit": "V/m",
+      "tolerance": 0.02,
+      "explanation": "Use a small Gaussian pillbox that pokes through the surface. Inside the metal $E = 0$, and just outside the field is perpendicular to the surface, so only the outer face has flux: $EA = \\frac{|\\sigma| A}{\\varepsilon_0}$, which gives $E = \\frac{|\\sigma|}{\\varepsilon_0} = \\frac{4.0 \\times 10^{-6}}{8.85 \\times 10^{-12}} = 4.52 \\times 10^{5}$ V/m. Because $\\sigma$ is negative, the field points into the surface. Using $\\frac{|\\sigma|}{2\\varepsilon_0} = 2.26 \\times 10^{5}$ V/m is the field of a lone thin sheet, which sends half its flux each way; at a conductor all the flux goes outward because the field inside is zero."
+    },
+    {
+      "id": "shielded-empty-cavity",
+      "type": "mc",
+      "prompt": "A metal box with no net charge has an empty, closed cavity inside it, placed off center. A positive point charge is then brought close to the outside of the box, and everything reaches equilibrium. What is the electric field at a point inside the empty cavity?",
+      "choices": [
+        "Zero",
+        "Nonzero, pointing away from the outside charge",
+        "Nonzero, pointing toward the outside charge",
+        "Zero only if the cavity is at the center of the box"
+      ],
+      "answer": 0,
+      "explanation": "The outside charge induces negative charge on the near side of the box's outer surface and positive charge on the far side, arranged so that the field everywhere in the metal is zero. A Gaussian surface in the metal around the cavity has zero flux, so the cavity wall carries zero net charge. It cannot even hold a $+$ patch and a $-$ patch: a field line would then run across the cavity from one to the other, and the line integral of $E$ along it would give a potential difference between two points of the same conductor, which is impossible. So the wall has no charge at all, and with no charge inside, the field in the cavity is zero. This is electrostatic shielding, and it does not depend on where the cavity sits or what shape it has.",
+      "whyWrong": {
+        "1": "The outside charge's own field does reach the cavity, but the induced charges on the outer surface produce a field that cancels it exactly everywhere inside the outer surface, cavity included.",
+        "2": "The negative induced charge on the near side does not leave a net pull inside. The total of all fields inside the outer surface, from the point charge and every induced charge, is zero.",
+        "3": "The argument uses only the zero field in the metal and the single potential of the conductor. Neither depends on the cavity's position or shape."
+      }
+    },
+    {
+      "id": "dielectric-sheet-plate-area",
+      "type": "numeric",
+      "prompt": "You need a $1.0$ nF parallel plate capacitor whose plates are separated by a $0.20$ mm thick plastic sheet with dielectric constant $2.5$ that fills the gap. Ignoring edge effects and using $\\varepsilon_0 = 8.85 \\times 10^{-12}$ F/m, what plate area is needed, in m²?",
+      "answer": 0.00904,
+      "unit": "m²",
+      "tolerance": 0.02,
+      "explanation": "Solve $C = \\frac{\\kappa\\varepsilon_0 A}{d}$ for the area: $A = \\frac{Cd}{\\kappa\\varepsilon_0}$. The numerator is $(1.0 \\times 10^{-9}\\ \\text{F})(2.0 \\times 10^{-4}\\ \\text{m}) = 2.0 \\times 10^{-13}$ F·m, and the denominator is $(2.5)(8.85 \\times 10^{-12}) = 2.2125 \\times 10^{-11}$ F/m. So $A = \\frac{2.0 \\times 10^{-13}}{2.2125 \\times 10^{-11}} = 9.04 \\times 10^{-3}$ m², about $90$ cm², a square roughly $9.5$ cm on a side. Without the plastic ($\\kappa = 1$) the plates would need $2.5$ times the area, $0.0226$ m²."
+    },
+    {
+      "id": "parallel-pair-in-series",
+      "type": "numeric",
+      "prompt": "A $2.0$ µF capacitor and a $4.0$ µF capacitor are connected in parallel. That pair is connected in series with a $3.0$ µF capacitor, and the whole combination is connected across an $18$ V battery. All three capacitors start uncharged. What charge ends up on the $4.0$ µF capacitor, in coulombs?",
+      "answer": 2.4e-05,
+      "unit": "C",
+      "tolerance": 0.02,
+      "explanation": "The parallel pair adds directly: $2.0 + 4.0 = 6.0$ µF. That is in series with $3.0$ µF: $C_{\\text{eq}} = \\frac{(6.0)(3.0)}{6.0 + 3.0} = 2.0$ µF. The battery delivers $Q = C_{\\text{eq}}V = (2.0\\ \\mu\\text{F})(18\\ \\text{V}) = 36$ µC. In series, the $3.0$ µF capacitor and the pair as a whole each carry $36$ µC. The pair's voltage is $\\frac{36\\ \\mu\\text{C}}{6.0\\ \\mu\\text{F}} = 6.0$ V, and the $3.0$ µF capacitor has $\\frac{36}{3.0} = 12$ V; $6.0 + 12 = 18$ V checks. The $4.0$ µF capacitor has $6.0$ V across it, so it holds $(4.0\\ \\mu\\text{F})(6.0\\ \\text{V}) = 24$ µC $= 2.4 \\times 10^{-5}$ C, and the $2.0$ µF capacitor holds the other $12$ µC. Giving the $4.0$ µF capacitor the full $36$ µC forgets that the pair splits the charge."
+    },
+    {
+      "id": "air-breakdown-max-energy",
+      "type": "numeric",
+      "prompt": "An air-filled parallel plate capacitor has plates of area $0.050$ m² separated by $2.0$ mm. Air breaks down when the field reaches $3.0 \\times 10^{6}$ V/m; take that value as exact. Ignoring edge effects and using $\\varepsilon_0 = 8.85 \\times 10^{-12}$ F/m, what is the most energy the capacitor can store without breakdown, in joules?",
+      "answer": 0.0039825,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "Between the plates the field is uniform, so the energy density is the same throughout the gap: $u = \\frac{1}{2}\\varepsilon_0 E^2 = \\frac{1}{2}(8.85 \\times 10^{-12})(3.0 \\times 10^{6})^2 = \\frac{1}{2}(8.85 \\times 10^{-12})(9.0 \\times 10^{12}) = 39.8$ J/m³. The field fills a volume $Ad = (0.050)(2.0 \\times 10^{-3}) = 1.0 \\times 10^{-4}$ m³, so $U = uAd = 3.98 \\times 10^{-3}$ J. Check with circuit quantities: the largest voltage is $Ed = (3.0 \\times 10^{6})(2.0 \\times 10^{-3}) = 6000$ V, $C = \\frac{\\varepsilon_0 A}{d} = \\frac{(8.85 \\times 10^{-12})(0.050)}{2.0 \\times 10^{-3}} = 2.2125 \\times 10^{-10}$ F, and $\\frac{1}{2}CV^2 = \\frac{1}{2}(2.2125 \\times 10^{-10})(3.6 \\times 10^{7}) = 3.98 \\times 10^{-3}$ J."
+    },
+    {
+      "id": "sphere-surface-field-from-potential",
+      "type": "numeric",
+      "prompt": "An isolated metal sphere, far from everything else, carries a charge of $25$ nC, and its potential is $5.0$ kV (taking zero at infinity). Using $k = 8.99 \\times 10^{9}$ N·m²/C², what is the size of the electric field just outside its surface, in V/m?",
+      "answer": 111235,
+      "unit": "V/m",
+      "tolerance": 0.02,
+      "explanation": "The sphere's charge sits on its surface, and outside it acts like a point charge at the center, so $V = \\frac{kQ}{R}$. Solve for the radius: $R = \\frac{kQ}{V} = \\frac{(8.99 \\times 10^{9})(25 \\times 10^{-9})}{5000} = \\frac{224.75}{5000} = 0.04495$ m, about $4.5$ cm. The field just outside is $E = \\frac{kQ}{R^2} = \\frac{V}{R} = \\frac{5000}{0.04495} = 1.11 \\times 10^{5}$ V/m. Note that $E = V/R$ is not $\\Delta V = Ed$ for a uniform field; it comes from $\\frac{kQ}{R^2} = \\frac{1}{R}\\cdot\\frac{kQ}{R}$ and holds only at the surface of a sphere."
+    },
+    {
+      "id": "slab-fills-half-area",
+      "type": "mc",
+      "prompt": "An air-filled parallel plate capacitor has capacitance $C_0$. A slab with dielectric constant $3.0$, exactly as thick as the gap, is slid in so that it covers exactly half of the plate area and the other half stays air. Ignoring edge effects, what is the new capacitance?",
+      "choices": [
+        "$1.5C_0$",
+        "$2C_0$",
+        "$3C_0$",
+        "$4C_0$"
+      ],
+      "answer": 1,
+      "explanation": "Both halves sit between the same two plates, so they have the same voltage: they act as two capacitors in parallel. Each half has area $\\frac{A}{2}$ and gap $d$. The air half is $\\frac{\\varepsilon_0 (A/2)}{d} = \\frac{C_0}{2}$, and the filled half is $\\frac{\\kappa\\varepsilon_0 (A/2)}{d} = \\frac{3.0\\,C_0}{2}$. In parallel they add: $C = \\frac{C_0}{2} + \\frac{3.0\\,C_0}{2} = 2.0\\,C_0$. In general, a slab covering a fraction $f$ of the area gives $C = C_0[1 + (\\kappa - 1)f]$, which rises steadily from $C_0$ to $\\kappa C_0$ as the slab slides in.",
+      "whyWrong": {
+        "0": "That is the series result for a slab covering the full area but only half the thickness: $\\frac{(6C_0)(2C_0)}{6C_0 + 2C_0} = 1.5C_0$. Side by side regions share a voltage, so they are in parallel.",
+        "2": "That is the result for a gap completely filled with the slab. Here only half the area has the dielectric.",
+        "3": "This adds $\\kappa C_0 + C_0$, treating each half as a full size capacitor. Each half has only half the plate area, so each contributes half as much."
+      }
+    },
+    {
+      "id": "thick-slab-on-one-plate",
+      "type": "numeric",
+      "prompt": "A parallel plate capacitor has plates of area $0.020$ m² separated by $3.0$ mm. A slab with dielectric constant $4.0$, thickness $2.0$ mm, and the same area as the plates lies flat against one plate, leaving a $1.0$ mm air gap next to the other plate. Ignoring edge effects and using $\\varepsilon_0 = 8.85 \\times 10^{-12}$ F/m, what is the capacitance, in farads?",
+      "answer": 1.18e-10,
+      "unit": "F",
+      "tolerance": 0.02,
+      "explanation": "The slab and the air layer are stacked between the plates, so the same charge passes through both and their voltages add: they act as two capacitors in series. Slab: $C_s = \\frac{\\kappa\\varepsilon_0 A}{t} = \\frac{(4.0)(8.85 \\times 10^{-12})(0.020)}{2.0 \\times 10^{-3}} = 3.54 \\times 10^{-10}$ F. Air: $C_a = \\frac{\\varepsilon_0 A}{1.0 \\times 10^{-3}} = \\frac{(8.85 \\times 10^{-12})(0.020)}{1.0 \\times 10^{-3}} = 1.77 \\times 10^{-10}$ F. Series: $C = \\frac{C_s C_a}{C_s + C_a} = \\frac{(3.54)(1.77)}{3.54 + 1.77} \\times 10^{-10} = \\frac{6.2658}{5.31} \\times 10^{-10} = 1.18 \\times 10^{-10}$ F. Equivalently, the field in the slab is reduced by $\\kappa$, so the slab acts like $\\frac{2.0}{4.0} = 0.50$ mm of air and $C = \\frac{\\varepsilon_0 A}{1.5\\ \\text{mm}}$, the same answer. Using $\\frac{\\kappa\\varepsilon_0 A}{3.0\\ \\text{mm}}$ treats the gap as fully filled and overestimates $C$."
+    },
+    {
+      "id": "series-pair-one-filled",
+      "type": "mc",
+      "prompt": "Two identical air-filled $6.0$ µF capacitors, initially uncharged, are connected in series across a $12$ V battery, which stays connected the whole time. A slab with dielectric constant $2.0$ is then slid into the first capacitor so that it fills that capacitor's gap. What is the voltage across the second (unfilled) capacitor afterward?",
+      "choices": [
+        "$4.0$ V",
+        "$6.0$ V",
+        "$12$ V",
+        "$8.0$ V"
+      ],
+      "answer": 3,
+      "explanation": "Before the slab, each capacitor has $6.0$ V. Afterward the first capacitor is $\\kappa C = 2.0(6.0) = 12$ µF and the second is still $6.0$ µF. The plates joined between them form an isolated piece of metal that started with zero net charge, so the two capacitors still carry equal charges. $C_{\\text{eq}} = \\frac{(12)(6.0)}{12 + 6.0} = 4.0$ µF, and the battery holds $Q = (4.0\\ \\mu\\text{F})(12\\ \\text{V}) = 48$ µC on each. The second capacitor's voltage is $\\frac{48\\ \\mu\\text{C}}{6.0\\ \\mu\\text{F}} = 8.0$ V, and the first has $\\frac{48}{12} = 4.0$ V; $4.0 + 8.0 = 12$ V checks. Raising one capacitance pulls more charge from the battery, and that larger charge puts more voltage on the unchanged capacitor.",
+      "whyWrong": {
+        "0": "$4.0$ V is the voltage across the filled capacitor. Its larger capacitance means it needs less voltage for the same charge.",
+        "1": "The second capacitor itself was not changed, but its charge was: the battery pushed $48$ µC instead of $36$ µC through the pair, so its voltage rose.",
+        "2": "That would be true only if the first capacitor's voltage dropped to zero, as if it became a wire. A $12$ µF capacitor holding $48$ µC still has $4.0$ V across it."
+      }
+    },
+    {
+      "id": "shell-potential-center-charge",
+      "type": "mc",
+      "prompt": "A point charge of $+6.0$ nC is held at the center of a thick, isolated metal spherical shell with inner radius $5.0$ cm and outer radius $10$ cm. The shell carries a net charge of $-2.0$ nC. Taking zero potential at infinity and $k = 8.99 \\times 10^{9}$ N·m²/C², what is the potential of the shell?",
+      "choices": [
+        "$-180$ V",
+        "$+539$ V",
+        "$+360$ V",
+        "$+719$ V"
+      ],
+      "answer": 2,
+      "explanation": "A Gaussian surface inside the metal encloses zero net charge, so the inner surface holds $-6.0$ nC. The shell's total is $-2.0$ nC, so the outer surface holds $-2.0 - (-6.0) = +4.0$ nC. Outside the shell the arrangement is spherically symmetric with total charge $6.0 - 6.0 + 4.0 = +4.0$ nC, so it acts like a point charge at the center: at the outer surface $V = \\frac{(8.99 \\times 10^{9})(4.0 \\times 10^{-9})}{0.10} = \\frac{35.96}{0.10} = 360$ V. The metal is one equipotential, so the whole shell, inner surface included, is at $+360$ V.",
+      "whyWrong": {
+        "0": "This uses only the shell's own $-2.0$ nC. The point charge also contributes; from outside, the total enclosed charge is $+4.0$ nC.",
+        "1": "This uses only the $+6.0$ nC point charge at $10$ cm and ignores the shell's $-2.0$ nC.",
+        "3": "This puts the $+4.0$ nC total at the inner radius, $5.0$ cm. The potential of the metal is found at its outer surface, where the field outside begins; between $5.0$ and $10$ cm the field is zero and the potential does not change."
+      }
+    },
+    {
+      "id": "unequal-plate-charges-gap-field",
+      "type": "mc",
+      "prompt": "Two large, identical, parallel metal plates, each of area $A$, face each other a small distance apart and are isolated from everything else. Plate 1 carries net charge $+3Q$ and plate 2 carries net charge $-Q$. Ignoring edge effects, what is the size of the electric field in the gap between them?",
+      "choices": [
+        "$\\frac{Q}{\\varepsilon_0 A}$",
+        "$\\frac{2Q}{\\varepsilon_0 A}$",
+        "$\\frac{3Q}{\\varepsilon_0 A}$",
+        "$\\frac{4Q}{\\varepsilon_0 A}$"
+      ],
+      "answer": 1,
+      "explanation": "Treat each plate as a large sheet carrying its total charge. A sheet of charge $q$ makes a field $\\frac{q}{2\\varepsilon_0 A}$ on each side. In the gap, plate 1's field points away from plate 1 with size $\\frac{3Q}{2\\varepsilon_0 A}$, and plate 2's field points toward plate 2 with size $\\frac{Q}{2\\varepsilon_0 A}$. Both point from plate 1 to plate 2, so they add: $E = \\frac{3Q + Q}{2\\varepsilon_0 A} = \\frac{2Q}{\\varepsilon_0 A}$. The surface charges show the same thing. Each outer surface gets half the total, $\\frac{3Q - Q}{2} = +Q$, so the facing surfaces carry $+2Q$ and $-2Q$, and $E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{2Q}{\\varepsilon_0 A}$. Check inside plate 1, adding the four surface sheets in units of $\\frac{Q}{2\\varepsilon_0 A}$ with plate 1 on the left and right as positive: $+1 - 2 + 2 - 1 = 0$, as it must be in a conductor.",
+      "whyWrong": {
+        "0": "This lumps the two plates into a single sheet of net charge $+2Q$ and uses $\\frac{2Q}{2\\varepsilon_0 A}$. In the gap the two plates' fields add rather than act as one sheet.",
+        "2": "This uses $\\frac{\\sigma}{\\varepsilon_0}$ with all of plate 1's charge on its inner face. Part of plate 1's charge, $+Q$, moves to its outer face.",
+        "3": "This gives each plate the full $\\frac{\\sigma}{\\varepsilon_0}$ before adding. A single sheet makes only $\\frac{\\sigma}{2\\varepsilon_0}$; the factor of 2 is counted twice."
+      }
+    },
+    {
+      "id": "pull-isolated-plates-work",
+      "type": "numeric",
+      "prompt": "An air-filled parallel plate capacitor with plates of area $0.010$ m² is charged to $\\pm 40$ nC and then disconnected from its battery. An external agent slowly pulls the plates apart, from a gap of $1.0$ mm to a gap of $3.0$ mm, keeping them parallel. Ignoring edge effects and using $\\varepsilon_0 = 8.85 \\times 10^{-12}$ F/m, how much work does the agent do, in joules?",
+      "answer": 1.81e-05,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "The force on one plate comes from the field of the other plate only, $\\frac{\\sigma}{2\\varepsilon_0} = \\frac{Q}{2\\varepsilon_0 A}$, so $F = \\frac{Q^2}{2\\varepsilon_0 A}$. With $Q$ fixed this does not depend on the gap $x$. Here $Q^2 = (4.0 \\times 10^{-8})^2 = 1.6 \\times 10^{-15}$ C² and $2\\varepsilon_0 A = 2(8.85 \\times 10^{-12})(0.010) = 1.77 \\times 10^{-13}$ F·m, so $F = 9.04 \\times 10^{-3}$ N. Pulling slowly, the agent's force equals this attraction, and $W = \\int_{1.0\\ \\text{mm}}^{3.0\\ \\text{mm}} F\\,dx = F(2.0 \\times 10^{-3}\\ \\text{m}) = 1.81 \\times 10^{-5}$ J. Check with energy: $U = \\frac{Q^2}{2C} = \\frac{Q^2 x}{2\\varepsilon_0 A}$, which goes from $9.04 \\times 10^{-6}$ J to $2.71 \\times 10^{-5}$ J, a rise of $1.81 \\times 10^{-5}$ J. Using the full field $\\frac{Q}{\\varepsilon_0 A}$ for the force would double the answer; a plate does not push on itself."
+    },
+    {
+      "id": "graded-dielectric-capacitance",
+      "type": "numeric",
+      "prompt": "A parallel plate capacitor has plates of area $0.010$ m² separated by $d = 1.0$ mm. The gap is filled with a material whose dielectric constant rises steadily across the gap, $\\kappa(x) = 1 + \\frac{2x}{d}$, where $x$ is the distance from one plate (so $\\kappa$ goes from $1.0$ to $3.0$). Ignoring edge effects and using $\\varepsilon_0 = 8.85 \\times 10^{-12}$ F/m, what is the capacitance, in farads?",
+      "answer": 1.611e-10,
+      "unit": "F",
+      "tolerance": 0.02,
+      "explanation": "Think of the material as many thin layers parallel to the plates, each a capacitor in series with the next. With charge $\\pm Q$ on the plates, the field in the layer at $x$ is reduced by that layer's $\\kappa$: $E(x) = \\frac{Q}{\\kappa(x)\\varepsilon_0 A}$. Integrate across the gap: $\\Delta V = \\int_0^d \\frac{Q}{\\varepsilon_0 A}\\frac{dx}{1 + 2x/d} = \\frac{Q}{\\varepsilon_0 A}\\cdot\\frac{d}{2}\\ln\\left(1 + \\frac{2x}{d}\\right)\\Big\\vert_0^d = \\frac{Qd\\ln 3}{2\\varepsilon_0 A}$. So $C = \\frac{Q}{\\Delta V} = \\frac{2\\varepsilon_0 A}{d\\ln 3}$. Here $\\frac{\\varepsilon_0 A}{d} = \\frac{(8.85 \\times 10^{-12})(0.010)}{1.0 \\times 10^{-3}} = 8.85 \\times 10^{-11}$ F and $\\ln 3 = 1.0986$, so $C = \\frac{2(8.85 \\times 10^{-11})}{1.0986} = 1.61 \\times 10^{-10}$ F. Using the average $\\kappa = 2.0$ would give $1.77 \\times 10^{-10}$ F, which is too high: in series, the low $\\kappa$ layers count for more."
+    },
+    {
+      "id": "coax-inner-energy-fraction",
+      "type": "mc",
+      "prompt": "A long coaxial capacitor has a central rod of radius $1.0$ mm and an outer tube of inner radius $8.0$ mm, with vacuum between them. It holds charges $+Q$ and $-Q$. Ignoring the ends, what fraction of the stored energy lies in the region between $r = 1.0$ mm and $r = 2.0$ mm?",
+      "choices": [
+        "$\\frac{1}{3}$",
+        "$\\frac{1}{7}$",
+        "$\\frac{1}{21}$",
+        "$\\frac{4}{7}$"
+      ],
+      "answer": 0,
+      "explanation": "With charge per length $\\lambda$ on the rod, Gauss's law gives $E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$ in the gap. A thin cylindrical shell of radius $r$, thickness $dr$, and length $L$ has volume $2\\pi r L\\,dr$, so it stores $dU = \\frac{1}{2}\\varepsilon_0 E^2 (2\\pi r L\\,dr) = \\frac{1}{2}\\varepsilon_0 \\frac{\\lambda^2}{4\\pi^2\\varepsilon_0^2 r^2}\\, 2\\pi r L\\,dr = \\frac{\\lambda^2 L}{4\\pi\\varepsilon_0}\\frac{dr}{r}$. The energy between radii $r_1$ and $r_2$ is therefore proportional to $\\ln\\frac{r_2}{r_1}$. The fraction is $\\frac{\\ln(2.0/1.0)}{\\ln(8.0/1.0)} = \\frac{\\ln 2}{3\\ln 2} = \\frac{1}{3}$. Each doubling of radius holds the same energy, so the innermost millimeter holds as much as the region from $4.0$ to $8.0$ mm.",
+      "whyWrong": {
+        "1": "This takes the fraction of the gap's width, $\\frac{1.0\\ \\text{mm}}{7.0\\ \\text{mm}}$, as if the energy were spread evenly with distance. The field is strongest near the rod, so that region holds more.",
+        "2": "This is the fraction of the volume, $\\frac{2.0^2 - 1.0^2}{8.0^2 - 1.0^2} = \\frac{3}{63}$, which assumes uniform energy density. The density falls as $\\frac{1}{r^2}$.",
+        "3": "This integrates the energy density $\\propto \\frac{1}{r^2}$ over $dr$ alone, giving $\\frac{1 - 1/2}{1 - 1/8}$. The volume of each shell grows with $r$, so $dU \\propto \\frac{1}{r^2}\\cdot r\\,dr = \\frac{dr}{r}$."
+      }
+    },
+    {
+      "id": "opposite-polarity-reconnect",
+      "type": "numeric",
+      "prompt": "A $2.0$ µF capacitor is charged to $30$ V and a $4.0$ µF capacitor is charged to $6.0$ V, and both are disconnected from their batteries. They are then connected to each other in parallel, with the positive plate of each joined to the negative plate of the other. Once the charge stops moving, what is the size of the charge on the $2.0$ µF capacitor, in coulombs?",
+      "answer": 1.2e-05,
+      "unit": "C",
+      "tolerance": 0.02,
+      "explanation": "Before connecting: $Q_1 = (2.0\\ \\mu\\text{F})(30\\ \\text{V}) = 60$ µC and $Q_2 = (4.0\\ \\mu\\text{F})(6.0\\ \\text{V}) = 24$ µC. Each wire joins a $+$ plate to a $-$ plate, so one joined pair holds $+60 - 24 = +36$ µC and the other holds $-36$ µC. Charge on each isolated pair is conserved. In parallel the capacitors share one voltage, and the total capacitance is $2.0 + 4.0 = 6.0$ µF, so $V = \\frac{36\\ \\mu\\text{C}}{6.0\\ \\mu\\text{F}} = 6.0$ V. The $2.0$ µF capacitor then holds $(2.0)(6.0) = 12$ µC $= 1.2 \\times 10^{-5}$ C, and the $4.0$ µF holds $24$ µC. The $4.0$ µF capacitor is at $6.0$ V again, but with its polarity reversed. Adding the charges, $60 + 24 = 84$ µC, is the same-polarity hookup and gives $28$ µC on the $2.0$ µF capacitor, which is wrong here. The stored energy drops from $900 + 72 = 972$ µJ to $\\frac{1}{2}(6.0)(6.0)^2 = 108$ µJ."
+    },
+    {
+      "id": "two-layer-spherical-capacitor",
+      "type": "numeric",
+      "prompt": "A metal sphere of radius $3.0$ cm sits at the center of a thin concentric metal shell of radius $12$ cm. The region from $r = 3.0$ cm to $r = 6.0$ cm is filled with a dielectric of constant $2.0$, and the region from $6.0$ cm to $12$ cm is air (take $\\kappa = 1$). Using $k = \\frac{1}{4\\pi\\varepsilon_0} = 8.99 \\times 10^{9}$ N·m²/C², what is the capacitance, in farads?",
+      "answer": 6.674e-12,
+      "unit": "F",
+      "tolerance": 0.02,
+      "explanation": "Put $+Q$ on the sphere and $-Q$ on the shell. By Gauss's law the field at radius $r$ is $\\frac{kQ}{r^2}$, reduced by the dielectric constant where the dielectric is: $E = \\frac{kQ}{\\kappa r^2}$. Integrate across each layer, using $\\int \\frac{dr}{r^2} = -\\frac{1}{r}$. Dielectric layer: $\\Delta V_1 = \\frac{kQ}{2.0}\\left(\\frac{1}{0.030} - \\frac{1}{0.060}\\right) = \\frac{kQ}{2.0}(33.33 - 16.67) = kQ(8.333\\ \\text{m}^{-1})$. Air layer: $\\Delta V_2 = kQ\\left(\\frac{1}{0.060} - \\frac{1}{0.12}\\right) = kQ(16.67 - 8.333) = kQ(8.333\\ \\text{m}^{-1})$. The total is $\\Delta V = kQ(16.67\\ \\text{m}^{-1})$, so $C = \\frac{Q}{\\Delta V} = \\frac{1}{(8.99 \\times 10^{9})(16.67)} = \\frac{0.060\\ \\text{m}}{8.99 \\times 10^{9}} = 6.67 \\times 10^{-12}$ F. For comparison, all air gives $\\frac{1}{k(33.33 - 8.333)} = 4.45 \\times 10^{-12}$ F, and multiplying that by $\\kappa = 2.0$ for the whole gap would give $8.90 \\times 10^{-12}$ F, which is too high because the outer layer is still air."
     }
   ]
 }

@@ -63,6 +63,276 @@
       "unit": "J",
       "tolerance": 0.02,
       "explanation": "First find the potential of the two fixed charges at the final point, adding with signs: $V = k\\left(\\frac{6.0 \\times 10^{-9}}{0.30} + \\frac{-4.0 \\times 10^{-9}}{0.40}\\right) = 180 - 90 = 90$ V. The charge starts at infinity, where $V = 0$, and begins and ends at rest, so your work is $W = q\\,\\Delta V = (-5.0 \\times 10^{-9})(90 - 0) = -4.5 \\times 10^{-7}$ J. The sign is negative because the net effect of the fixed charges is to pull the negative charge in, so you must hold it back. The energy of the two fixed charges with each other does not change, so it is not part of this work. Adding the potentials without signs (270 V) or using $1/r^2$ instead of $1/r$ gives a wrong size."
+    },
+    {
+      "id": "electron-climbs-potential",
+      "type": "mc",
+      "prompt": "An electron moves from a point where $V = 20$ V to a point where $V = 50$ V. The only force on it is the electric force from charges that stay fixed. Which statement is correct?",
+      "choices": [
+        "Its potential energy increases by 30 eV, and its kinetic energy decreases by 30 eV.",
+        "Its potential energy decreases by 30 eV, and its kinetic energy increases by 30 eV.",
+        "Its potential energy and its kinetic energy both increase by 30 eV.",
+        "It cannot make this move, because charges move only toward lower potential."
+      ],
+      "answer": 1,
+      "explanation": "The change in potential energy is $\\Delta U = q\\,\\Delta V = (-e)(50 - 20\\ \\text{V}) = -30$ eV, which is $-(30)(1.60 \\times 10^{-19}) = -4.80 \\times 10^{-18}$ J. Only the electric force does work, so $K + U$ stays constant and $\\Delta K = -\\Delta U = +30$ eV. A negative charge is pushed toward higher potential, and for it that direction is downhill in energy.",
+      "whyWrong": {
+        "0": "This uses $+e$ for the charge. For an electron $q = -e$, so a rise in $V$ is a drop in $U = qV$.",
+        "2": "With only the electric force acting, $K + U$ is conserved, so one cannot rise without the other falling. Both rising would create 60 eV from nothing.",
+        "3": "A positive charge released from rest starts toward lower potential, but a negative one starts toward higher potential. Any charge that is already moving can also coast either way."
+      }
+    },
+    {
+      "id": "field-at-zero-of-potential",
+      "type": "numeric",
+      "prompt": "A $+3.00$ nC point charge is fixed at $x = 0$ and a $-1.00$ nC point charge is fixed at $x = 0.400$ m. With $V = 0$ at infinity, there is exactly one point between the two charges where the potential is zero. Using $k = 8.99 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, what is the magnitude of the electric field at that point, in V/m?",
+      "answer": 1198.7,
+      "unit": "V/m",
+      "tolerance": 0.02,
+      "explanation": "First find the point. Between the charges at position $x$, $V = k\\left(\\frac{3.00 \\times 10^{-9}}{x} - \\frac{1.00 \\times 10^{-9}}{0.400 - x}\\right) = 0$, so $3.00(0.400 - x) = x$, which gives $1.20 = 4x$ and $x = 0.300$ m. That point is 0.300 m from the $+3.00$ nC charge and 0.100 m from the $-1.00$ nC charge. Now add the fields as vectors. The positive charge pushes away from itself, in the $+x$ direction: $E_1 = \\frac{(8.99 \\times 10^9)(3.00 \\times 10^{-9})}{0.300^2} = \\frac{26.97}{0.0900} = 299.7$ V/m. The negative charge pulls toward itself, also in the $+x$ direction: $E_2 = \\frac{(8.99 \\times 10^9)(1.00 \\times 10^{-9})}{0.100^2} = \\frac{8.99}{0.0100} = 899$ V/m. Both point the same way, so $E = 299.7 + 899 = 1198.7 \\approx 1.20 \\times 10^3$ V/m in the $+x$ direction. The potential is zero there, but the field is strong, because the field depends on how $V$ changes, not on its value. Subtracting the two fields (599 V/m) misses that both point toward the negative charge."
+    },
+    {
+      "id": "uniform-field-slanted-move",
+      "type": "mc",
+      "prompt": "A uniform electric field of 500 V/m points in the $+x$ direction. Point $A$ is at the origin and point $B$ is at $(0.30, 0.40)$ m. What is $V_B - V_A$?",
+      "choices": [
+        "$-150$ V",
+        "$-250$ V",
+        "$+150$ V",
+        "$-200$ V"
+      ],
+      "answer": 0,
+      "explanation": "Use $V_B - V_A = -\\int_A^B \\vec{E}\\cdot d\\vec{\\ell}$. For a uniform field this is $-\\vec{E}\\cdot\\Delta\\vec{r} = -(500)(0.30) - (0)(0.40) = -150$ V. Only the part of the move along the field changes the potential. The 0.40 m in $y$ runs along an equipotential plane, since the field has no $y$ component. Moving in the direction of the field takes you to lower potential, so the answer is negative.",
+      "whyWrong": {
+        "1": "This uses the whole 0.50 m displacement. The dot product keeps only the 0.30 m component along the field.",
+        "2": "The sign is backward. Moving along the direction of $\\vec{E}$ lowers the potential, because the field points downhill.",
+        "3": "This uses the 0.40 m in $y$, which is perpendicular to the field and does not change $V$ at all."
+      }
+    },
+    {
+      "id": "assemble-right-triangle-charges",
+      "type": "numeric",
+      "prompt": "Three point charges start very far apart from one another. You move them slowly, each starting and ending at rest, to the corners of a right triangle: $+2.00$ nC at the origin, $-3.00$ nC at $(0.300, 0)$ m, and $+4.00$ nC at $(0, 0.400)$ m. Using $k = 8.99 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, how much total work do you do, in joules? Include the sign.",
+      "answer": -2.158e-07,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "Your total work equals the final potential energy of the system, since it starts at 0 when the charges are far apart and nothing gains kinetic energy. Add $kq_iq_j/r_{ij}$ once for each of the three pairs. The distances are 0.300 m (origin to $x$ axis charge), 0.400 m (origin to $y$ axis charge), and $\\sqrt{0.300^2 + 0.400^2} = 0.500$ m (between the other two). In units of $\\text{nC}^2/\\text{m}$: $\\frac{(2.00)(-3.00)}{0.300} = -20.0$, $\\frac{(2.00)(4.00)}{0.400} = +20.0$, and $\\frac{(-3.00)(4.00)}{0.500} = -24.0$, for a sum of $-24.0\\ \\text{nC}^2/\\text{m} = -24.0 \\times 10^{-18}\\ \\text{C}^2/\\text{m}$. Then $U = (8.99 \\times 10^9)(-24.0 \\times 10^{-18}) = -2.16 \\times 10^{-7}$ J. The negative sign means the charges pull together overall, so you hold them back while bringing them in. Counting each pair twice would double the answer, and leaving out the signs would give $+5.75 \\times 10^{-7}$ J."
+    },
+    {
+      "id": "lopsided-ring-center",
+      "type": "mc",
+      "prompt": "A thin ring of radius $R$ carries total charge $Q > 0$, but the charge is not spread evenly: more of it sits on one side of the ring than the other. With $V = 0$ at infinity, what can you say about the potential $V$ and the field magnitude $E$ at the center of the ring?",
+      "choices": [
+        "$V = kQ/R$ exactly, while $E$ is in general not zero and cannot be found from $Q$ and $R$ alone.",
+        "$V = kQ/R$ and $E = 0$, just as for a uniform ring.",
+        "Both $V$ and $E$ depend on how the charge is spread, so neither can be found from $Q$ and $R$ alone.",
+        "$E = kQ/R^2$, while $V$ cannot be found from $Q$ and $R$ alone."
+      ],
+      "answer": 0,
+      "explanation": "Potential is a scalar: $V = k\\int \\frac{dq}{r}$. Every piece of the ring is the same distance $R$ from the center, so $r$ comes out of the integral and $V = \\frac{k}{R}\\int dq = \\frac{kQ}{R}$, however the charge is spread. The field is a vector sum. On a uniform ring, opposite pieces cancel and $E = 0$. On this ring the denser side wins, so the net field points away from it, and its size depends on exactly how the charge is spread.",
+      "whyWrong": {
+        "1": "The fields of opposite pieces cancel only when those pieces carry equal charge. With more charge on one side, the field at the center is not zero.",
+        "2": "The potential needs only each piece's charge and distance, and every distance is $R$. So $V$ depends only on the total $Q$, while $E$ depends on how the charge is spread.",
+        "3": "$kQ/R^2$ would be the field if all the charge sat at one point of the ring. Also, $V$ can be found, because every piece is the same distance away."
+      }
+    },
+    {
+      "id": "two-beads-fly-apart",
+      "type": "numeric",
+      "prompt": "Two small beads slide without friction on a long, straight, horizontal insulating rod. Bead 1 has mass $1.00 \\times 10^{-6}$ kg and charge $+4.00$ nC. Bead 2 has mass $3.00 \\times 10^{-6}$ kg and charge $+5.00$ nC. They are released from rest 0.100 m apart, and both are free to move. Along the rod only their electric force on each other acts. Using $k = 8.99 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, what is the speed of bead 1 once the beads are very far apart, in m/s?",
+      "answer": 1.642,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "The starting potential energy of the pair is $U = \\frac{kq_1q_2}{r} = \\frac{(8.99 \\times 10^9)(4.00 \\times 10^{-9})(5.00 \\times 10^{-9})}{0.100} = 1.798 \\times 10^{-6}$ J, and it becomes 0 when they are far apart. Both beads move, so this energy is shared. The only forces along the rod are the internal pair, so momentum along the rod stays 0: $m_1v_1 = m_2v_2$, which gives $v_2 = v_1/3$. Energy conservation: $\\frac{1}{2}m_1v_1^2 + \\frac{1}{2}m_2\\left(\\frac{v_1}{3}\\right)^2 = \\frac{1}{2}m_1v_1^2\\left(1 + \\frac{1}{3}\\right) = \\frac{2}{3}(1.00 \\times 10^{-6})v_1^2 = 1.798 \\times 10^{-6}$ J. So $v_1^2 = 2.697\\ \\text{m}^2/\\text{s}^2$ and $v_1 = 1.64$ m/s, with bead 2 at 0.547 m/s. Giving all the energy to bead 1, as if bead 2 were held fixed, gives $\\sqrt{3.596} = 1.90$ m/s, which is too fast."
+    },
+    {
+      "id": "zero-potential-at-a-point",
+      "type": "mc",
+      "prompt": "Several point charges are held fixed, and $V = 0$ at infinity. At point $P$, which is not at any of the charges, the total potential is exactly zero. Which statement must be true?",
+      "choices": [
+        "The electric field at $P$ is zero.",
+        "The total of all the fixed charges is zero.",
+        "A small charge placed at rest at $P$ feels no electric force.",
+        "Moving a small test charge slowly from very far away to $P$, starting and ending at rest, takes zero net work from the person moving it."
+      ],
+      "answer": 3,
+      "explanation": "Your net work to bring a charge $q$ slowly from rest at infinity to rest at $P$ is $W = q\\,\\Delta V = q(V_P - 0) = q(0) = 0$. You may push on some parts of the path and hold back on others, but the total is zero. The value of $V$ at one point says nothing about the field, which depends on how $V$ changes from point to point. For example, $P$ could be 0.100 m from $+2.00$ nC and 0.0500 m from $-1.00$ nC: then $V = k\\left(\\frac{2.00}{0.100} - \\frac{1.00}{0.0500}\\right)$ nC/m $= 0$, even though the field at $P$ is not zero and the total charge is $+1.00$ nC.",
+      "whyWrong": {
+        "0": "Halfway between equal and opposite charges, $V = 0$ but the field is strong. The field is the slope of $V$, not its value.",
+        "1": "The example in the explanation has $V = 0$ at $P$ with a total charge of $+1.00$ nC. Only distances from $P$ matter, so unequal charges can still cancel there.",
+        "2": "The force is $q\\vec{E}$, and $\\vec{E}$ need not be zero where $V$ is zero, as at the midpoint of a dipole."
+      }
+    },
+    {
+      "id": "potential-drop-from-field-graph",
+      "type": "numeric",
+      "prompt": "Along the $x$ axis the electric field points in the $+x$ direction. Its magnitude is a constant 400 V/m from $x = 0$ to $x = 0.250$ m, and from there it decreases linearly to zero at $x = 0.500$ m. What is $V(0) - V(0.500\\ \\text{m})$, in volts?",
+      "answer": 150,
+      "unit": "V",
+      "tolerance": 0.02,
+      "explanation": "From $V_B - V_A = -\\int_A^B E_x\\,dx$, the drop is $V(0) - V(0.500) = \\int_0^{0.500} E_x\\,dx$, the area under the graph of $E_x$ against $x$. The first part is a rectangle: $(400)(0.250) = 100$ V. The second part is a triangle with base 0.250 m and height 400 V/m: $\\frac{1}{2}(0.250)(400) = 50$ V. The total is $100 + 50 = 150$ V. It is positive because moving along the field goes to lower potential, so the start is 150 V higher than the end. Multiplying 400 V/m by the full 0.500 m (200 V) ignores the drop in the field over the second half."
+    },
+    {
+      "id": "sheet-points-on-opposite-sides",
+      "type": "mc",
+      "prompt": "A very large flat sheet in the plane $x = 0$ carries uniform charge $\\sigma = +17.7\\ \\text{nC/m}^2$. Treat it as infinite, so on each side the field has magnitude $\\sigma/(2\\varepsilon_0)$ and points away from the sheet. Point $A$ is at $x = -0.100$ m and point $B$ is at $x = +0.300$ m. Using $\\varepsilon_0 = 8.85 \\times 10^{-12}\\ \\text{C}^2/(\\text{N}\\cdot\\text{m}^2)$, what is $V_B - V_A$?",
+      "choices": [
+        "$-400$ V",
+        "$+200$ V",
+        "$0$ V",
+        "$-200$ V"
+      ],
+      "answer": 3,
+      "explanation": "The field size is $E = \\frac{\\sigma}{2\\varepsilon_0} = \\frac{17.7 \\times 10^{-9}}{2(8.85 \\times 10^{-12})} = 1000$ V/m. Split the path at the sheet, because the field reverses there. From $A$ to the sheet, the field points in the $-x$ direction (away from the sheet) while you move in $+x$, so the potential rises: $V_0 - V_A = -\\int_{-0.100}^{0} (-1000)\\,dx = +100$ V. From the sheet to $B$, the field points in $+x$, the direction you move, so the potential falls: $V_B - V_0 = -(1000)(0.300) = -300$ V. Together, $V_B - V_A = 100 - 300 = -200$ V. The sheet is the highest point, and $B$ is farther from it than $A$.",
+      "whyWrong": {
+        "0": "This treats the field as $+1000$ V/m over the whole 0.400 m. To the left of the sheet the field points the other way, so that part of the trip goes uphill.",
+        "1": "The sign is backward. $B$ is farther from the positive sheet than $A$, and potential falls with distance from it on both sides.",
+        "2": "The potentials would match only if $A$ and $B$ were the same distance from the sheet. Here $B$ is 0.300 m away and $A$ only 0.100 m away."
+      }
+    },
+    {
+      "id": "hairpin-wire-center",
+      "type": "numeric",
+      "prompt": "A thin insulating wire carries uniform charge $\\lambda = 3.00$ nC/m. It is bent into a semicircle of radius $R = 0.200$ m centered on point $O$, plus two straight pieces. Each straight piece starts at one end of the semicircle and runs directly away from $O$, along the line through the two ends of the semicircle, out to a distance $2R$ from $O$. With $V = 0$ at infinity and $k = 8.99 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, what is the potential at $O$, in volts?",
+      "answer": 122.1,
+      "unit": "V",
+      "tolerance": 0.02,
+      "explanation": "Add the potential of each part as a scalar. Semicircle: every piece is $R$ from $O$ and its charge is $\\lambda\\pi R$, so $V_1 = \\frac{k\\lambda\\pi R}{R} = k\\lambda\\pi$. Each straight piece: a bit of length $dr$ at distance $r$ from $O$ has $dq = \\lambda\\,dr$, so $V_2 = \\int_R^{2R} \\frac{k\\lambda\\,dr}{r} = k\\lambda\\ln\\frac{2R}{R} = k\\lambda\\ln 2$. With two straight pieces, $V = k\\lambda(\\pi + 2\\ln 2)$. Here $k\\lambda = (8.99 \\times 10^9)(3.00 \\times 10^{-9}) = 26.97$ V and $\\pi + 2\\ln 2 = 3.1416 + 1.3863 = 4.5279$, so $V = (26.97)(4.5279) = 122$ V. The radius cancels, so it was not needed. Putting each straight piece's charge $\\lambda R$ at its midpoint, $1.5R$ from $O$, gives $k\\lambda(\\pi + \\frac{4}{3}) = 121$ V, close but not right, because $r$ changes along the piece and must stay inside the integral."
+    },
+    {
+      "id": "potential-peak-on-a-line",
+      "type": "mc",
+      "prompt": "Along the $x$ axis, the potential $V(x)$ due to fixed charges rises to a smooth maximum of 80 V at $x = 2.0$ m and falls on both sides of it. A small positive charge is placed at rest at $x = 2.0$ m and can move only along the $x$ axis. Which statement is correct?",
+      "choices": [
+        "$E_x$ is largest at $x = 2.0$ m because $V$ is largest there, so the charge accelerates away at once.",
+        "$E_x = 0$ there, and the charge is in stable equilibrium: nudged either way, it is pushed back.",
+        "$E_x = 0$ there, and the charge is in unstable equilibrium: nudged either way, it is pushed farther away.",
+        "$E_x$ points in the $+x$ direction there, so the charge moves toward larger $x$."
+      ],
+      "answer": 2,
+      "explanation": "The field is $E_x = -\\frac{dV}{dx}$, and at a smooth maximum the slope is zero, so the force $qE_x$ is zero and the charge can stay at rest. Just to the right of the peak, $V$ falls as $x$ grows, so $\\frac{dV}{dx} < 0$ and $E_x > 0$: the push is to the right, away from the peak. Just to the left, $\\frac{dV}{dx} > 0$ and $E_x < 0$: the push is to the left, again away. For a positive charge, $U = qV$ also has a maximum there, which is an unstable equilibrium, like a ball on a hilltop.",
+      "whyWrong": {
+        "0": "The field depends on the slope of $V$, not on its value. At the top of a smooth peak the slope is zero.",
+        "1": "That would be true at a minimum of $V$, or for a negative charge here, since $U = qV$ would then have a minimum. For a positive charge at a peak of $V$, $U$ has a maximum.",
+        "3": "At the peak the slope is zero, so no direction is favored and the field there is zero. The field points in $+x$ only to the right of the peak."
+      }
+    },
+    {
+      "id": "alpha-particle-energy-ev",
+      "type": "numeric",
+      "prompt": "An alpha particle (charge $+2e$) starts at rest at a point where $V = 0$. The electric force alone moves it to a point where $V = -1500$ V. The charges that make this potential stay fixed. How much kinetic energy does the alpha particle gain, in electron volts?",
+      "answer": 3000,
+      "unit": "eV",
+      "tolerance": 0.02,
+      "explanation": "The change in potential energy is $\\Delta U = q\\,\\Delta V = (+2e)(-1500\\ \\text{V} - 0) = -3000$ eV. One electron volt is the energy a charge $e$ gains across 1 V, so the charge in units of $e$ times the volts gives eV directly. Only the electric force does work, so $\\Delta K = -\\Delta U = +3000$ eV, which is $(3000)(1.60 \\times 10^{-19}) = 4.80 \\times 10^{-16}$ J. Using charge $e$ instead of $2e$ gives 1500 eV, which is too small."
+    },
+    {
+      "id": "shell-around-point-charge",
+      "type": "mc",
+      "prompt": "A thin spherical shell of radius 0.500 m carries $-6.00$ nC spread uniformly over it. A $+2.00$ nC point charge is fixed at its center. With $V = 0$ at infinity and $k = 8.99 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, what is the potential at a point inside the shell, 0.200 m from the center?",
+      "choices": [
+        "$-180$ V",
+        "$+89.9$ V",
+        "$-18.0$ V",
+        "$+234$ V"
+      ],
+      "answer": 2,
+      "explanation": "Add the two potentials as scalars. The point charge gives $\\frac{(8.99 \\times 10^9)(2.00 \\times 10^{-9})}{0.200} = 89.9$ V. Every bit of the shell is 0.500 m from the center, and for a uniform shell the potential is the same everywhere inside as at its surface: $\\frac{(8.99 \\times 10^9)(-6.00 \\times 10^{-9})}{0.500} = -107.9$ V. Inside the shell, the shell's field is zero, which is exactly why its potential stays at the surface value. The total is $89.9 - 107.9 = -18.0$ V.",
+      "whyWrong": {
+        "0": "This uses 0.200 m as the distance to the shell's charge: $8.99(10.0 - 30.0) = -180$ V. The shell's charge is 0.500 m from the center, and inside the shell its potential is the constant surface value.",
+        "1": "The shell's field is zero inside, but its potential is not. A zero field means the potential is constant inside, at $-107.9$ V, not zero.",
+        "3": "This uses $1/r^2$: $8.99\\left(\\frac{2.00}{0.0400} - \\frac{6.00}{0.250}\\right) = 234$. Potential of point charges and shells goes as $1/r$, and $1/r^2$ does not even give volts."
+      }
+    },
+    {
+      "id": "line-charge-work-inward",
+      "type": "numeric",
+      "prompt": "A very long straight wire carries uniform charge $\\lambda = +5.00$ nC/m. Its electric field points radially away from the wire, with magnitude $E = 2k\\lambda/r$ at distance $r$. You move a $+2.00$ nC charge slowly, starting and ending at rest, from 0.400 m to 0.100 m from the wire. Using $k = 8.99 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, how much work do you do, in joules?",
+      "answer": 2.493e-07,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "Integrate the field along a radial path from $r = 0.400$ m to $r = 0.100$ m: $V(0.100) - V(0.400) = -\\int_{0.400}^{0.100} \\frac{2k\\lambda}{r}\\,dr = 2k\\lambda\\ln\\frac{0.400}{0.100} = 2k\\lambda\\ln 4$. Here $2k\\lambda = 2(8.99 \\times 10^9)(5.00 \\times 10^{-9}) = 89.9$ V and $\\ln 4 = 1.3863$, so the potential rises by $(89.9)(1.3863) = 124.6$ V. Your work, from rest to rest, is $W = q\\,\\Delta V = (2.00 \\times 10^{-9})(124.6) = 2.49 \\times 10^{-7}$ J. It is positive because you push a positive charge toward a positive wire. For an infinite wire $V = 0$ at infinity does not work, since the integral diverges, but differences in $V$ are still well defined. Using the point charge formula $kq/r$, or $E$ times the 0.300 m gap gives a wrong answer, because $E$ changes along the way."
+    },
+    {
+      "id": "equipotential-facts",
+      "type": "mc",
+      "prompt": "In the space around a set of charges held at rest, which statement about equipotential surfaces is always true?",
+      "choices": [
+        "Two equipotential surfaces with different potentials can cross at a point where the field is zero.",
+        "Wherever the field is not zero, it is perpendicular to the equipotential surface through that point.",
+        "A charge moving along an equipotential surface feels no electric force.",
+        "The field has the same magnitude at every point of one equipotential surface."
+      ],
+      "answer": 1,
+      "explanation": "For a small step $d\\vec{\\ell}$ along an equipotential surface, $dV = -\\vec{E}\\cdot d\\vec{\\ell} = 0$. That holds for every direction along the surface, so $\\vec{E}$ has no component along it and must be perpendicular to it. Pointing toward lower potential, the field crosses each surface at a right angle.",
+      "whyWrong": {
+        "0": "A point has only one potential, so it cannot lie on two surfaces with different values. This holds even where the field is zero.",
+        "2": "The force is perpendicular to the motion, so it does no work, but it is not zero. A charge carried around a circle centered on a point charge still feels that charge's full force.",
+        "3": "On the 0 V plane between a dipole's two charges, the field is strong near the midpoint and weak far from it. Equal potential does not mean equal field."
+      }
+    },
+    {
+      "id": "bead-in-parabolic-potential",
+      "type": "numeric",
+      "prompt": "Fixed charges produce a potential $V(x) = (200\\ \\text{V/m}^2)\\,x^2$ along a straight insulating track on the $x$ axis near $x = 0$. A bead with charge $+5.00$ nC and mass $2.00 \\times 10^{-8}$ kg slides along the track without friction, and only the electric force acts along the track. The bead is displaced slightly from $x = 0$ and released, and it oscillates. What is its angular frequency, in rad/s?",
+      "answer": 10,
+      "unit": "rad/s",
+      "tolerance": 0.02,
+      "explanation": "The field along the track is $E_x = -\\frac{dV}{dx} = -(400\\ \\text{V/m}^2)\\,x$, so the force on the bead is $F_x = qE_x = -(5.00 \\times 10^{-9})(400)\\,x = -(2.00 \\times 10^{-6}\\ \\text{N/m})\\,x$. That is a restoring force proportional to displacement, like a spring with constant $k_{\\text{eff}} = 2.00 \\times 10^{-6}$ N/m. So the motion is simple harmonic with $\\omega = \\sqrt{\\frac{k_{\\text{eff}}}{m}} = \\sqrt{\\frac{2.00 \\times 10^{-6}}{2.00 \\times 10^{-8}}} = \\sqrt{100} = 10.0$ rad/s, a period of $2\\pi/10.0 = 0.628$ s. A common slip is to use $200$ instead of $400$ for the slope coefficient, forgetting that $\\frac{d}{dx}x^2 = 2x$, which gives 7.07 rad/s."
+    },
+    {
+      "id": "negative-charge-between-equipotentials",
+      "type": "mc",
+      "prompt": "A $-3.00$ nC charge is moved from point $A$ on the 60 V equipotential surface to point $B$ on the 20 V equipotential surface. It first travels 0.50 m along the 60 V surface and then crosses over to the 20 V surface along a curved path. The charges that make the potential stay fixed. How much work does the electric field do on the moving charge?",
+      "choices": [
+        "$+1.20 \\times 10^{-7}$ J",
+        "$-1.20 \\times 10^{-7}$ J",
+        "0, because part of the trip lies along an equipotential surface",
+        "It cannot be found without the shape of the curved path and the field strength."
+      ],
+      "answer": 1,
+      "explanation": "The electric field of charges at rest is conservative, so its work depends only on the endpoints: $W_{\\text{field}} = -\\Delta U = -q\\,\\Delta V = -(-3.00 \\times 10^{-9})(20 - 60) = -(-3.00 \\times 10^{-9})(-40) = -1.20 \\times 10^{-7}$ J. The 0.50 m along the 60 V surface takes no work, because the force is perpendicular to the motion there. The negative charge moves to lower potential, so its potential energy rises by $1.20 \\times 10^{-7}$ J, and the field does negative work.",
+      "whyWrong": {
+        "0": "This is the work for a positive charge. With $q$ negative, moving to lower potential raises $U = qV$, so the field does negative work.",
+        "2": "The trip along the 60 V surface takes no work, but the crossing from 60 V to 20 V does. The work depends only on the 40 V change between the endpoints.",
+        "3": "For a conservative field the work depends only on the potentials at the endpoints, which are given. The path shape and field strength do not matter."
+      }
+    },
+    {
+      "id": "charging-a-shell",
+      "type": "numeric",
+      "prompt": "A thin insulating spherical shell of radius 0.100 m starts with no charge. You build up a charge of 6.00 nC on it by bringing tiny amounts of charge, one after another, slowly from very far away, and each new amount spreads uniformly over the shell. Using $k = 8.99 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, how much total work does this take, in joules?",
+      "answer": 1.618e-06,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "When the shell already holds charge $q$, its surface is at potential $V = \\frac{kq}{R}$, so bringing in the next small amount $dq$ from infinity takes $dW = V\\,dq = \\frac{kq}{R}\\,dq$. The potential grows as the charge builds, so integrate: $W = \\int_0^Q \\frac{kq}{R}\\,dq = \\frac{kQ^2}{2R}$. With numbers, $W = \\frac{(8.99 \\times 10^9)(6.00 \\times 10^{-9})^2}{2(0.100)} = \\frac{(8.99 \\times 10^9)(3.60 \\times 10^{-17})}{0.200} = 1.62 \\times 10^{-6}$ J. Using the final potential for all of the charge gives $\\frac{kQ^2}{R} = 3.24 \\times 10^{-6}$ J, twice too much, because the early charge was brought in when the shell's potential was still low."
+    },
+    {
+      "id": "path-integral-of-xy-field",
+      "type": "mc",
+      "prompt": "Charges at rest produce, in one region of the $xy$ plane, the electric field $\\vec{E} = A(y\\,\\hat{x} + x\\,\\hat{y})$, with $A = 200\\ \\text{V/m}^2$ and $x$, $y$ in meters. Point $P$ is at the origin and point $Q$ is at $(0.50, 0.40)$ m. What is $V_Q - V_P$?",
+      "choices": [
+        "$+40$ V",
+        "It depends on the path from $P$ to $Q$, because the field is not uniform.",
+        "$-40$ V",
+        "$-80$ V"
+      ],
+      "answer": 2,
+      "explanation": "Use $V_Q - V_P = -\\int_P^Q \\vec{E}\\cdot d\\vec{\\ell}$ along any convenient path. First go along the $x$ axis from $(0, 0)$ to $(0.50, 0)$: there $y = 0$, so $E_x = Ay = 0$ and this leg adds nothing. Then go up from $(0.50, 0)$ to $(0.50, 0.40)$: there $E_y = Ax = (200)(0.50) = 100$ V/m, constant along the leg, so $\\int \\vec{E}\\cdot d\\vec{\\ell} = (100)(0.40) = 40$ V. So $V_Q - V_P = -40$ V. Check: $V = -Axy$ gives $-\\frac{\\partial V}{\\partial x} = Ay$ and $-\\frac{\\partial V}{\\partial y} = Ax$, matching the field, and $V_Q = -(200)(0.50)(0.40) = -40$ V with $V_P = 0$.",
+      "whyWrong": {
+        "0": "This drops the minus sign in $V_Q - V_P = -\\int \\vec{E}\\cdot d\\vec{\\ell}$. Moving with the field lowers the potential.",
+        "1": "A field made by charges at rest is conservative even when it is not uniform, so every path gives the same answer. Here $\\frac{\\partial E_y}{\\partial x} = \\frac{\\partial E_x}{\\partial y} = A$, as a conservative field requires.",
+        "3": "This treats the field at $Q$, $(80, 100)$ V/m, as if it were uniform: $(80)(0.50) + (100)(0.40) = 80$. The field is smaller along the way, so it must be integrated."
+      }
+    },
+    {
+      "id": "over-the-hump-between-charges",
+      "type": "numeric",
+      "prompt": "Two $+3.00$ nC point charges are fixed 0.300 m apart. A small bead with charge $+1.00$ nC and mass $2.00 \\times 10^{-6}$ kg is launched from very far away, moving along the perpendicular bisector of the line joining the two charges, straight toward their midpoint. Only the electric force acts on it. Using $k = 8.99 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, what is the smallest launch speed that lets the bead reach the midpoint, in m/s?",
+      "answer": 0.5997,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "By symmetry the sideways forces cancel on the bisector, so the bead stays on it. A point on the bisector a distance $y$ from the midpoint is $\\sqrt{d^2 + y^2}$ from each charge, with $d = 0.150$ m, so $V(y) = \\frac{2kQ}{\\sqrt{d^2 + y^2}}$. This is largest at $y = 0$, so the midpoint is the top of the hill, and a bead that reaches it has passed every point on the way. The minimum launch speed brings it there with zero speed. At the midpoint, $V = \\frac{2(8.99 \\times 10^9)(3.00 \\times 10^{-9})}{0.150} = \\frac{53.94}{0.150} = 359.6$ V, and far away $V = 0$. Energy conservation: $\\frac{1}{2}mv^2 = qV = (1.00 \\times 10^{-9})(359.6) = 3.596 \\times 10^{-7}$ J, so $v = \\sqrt{\\frac{2(3.596 \\times 10^{-7})}{2.00 \\times 10^{-6}}} = \\sqrt{0.3596} = 0.600$ m/s. Using the full 0.300 m separation as the distance to each charge halves $V$ and gives 0.424 m/s, which is too slow."
     }
   ]
 }

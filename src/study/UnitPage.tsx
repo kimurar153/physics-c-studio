@@ -1,12 +1,19 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
-import { progressId, TEMPLATE_QUESTIONS, TEMPLATE_UNIT, UNIT_CONTENT, UNIT_QUESTIONS } from '../content/load';
+import { frqProgressId, type Frq } from '../content/frq';
+import { progressId } from '../content/load-ids';
+import { TEMPLATE_FRQS, TEMPLATE_QUESTIONS, TEMPLATE_UNIT } from '../content/templates';
 import type { Question, SectionName, UnitContent } from '../content/parse';
 import { AP_CENTRAL_FRQ, COURSE_NAME, unitInfo } from '../content/units';
 import { SimView } from '../sims/SimView';
 import { unitScore, useProgressStore } from '../store/progressStore';
 import { Markdown } from './Equation';
+import { FrqCard } from './FrqCard';
 import { QuestionCard } from './QuestionCard';
+import { useUnit } from './useContent';
+
+/** Questions shown before "Show all". */
+const FIRST_QUESTIONS = 5;
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = title.toLowerCase().replace(/[^a-z]+/g, '-');
@@ -21,11 +28,14 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 /** The unit page, in PLANNING.md order: notes, equations, example, interactive, practice, mistakes. */
-function UnitView({ content, questions, pidUnit }: { content: UnitContent; questions: Question[]; pidUnit: number | 'template' }) {
+function UnitView({ content, questions, frqs, pidUnit }: { content: UnitContent; questions: Question[]; frqs: Frq[]; pidUnit: number | 'template' }) {
   const progress = useProgressStore((s) => s.questions);
   const ids = questions.map((q) => progressId(pidUnit, q.id));
   const score = unitScore(progress, ids);
   const notes = (name: SectionName) => <Markdown text={content.sections[name]} />;
+  // The first few questions show at once; the rest open on request, so the page stays short.
+  const [all, setAll] = useState(false);
+  const shown = all ? questions : questions.slice(0, FIRST_QUESTIONS);
 
   return (
     <article className="space-y-6">
@@ -73,9 +83,19 @@ function UnitView({ content, questions, pidUnit }: { content: UnitContent; quest
         ) : (
           <p className="text-sm text-slate-500">Practice questions are coming soon.</p>
         )}
-        {questions.map((q, k) => (
+        {shown.map((q, k) => (
           <QuestionCard key={ids[k]} question={q} pid={ids[k]} number={k + 1} />
         ))}
+        {questions.length > shown.length && (
+          <button
+            type="button"
+            onClick={() => setAll(true)}
+            className="rounded border border-slate-300 bg-white px-4 py-2 text-sm hover:bg-slate-100"
+            data-testid="show-all-questions"
+          >
+            Show all {questions.length} questions ({questions.length - shown.length} more)
+          </button>
+        )}
         <p className="text-sm text-slate-600">
           These questions are original to this app. For real exam practice, work through the released free response
           questions on{' '}
@@ -85,6 +105,25 @@ function UnitView({ content, questions, pidUnit }: { content: UnitContent; quest
           .
         </p>
       </Section>
+
+      {frqs.length > 0 && (
+        <Section title="Free response">
+          <p className="text-sm text-slate-600">
+            Exam-style questions in several parts. Write your answers, then open each part's model solution and tick the
+            points you earned on the scoring guide.
+          </p>
+          {frqs.map((f, k) => (
+            <details key={f.id} className="group rounded-lg border border-slate-200 bg-white" data-testid={`frq-item-${f.id}`}>
+              <summary className="cursor-pointer px-4 py-3 font-semibold">
+                FRQ {k + 1}. {f.title}
+              </summary>
+              <div className="px-2 pb-2">
+                <FrqCard frq={f} pid={frqProgressId(pidUnit, f.id)} number={k + 1} />
+              </div>
+            </details>
+          ))}
+        </Section>
+      )}
 
       <Section title="Common mistakes">{notes('Common mistakes')}</Section>
     </article>
@@ -101,7 +140,8 @@ export default function UnitPage() {
   const { unit = '' } = useParams();
   const n = /^\d{1,2}$/.test(unit) ? Number(unit) : NaN;
   const info = unitInfo(n);
-  const content = info ? UNIT_CONTENT.get(n) : undefined;
+  const bundle = useUnit(info ? n : NaN);
+  const content = bundle?.content;
   const visit = useProgressStore((s) => s.visit);
   useEffect(() => {
     if (content) visit(n);
@@ -112,6 +152,15 @@ export default function UnitPage() {
       <section className="space-y-2">
         <h1 className="text-xl font-semibold">No such unit</h1>
         <BackLink />
+      </section>
+    );
+  }
+
+  if (bundle === undefined) {
+    return (
+      <section className="space-y-3">
+        <BackLink />
+        <p className="text-sm text-slate-500">Loading unit {info.unit}…</p>
       </section>
     );
   }
@@ -137,7 +186,7 @@ export default function UnitPage() {
     <div className="space-y-4">
       <BackLink />
       {/* Keyed by unit, so answers typed in one unit never carry into another. */}
-      <UnitView key={n} content={content} questions={UNIT_QUESTIONS.get(n) ?? []} pidUnit={n} />
+      <UnitView key={n} content={content} questions={bundle!.questions} frqs={bundle!.frqs} pidUnit={n} />
     </div>
   );
 }
@@ -153,7 +202,7 @@ export function TemplatePage() {
         Format preview of <code>src/content/units/_template.md</code> and <code>_template.json</code>. This is not a real
         unit.
       </p>
-      <UnitView content={TEMPLATE_UNIT} questions={TEMPLATE_QUESTIONS ?? []} pidUnit="template" />
+      <UnitView content={TEMPLATE_UNIT} questions={TEMPLATE_QUESTIONS ?? []} frqs={TEMPLATE_FRQS ?? []} pidUnit="template" />
     </div>
   );
 }

@@ -72,6 +72,277 @@
         "1": "This comes from using $d\\ell = a\\,d\\phi$ on both arcs. On the larger arc $d\\ell = 3a\\,d\\phi$, so one factor of 3 cancels against the $(3a)^2$ in the denominator.",
         "2": "This adds the fields of two complete circles, $\\frac{\\mu_0 I}{2a} + \\frac{\\mu_0 I}{6a}$. Each arc gives only its own fraction of a full circle's field."
       }
+    },
+    {
+      "id": "selector-electron",
+      "type": "mc",
+      "prompt": "A region has a uniform electric field in the $+y$ direction and a uniform magnetic field in the $+z$ direction, perpendicular to each other. A proton moving in the $+x$ direction at speed $v_0$ passes straight through without bending. Next, an electron enters the same region moving in the $+x$ direction at the same speed $v_0$. Ignore gravity. What happens to the electron as it enters?",
+      "choices": [
+        "It bends toward $+y$, because the electric force on it reverses but the magnetic force does not",
+        "It goes straight, because both forces on it reverse and still cancel",
+        "It bends toward $-y$, because its much smaller mass lets the magnetic force win",
+        "It goes straight only if its speed is $v_0$ times the ratio of the proton mass to the electron mass"
+      ],
+      "answer": 1,
+      "explanation": "For the proton, the magnetic force is $e\\vec{v} \\times \\vec{B} = ev_0B\\,(\\hat{x} \\times \\hat{z}) = -ev_0B\\,\\hat{y}$ and the electric force is $+eE\\,\\hat{y}$. They cancel because $v_0 = E/B$. For the electron, the charge is $-e$, so the electric force becomes $-eE\\,\\hat{y}$ and the magnetic force becomes $+ev_0B\\,\\hat{y}$. Both flip, and since $ev_0B = eE$ they still have equal size, so the net force is 0. The balance condition $qE = qvB$ has the charge on both sides, so it does not depend on the charge or the mass: any charged particle at $v_0 = E/B$ goes straight.",
+      "whyWrong": {
+        "0": "Both forces are proportional to $q$, so changing the sign of the charge reverses the magnetic force too, not only the electric force.",
+        "2": "Mass would only matter if there were a net force to produce an acceleration. Both forces are proportional to the charge, not the mass, and they cancel exactly, so the acceleration is 0 whatever the mass.",
+        "3": "The condition for going straight is $qE = qvB$, so $v = E/B$. Mass does not appear in it, so the electron needs the same speed as the proton."
+      }
+    },
+    {
+      "id": "hollow-tube-inside",
+      "type": "mc",
+      "prompt": "A long, straight, thin-walled metal tube of radius $R$ carries a steady current $I$ along its length, spread evenly around its wall. Far from the ends, what is the size of the magnetic field at a point inside the tube at distance $R/2$ from the axis, and at a point outside at distance $2R$ from the axis?",
+      "choices": [
+        "Inside $\\frac{\\mu_0 I}{\\pi R}$, outside $\\frac{\\mu_0 I}{4\\pi R}$",
+        "Inside $\\frac{\\mu_0 I}{4\\pi R}$, outside $\\frac{\\mu_0 I}{4\\pi R}$",
+        "Inside 0, outside 0",
+        "Inside 0, outside $\\frac{\\mu_0 I}{4\\pi R}$"
+      ],
+      "answer": 3,
+      "explanation": "The tube is symmetric around its axis, so on any circle centered on the axis the field is tangent to the circle and has the same size all the way around. Ampère's law then gives $B(2\\pi r) = \\mu_0 I_{\\text{enc}}$. Inside, a circle of radius $R/2$ encloses none of the current, because all of it flows in the wall at radius $R$. So $B(2\\pi r) = 0$ and $B = 0$. Here symmetry is what lets us go from a zero line integral to a zero field. Outside, a circle of radius $2R$ encloses all of $I$, so $B = \\frac{\\mu_0 I}{2\\pi (2R)} = \\frac{\\mu_0 I}{4\\pi R}$, the same as a thin wire on the axis.",
+      "whyWrong": {
+        "0": "The inside value treats all of the current as passing through the circle of radius $R/2$. The current flows in the wall, outside that circle, so $I_{\\text{enc}} = 0$.",
+        "1": "The inside value is the result for a solid wire with current spread evenly over its cross section, where $I_{\\text{enc}} = I(r/R)^2$. In a thin-walled tube no current flows inside radius $R$.",
+        "2": "The tube does not shield the outside. A circle of radius $2R$ encloses the full current $I$, so the outside field is the same as for a thin wire carrying $I$."
+      }
+    },
+    {
+      "id": "proton-along-solenoid-axis",
+      "type": "mc",
+      "prompt": "A long solenoid carries a steady current. A proton is fired along the solenoid's central axis, moving exactly parallel to the axis, and stays in the middle region far from the ends, where the field is uniform. Ignore gravity. How does the proton move there?",
+      "choices": [
+        "In a straight line at constant speed",
+        "In a circle in a plane perpendicular to the axis",
+        "Along the axis, speeding up or slowing down depending on whether it moves with or against the field",
+        "In a helix around the axis, because the current in the windings circles the axis"
+      ],
+      "answer": 0,
+      "explanation": "Inside a long solenoid, far from the ends, $\\vec{B}$ is uniform and points along the axis. The proton's velocity is parallel to $\\vec{B}$, so the angle between them is $0$ and $F = qvB\\sin 0 = 0$. With no force, the proton keeps its velocity, so it moves in a straight line along the axis at constant speed.",
+      "whyWrong": {
+        "1": "Circular motion needs a velocity component perpendicular to $\\vec{B}$. This proton moves exactly along the field, so $\\vec{v} \\times \\vec{B} = 0$.",
+        "2": "A magnetic force is always perpendicular to the velocity, so it can never speed up or slow down a charge. Here there is no magnetic force at all, because $\\vec{v}$ is parallel to $\\vec{B}$.",
+        "3": "The force depends on the field at the proton, not on the direction of the current in the windings. The field on the axis points along the axis, so a proton moving along it feels no force and cannot start circling."
+      }
+    },
+    {
+      "id": "unequal-currents-forces",
+      "type": "mc",
+      "prompt": "Two long straight parallel wires are 5.0 cm apart. Wire A carries 6.0 A and wire B carries 2.0 A, both in the same direction. Let $F_A$ be the magnetic force on a 1.0 m length of wire A due to wire B, and $F_B$ the force on a 1.0 m length of wire B due to wire A. Which is correct?",
+      "choices": [
+        "$F_A = 3F_B$, and the wires attract",
+        "$F_B = 3F_A$, and the wires attract",
+        "$F_A = F_B$, and the wires attract",
+        "$F_A = F_B$, and the wires repel"
+      ],
+      "answer": 2,
+      "explanation": "The force on wire A is its current times the field of wire B: $F_A = I_A \\ell \\frac{\\mu_0 I_B}{2\\pi d}$. The force on wire B is $F_B = I_B \\ell \\frac{\\mu_0 I_A}{2\\pi d}$. Both equal $\\frac{\\mu_0 I_A I_B \\ell}{2\\pi d} = \\frac{(2 \\times 10^{-7})(6.0)(2.0)(1.0)}{0.050} = 4.8 \\times 10^{-5}$ N, as Newton's third law requires for this pair of long wires. For the direction, let the currents be along $+z$ with wire B at $+x$ from wire A. Wire A's field at wire B points along $+y$, so the force on B is along $\\hat{z} \\times \\hat{y} = -\\hat{x}$, toward A. Parallel currents attract.",
+      "whyWrong": {
+        "0": "Wire A has the larger current, but it sits in the weaker field (made by the 2.0 A wire). The product $I_A I_B$ is the same for both, so the forces are equal.",
+        "1": "Wire B sits in the stronger field, but it carries the smaller current. The two effects cancel exactly, so the forces are equal.",
+        "3": "The sizes are equal, but currents in the same direction attract. Opposite currents repel."
+      }
+    },
+    {
+      "id": "ampere-zero-enclosed",
+      "type": "mc",
+      "prompt": "Two long straight wires are perpendicular to the page and 4.0 cm apart. One carries 3.0 A out of the page and the other carries 3.0 A into the page. A circular path of radius 10 cm lies in the page and encloses both wires, but its center is 1.0 cm from the midpoint between them. Which statement is true?",
+      "choices": [
+        "The magnetic field is zero at every point on the path",
+        "The line integral of $\\vec{B}$ around the path is zero, but the field on the path is not zero",
+        "The line integral of $\\vec{B}$ around the path is $\\mu_0 (6.0\\ \\text{A})$, because 6.0 A of current passes through the path",
+        "The line integral of $\\vec{B}$ around the path would be zero only if the circle were centered on the midpoint"
+      ],
+      "answer": 1,
+      "explanation": "Ampère's law uses the net current through the path: $I_{\\text{enc}} = 3.0\\ \\text{A} - 3.0\\ \\text{A} = 0$, so $\\oint \\vec{B} \\cdot d\\vec{\\ell} = 0$ for any closed path around both wires, whatever its shape or center. That says the tangential parts of $\\vec{B}$ add to zero around the loop, not that $\\vec{B}$ is zero. For two opposite currents the fields of the two wires can only cancel where they have equal size and opposite directions, and for opposite currents that never happens at a finite point, so the field is nonzero everywhere on the path. There is no symmetry that would let us pull $B$ out of the integral.",
+      "whyWrong": {
+        "0": "A zero line integral does not mean a zero field. Each wire makes a field on the path. Their tangential parts add to zero around the loop, but the field itself is not zero.",
+        "2": "Currents are counted with their direction. One goes through the path each way, so the net enclosed current is 0, not 6.0 A.",
+        "3": "Ampère's law holds for every closed path. Moving or reshaping the path changes $\\vec{B}$ at its points but not the enclosed current, which is still 0."
+      }
+    },
+    {
+      "id": "closed-loop-net-force",
+      "type": "numeric",
+      "prompt": "A rigid closed loop of wire is made of a semicircle of radius 0.25 m and the straight diameter joining its ends. The loop lies in the $xy$ plane in a uniform magnetic field of 0.40 T in the $+z$ direction and carries a steady current of 3.0 A. What is the magnitude of the net magnetic force on the whole loop, in newtons?",
+      "answer": 0,
+      "unit": "N",
+      "tolerance": 0.02,
+      "absTolerance": 0.001,
+      "explanation": "In a uniform field, $\\vec{F} = I\\left(\\int d\\vec{\\ell}\\right) \\times \\vec{B}$, so a wire's force depends only on the vector from its start to its end. The curved semicircle runs from one end of the diameter to the other, a vector of length $2R = 0.50$ m, so its force has size $I(2R)B = (3.0)(0.50)(0.40) = 0.60$ N. The straight diameter carries the current back along the same vector in the opposite direction, so its force is also 0.60 N but opposite. The total is $0.60 - 0.60 = 0$ N. In general, around any closed loop $\\oint d\\vec{\\ell} = 0$, so the net force on a closed loop in a uniform field is 0. The curved side's length $\\pi R$ does not set its force; using $I(\\pi R)B = 0.94$ N for it gives a wrong nonzero total."
+    },
+    {
+      "id": "wire-tilted-field",
+      "type": "numeric",
+      "prompt": "A straight wire 0.80 m long lies along the $x$ axis and carries a current of 2.5 A in the $+x$ direction. The uniform magnetic field there is $\\vec{B} = (0.30\\,\\hat{x} + 0.40\\,\\hat{y})$ T. What is the magnitude of the magnetic force on the wire, in newtons?",
+      "answer": 0.8,
+      "unit": "N",
+      "tolerance": 0.02,
+      "explanation": "For a straight wire in a uniform field, $\\vec{F} = I\\vec{\\ell} \\times \\vec{B}$ with $\\vec{\\ell} = 0.80\\,\\hat{x}$ m. Then $\\vec{F} = (2.5)(0.80)\\,\\hat{x} \\times (0.30\\,\\hat{x} + 0.40\\,\\hat{y}) = 2.0\\left[0.30\\,(\\hat{x} \\times \\hat{x}) + 0.40\\,(\\hat{x} \\times \\hat{y})\\right] = 2.0(0 + 0.40\\,\\hat{z}) = 0.80\\,\\hat{z}$ N. The part of $\\vec{B}$ along the wire makes no force; only the 0.40 T perpendicular part counts. As a check, $|\\vec{B}| = 0.50$ T and $\\sin\\theta = 0.40/0.50 = 0.80$, so $F = I\\ell B\\sin\\theta = (2.5)(0.80)(0.50)(0.80) = 0.80$ N, pointing in $+z$. Using the full 0.50 T without $\\sin\\theta$ would give 1.0 N, which is too large."
+    },
+    {
+      "id": "proton-accelerating-voltage",
+      "type": "numeric",
+      "prompt": "A proton starts from rest and is accelerated through a potential difference $\\Delta V$. It then enters a uniform 0.40 T magnetic field moving perpendicular to the field and travels in a circle of radius 5.0 cm. What is $\\Delta V$, in volts? Use $m_p = 1.67 \\times 10^{-27}$ kg and $e = 1.60 \\times 10^{-19}$ C, and treat the proton nonrelativistically.",
+      "answer": 19160,
+      "unit": "V",
+      "tolerance": 0.02,
+      "explanation": "In the field, $evB = \\frac{m v^2}{r}$, so $v = \\frac{eBr}{m} = \\frac{(1.60 \\times 10^{-19})(0.40)(0.050)}{1.67 \\times 10^{-27}} = \\frac{3.2 \\times 10^{-21}}{1.67 \\times 10^{-27}} = 1.916 \\times 10^{6}$ m/s. The magnetic force does no work, so this is the speed the proton gained from the potential difference: $e\\Delta V = \\frac{1}{2}mv^2$. Then $\\Delta V = \\frac{mv^2}{2e} = \\frac{eB^2r^2}{2m} = \\frac{(1.60 \\times 10^{-19})(0.40)^2(0.050)^2}{2(1.67 \\times 10^{-27})} = \\frac{6.4 \\times 10^{-23}}{3.34 \\times 10^{-27}} = 1.92 \\times 10^{4}$ V, about 19.2 kV. Leaving out the factor $\\frac{1}{2}$ in the kinetic energy would give twice this, 38.3 kV."
+    },
+    {
+      "id": "selector-plates-energy",
+      "type": "numeric",
+      "prompt": "Two large parallel plates are 5.0 mm apart with a potential difference of 200 V between them, making a uniform electric field in the gap. A uniform 2.0 mT magnetic field, perpendicular to the electric field, also fills the gap. An electron moving perpendicular to both fields passes straight through the gap without bending. What is its kinetic energy, in electronvolts? Use $m_e = 9.11 \\times 10^{-31}$ kg and $e = 1.60 \\times 10^{-19}$ C, treat the electron nonrelativistically, and ignore gravity.",
+      "answer": 1139,
+      "unit": "eV",
+      "tolerance": 0.02,
+      "explanation": "The field between the plates is $E = \\frac{\\Delta V}{d} = \\frac{200}{5.0 \\times 10^{-3}} = 4.0 \\times 10^{4}$ V/m. The electron goes straight only when the electric and magnetic forces cancel: $eE = evB$, so $v = \\frac{E}{B} = \\frac{4.0 \\times 10^{4}}{2.0 \\times 10^{-3}} = 2.0 \\times 10^{7}$ m/s. Its kinetic energy is $K = \\frac{1}{2}mv^2 = \\frac{1}{2}(9.11 \\times 10^{-31})(2.0 \\times 10^{7})^2 = \\frac{1}{2}(9.11 \\times 10^{-31})(4.0 \\times 10^{14}) = 1.822 \\times 10^{-16}$ J. In electronvolts, $K = \\frac{1.822 \\times 10^{-16}}{1.60 \\times 10^{-19}} = 1139$ eV, about 1.14 keV. Using the 200 V itself as the field (forgetting to divide by the gap) would give a speed 200 times too small."
+    },
+    {
+      "id": "parallel-wires-null-point",
+      "type": "numeric",
+      "prompt": "Two long straight wires are parallel to the $z$ axis. One passes through $x = 0$ on the $x$ axis and carries 2.0 A in the $+z$ direction. The other passes through $x = 0.30$ m on the $x$ axis and carries 4.0 A in the $+z$ direction. At what $x$ coordinate on the $x$ axis is the net magnetic field of the two wires zero, in meters?",
+      "answer": 0.1,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "A current along $+z$ makes a field that circles counterclockwise seen from $+z$: on its $+x$ side it points along $+\\hat{y}$ and on its $-x$ side along $-\\hat{y}$. For $x < 0$ both fields point along $-\\hat{y}$, and for $x > 0.30$ m both point along $+\\hat{y}$, so they add and cannot cancel. Between the wires, the 2.0 A wire's field points along $+\\hat{y}$ and the 4.0 A wire's along $-\\hat{y}$, so they cancel where their sizes match: $\\frac{\\mu_0 (2.0)}{2\\pi x} = \\frac{\\mu_0 (4.0)}{2\\pi (0.30 - x)}$. Then $2.0(0.30 - x) = 4.0x$, so $0.60 = 6.0x$ and $x = 0.10$ m. The point is closer to the weaker wire, as it must be. Check: $\\frac{2.0}{0.10} = 20$ and $\\frac{4.0}{0.20} = 20$."
+    },
+    {
+      "id": "proton-toward-wire",
+      "type": "mc",
+      "prompt": "A long straight wire lies along the $z$ axis and carries a steady current in the $+z$ direction. A proton is at the point $(d, 0, 0)$ on the $x$ axis, moving in the $-x$ direction, straight toward the wire. What is the direction of the magnetic force on the proton at this moment?",
+      "choices": [
+        "$-z$, opposite to the current",
+        "$+z$, the same direction as the current",
+        "$-x$, toward the wire",
+        "$+y$, along the magnetic field"
+      ],
+      "answer": 0,
+      "explanation": "Point your right thumb along $+z$: the field circles counterclockwise seen from $+z$, so at $(d, 0, 0)$ it points along $+\\hat{y}$. The proton's velocity is along $-\\hat{x}$, so $\\vec{F} = q\\vec{v} \\times \\vec{B}$ is along $(-\\hat{x}) \\times \\hat{y} = -\\hat{z}$. The force on the proton is opposite to the current. This matches the wire rule: a proton moving toward the wire is like a current toward the wire, and the force on it points against the wire's current.",
+      "whyWrong": {
+        "1": "This is the direction of $\\hat{x} \\times \\hat{y}$, which would be right for a proton moving away from the wire. The proton moves along $-\\hat{x}$, which reverses the cross product.",
+        "2": "The magnetic force is perpendicular to the velocity, so it cannot point along the direction of motion. A charge moving toward the wire is turned sideways, not pulled in.",
+        "3": "A magnetic force is always perpendicular to $\\vec{B}$, so it can never point along the field."
+      }
+    },
+    {
+      "id": "close-wound-solenoid",
+      "type": "numeric",
+      "prompt": "A long solenoid is made by winding a single layer of insulated wire onto a cardboard tube 3.0 cm in diameter, with neighboring turns touching. The wire is 0.50 mm thick, including its insulation. The wire carries a steady current of 3.0 A. What is the magnitude of the magnetic field inside the solenoid, far from its ends, in teslas? Use $\\mu_0 = 4\\pi \\times 10^{-7}$ T·m/A.",
+      "answer": 0.00754,
+      "unit": "T",
+      "tolerance": 0.02,
+      "explanation": "Each turn takes up 0.50 mm of the solenoid's length, so the number of turns per meter is $n = \\frac{1}{0.50 \\times 10^{-3}\\ \\text{m}} = 2000$ turns/m. Inside a long solenoid, far from the ends, $B = \\mu_0 n I = (4\\pi \\times 10^{-7})(2000)(3.0) = 2.4\\pi \\times 10^{-3} = 7.54 \\times 10^{-3}$ T, about 7.54 mT. The tube's diameter does not enter: for a long solenoid, the field inside depends only on the turns per length and the current."
+    },
+    {
+      "id": "loop-axis-eighth",
+      "type": "mc",
+      "prompt": "A flat circular loop of radius $R$ carries a steady current $I$. Along the loop's central axis, at what distance $x$ from the center is the magnetic field one-eighth of its value at the center?",
+      "choices": [
+        "$x = R$",
+        "$x = 2R$",
+        "$x = \\sqrt{3}\\,R$",
+        "$x = \\sqrt{7}\\,R$"
+      ],
+      "answer": 2,
+      "explanation": "On the axis, $B(x) = \\frac{\\mu_0 I R^2}{2(R^2 + x^2)^{3/2}}$, and at the center $B(0) = \\frac{\\mu_0 I}{2R}$. Their ratio is $\\frac{B(x)}{B(0)} = \\frac{R^3}{(R^2 + x^2)^{3/2}} = \\left(\\frac{R}{\\sqrt{R^2 + x^2}}\\right)^3$. Setting this to $\\frac{1}{8} = \\left(\\frac{1}{2}\\right)^3$ gives $\\sqrt{R^2 + x^2} = 2R$, so $R^2 + x^2 = 4R^2$ and $x = \\sqrt{3}\\,R \\approx 1.73R$. Every point of the loop is then a distance $2R$ from the field point.",
+      "whyWrong": {
+        "0": "At $x = R$ the ratio is $\\frac{R^3}{(2R^2)^{3/2}} = \\frac{1}{2\\sqrt{2}} \\approx 0.354$, not $\\frac{1}{8}$.",
+        "1": "This uses the far-away approximation $B \\approx \\frac{\\mu_0 I R^2}{2x^3}$, which is only good for $x \\gg R$. At $x = 2R$ the exact ratio is $\\frac{1}{5^{3/2}} \\approx \\frac{1}{11.2}$.",
+        "3": "This comes from setting $\\frac{R^2 + x^2}{R^2} = 8$, which leaves out the $\\frac{3}{2}$ power. The ratio is the cube of $\\frac{R}{\\sqrt{R^2 + x^2}}$."
+      }
+    },
+    {
+      "id": "coax-net-current",
+      "type": "mc",
+      "prompt": "A long coaxial cable lies along the $z$ axis, with $+z$ out of the page. Its inner solid wire carries 5.0 A in the $+z$ direction. A thin cylindrical metal shell around it, on the same axis, carries 3.0 A in the $-z$ direction, spread evenly around the shell. At a distance $r$ from the axis, outside the shell and far from the cable's ends, what is the magnetic field?",
+      "choices": [
+        "Zero, because the outer shell blocks the field of the inner wire",
+        "$\\frac{\\mu_0 (8.0\\ \\text{A})}{2\\pi r}$, counterclockwise as seen on the page",
+        "$\\frac{\\mu_0 (2.0\\ \\text{A})}{2\\pi r}$, clockwise as seen on the page",
+        "$\\frac{\\mu_0 (2.0\\ \\text{A})}{2\\pi r}$, counterclockwise as seen on the page"
+      ],
+      "answer": 3,
+      "explanation": "The cable is symmetric about its axis, so on a circle of radius $r$ centered on the axis the field is tangent to the circle and has the same size all the way around. Going around counterclockwise as seen on the page, the right-hand rule counts current along $+z$ as positive, so $I_{\\text{enc}} = 5.0\\ \\text{A} - 3.0\\ \\text{A} = 2.0$ A. Ampère's law gives $B(2\\pi r) = \\mu_0 (2.0\\ \\text{A})$, so $B = \\frac{\\mu_0 (2.0\\ \\text{A})}{2\\pi r}$. The net current points out of the page, so the field circles counterclockwise, the same as for a single 2.0 A wire along $+z$.",
+      "whyWrong": {
+        "0": "A shell does not block a magnetic field. The field outside comes from the net current enclosed, which is 2.0 A, not 0. It would be 0 only if the shell carried all 5.0 A back.",
+        "1": "This adds the two currents as if they flowed the same way. They flow in opposite directions, so the net enclosed current is $5.0 - 3.0 = 2.0$ A.",
+        "2": "The size is right, but the net current is out of the page (along $+z$). With your right thumb pointing out of the page, your fingers curl counterclockwise."
+      }
+    },
+    {
+      "id": "rod-force-center",
+      "type": "numeric",
+      "prompt": "A long straight wire lies along the $z$ axis and carries 20 A in the $+z$ direction. A short straight rod lies on the $x$ axis from $x = a = 1.0$ cm to $x = b = 3.0$ cm and carries 5.0 A in the $+x$ direction. Ignore the forces on the leads that bring current to the rod. The magnetic force on the rod is not spread evenly along it. At what distance from the long wire would a single force, equal to the total magnetic force on the rod, have to act on the rod to give the same torque about the $y$ axis? Give your answer in meters. Use $\\mu_0 = 4\\pi \\times 10^{-7}$ T·m/A.",
+      "answer": 0.0182,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "On the $+x$ axis the long wire's field points along $+\\hat{y}$ with size $B = \\frac{\\mu_0 I_1}{2\\pi x}$. A piece $dx$ of the rod feels $d\\vec{F} = I_2\\,dx\\,\\hat{x} \\times B\\,\\hat{y} = I_2 B\\,dx\\,\\hat{z}$, so every piece is pushed along $+z$ and the sizes add. Total force: $F = \\int_a^b \\frac{\\mu_0 I_1 I_2}{2\\pi x}dx = \\frac{\\mu_0 I_1 I_2}{2\\pi}\\ln\\frac{b}{a} = (2 \\times 10^{-7})(20)(5.0)\\ln 3 = (2.0 \\times 10^{-5})(1.0986) = 2.197 \\times 10^{-5}$ N. A force along $+z$ at position $x\\,\\hat{x}$ gives torque $x\\,\\hat{x} \\times dF\\,\\hat{z} = -x\\,dF\\,\\hat{y}$ about the $y$ axis, so the torques of all pieces add too: $\\tau = \\int_a^b x\\,\\frac{\\mu_0 I_1 I_2}{2\\pi x}dx = \\frac{\\mu_0 I_1 I_2}{2\\pi}(b - a) = (2.0 \\times 10^{-5})(0.020) = 4.0 \\times 10^{-7}$ N·m. A single force $F$ at distance $x_c$ gives the same torque when $x_c = \\frac{\\tau}{F} = \\frac{b - a}{\\ln(b/a)} = \\frac{0.020}{1.0986} = 0.0182$ m, about 1.82 cm. This is closer to the wire than the rod's midpoint (2.0 cm), because the field and the force per length are larger near the wire."
+    },
+    {
+      "id": "loop-axis-integral",
+      "type": "numeric",
+      "prompt": "A flat circular loop of radius $R = 0.20$ m lies in the $yz$ plane, centered on the origin, and carries a steady current of 5.0 A, so its field on the $x$ axis points along $+x$. Find $\\int_{-R}^{R} B_x\\,dx$, the integral of the field along the $x$ axis from $x = -R$ to $x = +R$, in T·m. Use $\\mu_0 = 4\\pi \\times 10^{-7}$ T·m/A.",
+      "answer": 4.443e-06,
+      "unit": "T·m",
+      "tolerance": 0.02,
+      "explanation": "On the axis, $B_x = \\frac{\\mu_0 I R^2}{2(R^2 + x^2)^{3/2}}$. Use $\\int \\frac{dx}{(R^2 + x^2)^{3/2}} = \\frac{x}{R^2\\sqrt{R^2 + x^2}}$ (substitute $x = R\\tan\\phi$, or differentiate to check). Then $\\int_{-R}^{R} B_x\\,dx = \\frac{\\mu_0 I R^2}{2}\\left[\\frac{x}{R^2\\sqrt{R^2 + x^2}}\\right]_{-R}^{R} = \\frac{\\mu_0 I}{2}\\left(\\frac{R}{\\sqrt{2}R} + \\frac{R}{\\sqrt{2}R}\\right) = \\frac{\\mu_0 I}{\\sqrt{2}}$. The radius cancels. With numbers, $\\frac{(4\\pi \\times 10^{-7})(5.0)}{\\sqrt{2}} = \\frac{6.283 \\times 10^{-6}}{1.4142} = 4.44 \\times 10^{-6}$ T·m. As a check, the same integral over the whole axis, from $-\\infty$ to $\\infty$, gives $\\frac{\\mu_0 I}{2}(1 + 1) = \\mu_0 I$, which matches Ampère's law for a path along the axis closed far away, where the field is negligible. Multiplying the center field $\\frac{\\mu_0 I}{2R}$ by the length $2R$ would give $\\mu_0 I = 6.28 \\times 10^{-6}$ T·m, too large because the field is weaker away from the center."
+    },
+    {
+      "id": "max-field-inside-wire",
+      "type": "numeric",
+      "prompt": "A long straight cylindrical wire of radius $R = 8.0$ mm carries a steady current along its length. The current density falls off from the axis as $J(r) = J_0\\left(1 - \\frac{r}{R}\\right)$, where $J_0$ is a constant and $r$ is the distance from the axis. At what distance from the axis, inside or outside the wire, is the magnitude of the magnetic field greatest? Give your answer in meters.",
+      "answer": 0.006,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Inside the wire, add rings of area $2\\pi r'\\,dr'$: $I_{\\text{enc}} = \\int_0^r J_0\\left(1 - \\frac{r'}{R}\\right)2\\pi r'\\,dr' = 2\\pi J_0\\left(\\frac{r^2}{2} - \\frac{r^3}{3R}\\right)$. By symmetry Ampère's law gives $B(2\\pi r) = \\mu_0 I_{\\text{enc}}$, so $B(r) = \\mu_0 J_0\\left(\\frac{r}{2} - \\frac{r^2}{3R}\\right)$ for $r \\le R$. Setting $\\frac{dB}{dr} = \\mu_0 J_0\\left(\\frac{1}{2} - \\frac{2r}{3R}\\right) = 0$ gives $r = \\frac{3R}{4} = \\frac{3(8.0\\ \\text{mm})}{4} = 6.0$ mm $= 0.0060$ m. Check that this is the largest value anywhere: $B(3R/4) = \\mu_0 J_0\\left(\\frac{3R}{8} - \\frac{3R}{16}\\right) = \\frac{3}{16}\\mu_0 J_0 R \\approx 0.188\\,\\mu_0 J_0 R$, while at the surface $B(R) = \\mu_0 J_0\\left(\\frac{R}{2} - \\frac{R}{3}\\right) = \\frac{1}{6}\\mu_0 J_0 R \\approx 0.167\\,\\mu_0 J_0 R$. Outside, all the current is enclosed and $B = \\frac{\\mu_0 I}{2\\pi r}$ only gets smaller as $r$ grows. So the maximum is inside, at 6.0 mm, not at the surface as it would be for a uniform current."
+    },
+    {
+      "id": "half-space-exit",
+      "type": "mc",
+      "prompt": "A uniform magnetic field points in the $+z$ direction (out of the page) everywhere with $x > 0$, and there is no field where $x < 0$. A proton crosses the boundary at the origin with velocity in the $xy$ plane, pointing $30°$ above the $+x$ axis (toward $+x$ and $+y$). In the field it would move on a circle of radius $r$ with period $T$. Ignore gravity. How long does the proton stay in the field, and where does it cross back out over the $y$ axis?",
+      "choices": [
+        "For $\\frac{T}{3}$, crossing at $y = +\\sqrt{3}\\,r$",
+        "For $\\frac{2T}{3}$, crossing at $y = -\\sqrt{3}\\,r$",
+        "For $\\frac{T}{2}$, crossing at $y = -2r$",
+        "For $\\frac{T}{3}$, crossing at $y = -\\sqrt{3}\\,r$"
+      ],
+      "answer": 1,
+      "explanation": "At entry $\\hat{v} = (\\cos 30°, \\sin 30°, 0)$, so $\\vec{v} \\times \\hat{z}$ points along $(\\sin 30°, -\\cos 30°, 0) = (0.5, -0.866, 0)$. The proton is positive, so it curves clockwise as seen on the page, and its circle's center is a distance $r$ along that direction, at $(0.5r, -0.866r)$. Since the center is in the field region, more than half of the circle lies in it. The circle meets the line $x = 0$ where $(0.5r)^2 + (y + 0.866r)^2 = r^2$, so $y + 0.866r = \\pm 0.866r$, giving $y = 0$ (the entry) and $y = -1.732r = -\\sqrt{3}\\,r$. By symmetry it leaves with velocity $(-\\cos 30°, \\sin 30°)$, at $150°$. Turning clockwise from $30°$ to $150°$ is a turn of $360° - 120° = 240°$, so the time in the field is $\\frac{240°}{360°}T = \\frac{2T}{3}$.",
+      "whyWrong": {
+        "0": "This is the path of a negative charge, which would curve counterclockwise, turn only $120°$, and leave above the origin. A proton in a field out of the page curves clockwise.",
+        "2": "A half circle and an exit at $y = -2r$ would be right only for a proton entering straight along $+x$, perpendicular to the boundary. Entering at $30°$ above the axis changes both.",
+        "3": "The exit point is right, but the proton goes the long way around. The circle's center is at $x = 0.5r$, inside the field, so the arc in the field is more than half the circle: $240°$, not $120°$."
+      }
+    },
+    {
+      "id": "l-shaped-wire",
+      "type": "mc",
+      "prompt": "A very long wire is bent at a right angle at the origin. A steady current $I$ comes in along the $+y$ axis, flowing in the $-y$ direction from far away to the origin, and then leaves along the $+x$ axis, flowing in the $+x$ direction out to far away. What is the magnitude of the magnetic field at the point $(d, d, 0)$, inside the corner?",
+      "choices": [
+        "$\\frac{\\mu_0 I}{4\\pi d}\\left(2 + \\sqrt{2}\\right)$",
+        "$\\frac{\\mu_0 I}{2\\pi d}$",
+        "$\\frac{\\mu_0 I}{\\pi d}$",
+        "$\\frac{\\mu_0 I}{4\\pi d}\\left(2 - \\sqrt{2}\\right)$"
+      ],
+      "answer": 0,
+      "explanation": "For a straight segment, the Biot-Savart law gives $B = \\frac{\\mu_0 I}{4\\pi D}\\left(\\sin\\theta_2 - \\sin\\theta_1\\right)$, where $D$ is the perpendicular distance and $\\theta_1$, $\\theta_2$ are the angles from the perpendicular to the segment's start and end. For the leg along the $+x$ axis, $D = d$ and the foot of the perpendicular is at $x = d$. The far end gives $\\sin\\theta_2 = 1$. The origin is a distance $d$ behind the foot, so $\\sin\\theta_1 = -\\frac{d}{\\sqrt{d^2 + d^2}} = -\\frac{1}{\\sqrt{2}}$. That leg gives $\\frac{\\mu_0 I}{4\\pi d}\\left(1 + \\frac{1}{\\sqrt{2}}\\right)$, along $\\hat{x} \\times \\hat{y} = +\\hat{z}$. The leg on the $+y$ axis is placed the same way relative to the point, so it gives the same size, along $(-\\hat{y}) \\times \\hat{x} = +\\hat{z}$. Both point along $+z$ and add: $B = \\frac{2\\mu_0 I}{4\\pi d}\\left(1 + \\frac{1}{\\sqrt{2}}\\right) = \\frac{\\mu_0 I}{4\\pi d}\\left(2 + \\sqrt{2}\\right) \\approx \\frac{0.272\\,\\mu_0 I}{d}$.",
+      "whyWrong": {
+        "1": "This treats each leg as half of an infinite wire, $\\frac{\\mu_0 I}{4\\pi d}$ each. That is true only at a point right beside the end of a leg. Here each leg also reaches back past the foot of the perpendicular, from $x = 0$ to $x = d$, which adds more field.",
+        "2": "This treats each leg as a complete infinite wire, $\\frac{\\mu_0 I}{2\\pi d}$ each. Each leg stops at the origin, so the part of a full wire beyond the origin is missing.",
+        "3": "This has the sign of the near end's angle reversed. The origin lies behind the foot of the perpendicular, so $\\sin\\theta_1$ is negative and its term adds: $1 + \\frac{1}{\\sqrt{2}}$, not $1 - \\frac{1}{\\sqrt{2}}$."
+      }
+    },
+    {
+      "id": "helix-speed",
+      "type": "numeric",
+      "prompt": "A proton moves through a uniform 0.20 T magnetic field that points along the $+z$ axis. Its path is a helix with radius 3.0 cm whose axis is parallel to $z$, and it moves $8\\pi$ cm (about 25.1 cm) along $z$ during each full turn. What is the proton's speed, in m/s? Use $m_p = 1.67 \\times 10^{-27}$ kg and $e = 1.60 \\times 10^{-19}$ C, and ignore gravity.",
+      "answer": 958100,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "Split the velocity into a part perpendicular to $\\vec{B}$, which makes the circle, and a part along $\\vec{B}$, which feels no force and stays constant. The circle gives $v_\\perp = \\frac{eBr}{m}$. One turn takes $T = \\frac{2\\pi m}{eB}$, and the distance along $z$ per turn is $p = v_\\parallel T$, so $v_\\parallel = \\frac{p}{T} = \\frac{eB}{m}\\frac{p}{2\\pi} = \\frac{eB}{m}(0.040\\ \\text{m})$, since $\\frac{8\\pi\\ \\text{cm}}{2\\pi} = 4.0$ cm. With $\\frac{eB}{m} = \\frac{(1.60 \\times 10^{-19})(0.20)}{1.67 \\times 10^{-27}} = 1.916 \\times 10^{7}$ s⁻¹, $v_\\perp = (1.916 \\times 10^{7})(0.030) = 5.75 \\times 10^{5}$ m/s and $v_\\parallel = (1.916 \\times 10^{7})(0.040) = 7.66 \\times 10^{5}$ m/s. The speed is $v = \\sqrt{v_\\perp^2 + v_\\parallel^2} = (1.916 \\times 10^{7})\\sqrt{0.030^2 + 0.040^2} = (1.916 \\times 10^{7})(0.050) = 9.58 \\times 10^{5}$ m/s. Using only the radius, $v = eBr/m$, gives $5.75 \\times 10^{5}$ m/s, which leaves out the motion along the field."
     }
   ]
 }

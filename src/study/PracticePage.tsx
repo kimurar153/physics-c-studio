@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { UNIT_QUESTIONS } from '../content/load';
+import type { Question } from '../content/parse';
 import { COURSE_NAME, UNITS, type Course } from '../content/units';
 import { useProgressStore } from '../store/progressStore';
 import { buildQuiz, missedQuestions, questionPool, quizScore, recordFirst, type PoolItem } from './practice';
 import { QuestionCard } from './QuestionCard';
+import { useAllQuestions } from './useContent';
 
-const SIZES = [5, 10, 20] as const;
+const SIZES = [5, 10, 25] as const;
 const unitTitle = (n: number) => UNITS.find((u) => u.unit === n)?.title ?? '';
 
 interface Run {
@@ -17,12 +18,12 @@ interface Run {
   first: Record<string, boolean>;
 }
 
-function QuizSetup({ onStart }: { onStart: (units: number[], count: number) => void }) {
-  const ready = [...UNIT_QUESTIONS.keys()];
+function QuizSetup({ byUnit, onStart }: { byUnit: Map<number, Question[]>; onStart: (units: number[], count: number) => void }) {
+  const ready = [...byUnit.keys()];
   const [units, setUnits] = useState<number[]>([]);
   const [count, setCount] = useState<number>(10);
   const toggle = (n: number) => setUnits(units.includes(n) ? units.filter((u) => u !== n) : [...units, n]);
-  const available = units.reduce((s, u) => s + (UNIT_QUESTIONS.get(u)?.length ?? 0), 0);
+  const available = units.reduce((s, u) => s + (byUnit.get(u)?.length ?? 0), 0);
   return (
     <div className="space-y-4">
       {(['mechanics', 'em'] as Course[]).map((course) => {
@@ -122,7 +123,12 @@ function QuizSummary({ run, onAgain }: { run: Run; onAgain: () => void }) {
 
 /** Mixed quizzes from any units, one question at a time. */
 export default function PracticePage() {
-  const pool = useMemo(() => questionPool(UNIT_QUESTIONS), []);
+  const all = useAllQuestions();
+  return all ? <Practice byUnit={all} /> : <p className="text-sm text-slate-500">Loading questions…</p>;
+}
+
+function Practice({ byUnit }: { byUnit: Map<number, Question[]> }) {
+  const pool = useMemo(() => questionPool(byUnit), [byUnit]);
   const progress = useProgressStore((s) => s.questions);
   const missedCount = missedQuestions(pool, progress).filter((m) => !m.solved).length;
   const [run, setRun] = useState<Run | null>(null);
@@ -148,7 +154,7 @@ export default function PracticePage() {
           ({missedCount} still unsolved).
         </p>
       </div>
-      {!run && <QuizSetup onStart={start} />}
+      {!run && <QuizSetup byUnit={byUnit} onStart={start} />}
       {run && current && (
         <div className="space-y-3">
           <p ref={position} tabIndex={-1} className="text-sm text-slate-500 outline-none" data-testid="quiz-position">

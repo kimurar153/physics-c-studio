@@ -1,0 +1,31 @@
+{
+  "unit": 10,
+  "frqs": [
+    {
+      "id": "template-frq",
+      "title": "A capacitor charged and then disconnected",
+      "setup": "An air-filled parallel plate capacitor has plate area $A = 0.020\\ \\text{m}^2$ and gap $d = 1.0\\ \\text{mm}$. It is connected to a $12\\ \\text{V}$ battery until it is fully charged. Use $\\varepsilon_0 = 8.85 \\times 10^{-12}\\ \\text{C}^2/(\\text{N}\\cdot\\text{m}^2)$.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "Calculate the charge on the positive plate.",
+          "solution": "$C = \\frac{\\varepsilon_0 A}{d} = \\frac{(8.85 \\times 10^{-12})(0.020)}{1.0 \\times 10^{-3}} = 1.77 \\times 10^{-10}\\ \\text{F}$, so $Q = CV = (1.77 \\times 10^{-10})(12) = 2.12 \\times 10^{-9}\\ \\text{C}$.",
+          "rubric": [
+            "1 point for $C = \\varepsilon_0 A / d$ with correct substitution",
+            "1 point for $Q = 2.1 \\times 10^{-9}$ C, with units"
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "The battery is disconnected, and the gap is then doubled. Does the stored energy increase, decrease, or stay the same? Justify your answer.",
+          "solution": "With the battery disconnected, $Q$ cannot change. Doubling $d$ halves $C$, and $U = \\frac{Q^2}{2C}$, so the energy doubles: it increases. The extra energy is the work done pulling the plates apart against their attraction.",
+          "rubric": [
+            "1 point for stating that $Q$ stays the same",
+            "1 point for using $U = Q^2/2C$ (or an equivalent) with $C$ halved",
+            "1 point for the correct conclusion, increases, consistent with the reasoning"
+          ]
+        }
+      ]
+    }
+  ]
+}

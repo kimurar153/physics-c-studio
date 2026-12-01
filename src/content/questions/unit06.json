@@ -63,6 +63,276 @@
       "unit": "s",
       "tolerance": 0.02,
       "explanation": "Kepler's third law, $T^2 = \\frac{4\\pi^2}{GM}a^3$, applies to every orbit around the same planet, with $a$ the semi-major axis. For the moon $a = R$. For the probe the major axis runs from the closest point through the planet's center to the farthest point, so its length is $R + 7R = 8R$ and $a = 4R$. Then $\\frac{T_{\\text{probe}}}{T_{\\text{moon}}} = \\left(\\frac{4R}{R}\\right)^{3/2} = 4^{3/2} = 8$, and $T_{\\text{probe}} = 8(1.5 \\times 10^5) = 1.2 \\times 10^6\\ \\text{s}$. If you found about $2.8 \\times 10^6\\ \\text{s}$, you used the farthest distance $7R$ as the semi-major axis ($7^{3/2} = 18.5$). If you found about $9.8 \\times 10^5\\ \\text{s}$, you used half the farthest distance, $a = 3.5R$ ($3.5^{3/2} = 6.55$). The farthest distance is measured from the planet, which sits at a focus inside the ellipse, not at the near end of the major axis, so add the closest distance before halving."
+    },
+    {
+      "id": "hoop-disk-equal-energy",
+      "type": "mc",
+      "prompt": "A thin hoop and a uniform solid disk have the same mass $M$ and the same radius $R$. Each spins about its own central axis, perpendicular to its flat face, and the two have the same rotational kinetic energy. How do the sizes of their angular momenta about their axes compare?",
+      "choices": [
+        "They are equal, because their kinetic energies are equal",
+        "The disk's is larger, by a factor of $\\sqrt{2}$",
+        "The hoop's is larger, by a factor of $\\sqrt{2}$",
+        "The hoop's is larger, by a factor of $2$"
+      ],
+      "answer": 2,
+      "explanation": "For a body spinning about a fixed axis, $K = \\frac{1}{2}I\\omega^2$ and $L = I\\omega$, so $K = \\frac{L^2}{2I}$ and $L = \\sqrt{2IK}$. The hoop has all its mass at distance $R$, so $I_{\\text{hoop}} = MR^2$, while $I_{\\text{disk}} = \\frac{1}{2}MR^2$. With the same $K$, $\\frac{L_{\\text{hoop}}}{L_{\\text{disk}}} = \\sqrt{\\frac{I_{\\text{hoop}}}{I_{\\text{disk}}}} = \\sqrt{\\frac{MR^2}{\\frac{1}{2}MR^2}} = \\sqrt{2}$. The disk spins faster ($\\omega_{\\text{disk}} = \\sqrt{2}\\,\\omega_{\\text{hoop}}$, from $\\frac{1}{2}MR^2\\omega_{\\text{disk}}^2 = MR^2\\omega_{\\text{hoop}}^2$), but its moment of inertia is half as large, so its angular momentum is $\\frac{\\sqrt{2}}{2} = \\frac{1}{\\sqrt{2}}$ of the hoop's.",
+      "whyWrong": {
+        "0": "Equal kinetic energy does not mean equal angular momentum. Since $L = \\sqrt{2IK}$, the object with the larger moment of inertia carries more angular momentum for the same energy.",
+        "1": "The disk does spin faster, by a factor of $\\sqrt{2}$, but its moment of inertia is only half the hoop's. The product $I\\omega$ is $\\frac{1}{2}\\cdot\\sqrt{2} = \\frac{1}{\\sqrt{2}}$ times the hoop's, so the disk's angular momentum is the smaller one.",
+        "3": "A factor of 2 would be right if the two spun at the same angular speed, since then $L$ scales with $I$. Here the kinetic energies are equal instead, so the disk spins faster and the ratio is only $\\sqrt{2}$."
+      }
+    },
+    {
+      "id": "puck-passing-point",
+      "type": "mc",
+      "prompt": "A hockey puck of mass $m$ slides across frictionless, level ice in a straight line at constant speed $v$. Point P is a fixed point on the ice a perpendicular distance $d$ from the puck's line of motion. Treat the puck as a particle. How does the size of the puck's angular momentum about P change as the puck approaches P, passes it, and moves away?",
+      "choices": [
+        "It is zero the whole time, because the puck moves in a straight line",
+        "It stays constant at $mvd$",
+        "It is largest when the puck is closest to P and gets smaller as the puck moves away",
+        "It grows as the puck moves away, because the puck's distance from P grows"
+      ],
+      "answer": 1,
+      "explanation": "The size of a particle's angular momentum about a point is $L = \\vert\\vec{r}\\times\\vec{p}\\vert = mvr\\sin\\phi$, where $\\phi$ is the angle between $\\vec{r}$ (from P to the puck) and the velocity. The product $r\\sin\\phi$ is the perpendicular distance from P to the line of motion, which is $d$ wherever the puck is on the line. So $L = mvd$ at every instant. This agrees with $\\tau = \\frac{dL}{dt}$: the ice is frictionless and level, so the net force on the puck is zero, the net torque about P is zero, and $L$ cannot change. The direction stays the same too, perpendicular to the ice.",
+      "whyWrong": {
+        "0": "A particle moving in a straight line has zero angular momentum only about points on its line. P is a distance $d$ off the line, so $L = mvd$, which is not zero.",
+        "2": "The distance $r$ is smallest when the puck is closest, but there $\\sin\\phi = 1$; farther away $r$ grows while $\\sin\\phi$ shrinks, and the product $r\\sin\\phi$ stays equal to $d$.",
+        "3": "The growing distance $r$ is exactly offset by the shrinking $\\sin\\phi$. Only the perpendicular distance $d$ to the line of motion matters, and that is fixed."
+      }
+    },
+    {
+      "id": "equal-torque-two-wheels",
+      "type": "mc",
+      "prompt": "Wheel A has moment of inertia $I$ and wheel B has moment of inertia $4I$, each about its own frictionless axle. Both start at rest. The same constant torque is applied to each wheel about its axle for the same time interval, and no other torque acts. Which statement about the wheels at the end of that interval is correct?",
+      "choices": [
+        "They have the same angular momentum, and A has 4 times the kinetic energy of B",
+        "They have the same angular momentum and the same kinetic energy",
+        "A has 4 times the angular momentum of B, and they have the same kinetic energy",
+        "They have the same angular momentum, and B has 4 times the kinetic energy of A"
+      ],
+      "answer": 0,
+      "explanation": "The angular impulse is $\\Delta L = \\tau\\,\\Delta t$, which is the same for both wheels, and both start with $L = 0$, so they end with the same angular momentum $L$. Kinetic energy is $K = \\frac{L^2}{2I}$, so $K_A = \\frac{L^2}{2I}$ and $K_B = \\frac{L^2}{2(4I)} = \\frac{L^2}{8I}$, and $K_A = 4K_B$. The work view agrees: A has 4 times the angular acceleration ($\\alpha = \\frac{\\tau}{I}$), so in the same time it turns through 4 times the angle ($\\theta = \\frac{1}{2}\\alpha t^2$), and the same torque does $W = \\tau\\theta$, 4 times as much work, on it.",
+      "whyWrong": {
+        "1": "Equal torque for equal time gives equal angular momentum, but not equal energy. Work is torque times angle, and wheel A turns through 4 times the angle of B in the same time.",
+        "2": "Angular momentum changes by torque times time, $\\tau\\,\\Delta t$, which does not depend on the moment of inertia. Both wheels get the same angular momentum.",
+        "3": "This has the energies backwards. With the same $L$, $K = \\frac{L^2}{2I}$ is smaller for the wheel with the larger moment of inertia, which is B."
+      }
+    },
+    {
+      "id": "orbit-energy-from-kinetic",
+      "type": "mc",
+      "prompt": "A satellite moves in a circular orbit around a planet, and its kinetic energy is $3.0 \\times 10^9\\ \\text{J}$. Treat the planet as fixed, ignore all other bodies, and take the gravitational potential energy to be zero at infinite separation. What is the satellite's total mechanical energy?",
+      "choices": [
+        "$+3.0 \\times 10^9\\ \\text{J}$",
+        "Zero, because the kinetic and potential energies balance in a stable orbit",
+        "$-6.0 \\times 10^9\\ \\text{J}$",
+        "$-3.0 \\times 10^9\\ \\text{J}$"
+      ],
+      "answer": 3,
+      "explanation": "In a circular orbit gravity supplies the centripetal force: $\\frac{GMm}{r^2} = \\frac{mv^2}{r}$, so $mv^2 = \\frac{GMm}{r}$ and $K = \\frac{1}{2}mv^2 = \\frac{GMm}{2r}$. The potential energy is $U = -\\frac{GMm}{r} = -2K = -6.0 \\times 10^9\\ \\text{J}$. The total is $E = K + U = 3.0 \\times 10^9 - 6.0 \\times 10^9 = -3.0 \\times 10^9\\ \\text{J}$, which is $-K$. The negative total means the satellite is bound: it would need $3.0 \\times 10^9\\ \\text{J}$ more to escape.",
+      "whyWrong": {
+        "0": "This is the kinetic energy alone. The potential energy is negative, $-\\frac{GMm}{r}$, and twice as large in size as the kinetic energy, so it must be added in.",
+        "1": "The energies do not cancel. In a circular orbit $U = -2K$, so the total is $-K$, not zero. A total of zero is the boundary between bound and escaping orbits.",
+        "2": "This is the potential energy, $U = -2K$. The total also includes the positive kinetic energy, $+3.0 \\times 10^9\\ \\text{J}$."
+      }
+    },
+    {
+      "id": "ball-rolling-uphill-friction",
+      "type": "mc",
+      "prompt": "A uniform solid ball rolls without slipping up a fixed incline, slowing down as it rises. Air resistance and rolling resistance are negligible. Which statement best describes the static friction force from the incline on the ball while it rolls up?",
+      "choices": [
+        "It points down the incline and does negative work on the ball",
+        "It points up the incline and does no work on the ball",
+        "It points up the incline and does negative work on the ball, which is why the ball slows",
+        "It is zero, because an object rolling without slipping needs no friction"
+      ],
+      "answer": 1,
+      "explanation": "As the ball slows, its spin must slow too, since rolling without slipping keeps $v = R\\omega$. Gravity acts at the center and the normal force points through the center, so neither has a torque about the center; only friction can change the spin. Take the ball moving up the incline: its spin carries the bottom of the ball backward relative to the center, so a force at the contact point pointing up the incline gives a torque against the spin and slows it. Newton's laws give the same result: along the incline $Ma = -Mg\\sin\\theta + f$, and about the center $fR = I\\frac{\\vert a\\vert}{R}$, which gives $f = \\frac{\\beta}{1 + \\beta}Mg\\sin\\theta = \\frac{2}{7}Mg\\sin\\theta$ up the incline for $\\beta = \\frac{2}{5}$. The contact point is at rest at each instant, so static friction does no work. It moves energy from the spin into the motion of the center: its torque slows the spin, and its force up the incline slows the center less than gravity alone would. Gravity does all the negative work that lowers the total kinetic energy.",
+      "whyWrong": {
+        "0": "A friction force pointing down the incline would give a torque that speeds up the spin while the ball slows down, so the ball would start to slip. Friction must point up the incline to slow the spin.",
+        "2": "The direction is right, but static friction acts at the contact point, which is momentarily at rest, so it does no work on the ball overall. Gravity does the negative work that slows the ball.",
+        "3": "With no friction, nothing would have a torque about the center, so the spin would stay constant while gravity slowed the center. Then $v$ and $R\\omega$ would no longer match and the ball would slip."
+      }
+    },
+    {
+      "id": "orbit-four-times-radius",
+      "type": "mc",
+      "prompt": "Satellites A and B move in circular orbits around the same planet. The radius of B's orbit is 4 times the radius of A's orbit. Both satellites have masses much smaller than the planet's. Compared with satellite A, satellite B has",
+      "choices": [
+        "half the speed and 8 times the period",
+        "one fourth the speed and 8 times the period",
+        "half the speed and 4 times the period",
+        "twice the speed and one eighth the period"
+      ],
+      "answer": 0,
+      "explanation": "Gravity supplies the centripetal force: $\\frac{GMm}{r^2} = \\frac{mv^2}{r}$, so $v = \\sqrt{\\frac{GM}{r}}$. Quadrupling $r$ divides $v$ by $\\sqrt{4} = 2$. The period is the circumference over the speed, $T = \\frac{2\\pi r}{v}$, so $\\frac{T_B}{T_A} = \\frac{4}{1/2} = 8$. Kepler's third law agrees: $T \\propto r^{3/2}$, and $4^{3/2} = 8$.",
+      "whyWrong": {
+        "1": "Speed goes as $\\frac{1}{\\sqrt{r}}$, not $\\frac{1}{r}$. Also, a quarter of the speed with 4 times the distance around would give 16 times the period, not 8, so this choice is not even consistent with $T = \\frac{2\\pi r}{v}$.",
+        "2": "The speed is right, but B travels 4 times as far around at half the speed, so its period is $\\frac{4}{1/2} = 8$ times A's.",
+        "3": "Higher circular orbits are slower, not faster: the weaker gravity farther out can only hold a slower satellite in a circle."
+      }
+    },
+    {
+      "id": "flywheel-motor-power",
+      "type": "numeric",
+      "prompt": "A motor applies a constant torque of $8.0\\ \\text{N·m}$ to a flywheel whose moment of inertia about its frictionless axle is $2.0\\ \\text{kg·m}^2$. The flywheel starts from rest, and no other torque acts on it. What power is the motor delivering to the flywheel at the instant $5.0\\ \\text{s}$ after it starts, in W?",
+      "answer": 160,
+      "unit": "W",
+      "tolerance": 0.02,
+      "explanation": "The angular acceleration is $\\alpha = \\frac{\\tau}{I} = \\frac{8.0}{2.0} = 4.0\\ \\text{rad/s}^2$, so after $5.0\\ \\text{s}$ the angular speed is $\\omega = \\alpha t = (4.0)(5.0) = 20\\ \\text{rad/s}$. The power delivered by a torque is $P = \\tau\\omega = (8.0)(20) = 160\\ \\text{W}$. Check with energy: the flywheel has turned through $\\theta = \\frac{1}{2}\\alpha t^2 = \\frac{1}{2}(4.0)(25) = 50\\ \\text{rad}$, so the work is $\\tau\\theta = 400\\ \\text{J}$, equal to $\\frac{1}{2}I\\omega^2 = \\frac{1}{2}(2.0)(20)^2 = 400\\ \\text{J}$. If you found $80\\ \\text{W}$, that is the average power over the 5.0 s, $\\frac{400}{5.0}$. With a constant torque the power grows in proportion to $\\omega$, so the power at 5.0 s is twice the average."
+    },
+    {
+      "id": "sphere-rolls-up-ramp",
+      "type": "numeric",
+      "prompt": "A uniform solid sphere rolls without slipping across a level floor at $3.5\\ \\text{m/s}$, then rolls without slipping up a fixed ramp that joins the floor smoothly. Air resistance and rolling resistance are negligible. How much higher than its height on the floor does the sphere's center rise before the sphere stops for an instant, in m?",
+      "answer": 0.875,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Static friction does no work on an object rolling without slipping, so mechanical energy is conserved. On the floor the kinetic energy is $K = \\frac{1}{2}Mv^2 + \\frac{1}{2}\\left(\\frac{2}{5}MR^2\\right)\\left(\\frac{v}{R}\\right)^2 = \\frac{1}{2}(1.4)Mv^2 = 0.7Mv^2$. Because $v = R\\omega$ the whole way, the spin and the translation stop together, so all of $K$ becomes potential energy: $Mgh = 0.7Mv^2$, giving $h = \\frac{0.7v^2}{g} = \\frac{0.7(3.5)^2}{9.8} = \\frac{0.7(12.25)}{9.8} = \\frac{8.575}{9.8} = 0.875\\ \\text{m}$. The mass and radius cancel. If you found $0.625\\ \\text{m}$, you used $\\frac{v^2}{2g}$, leaving out the rotational energy, which is $\\frac{2}{7}$ of the total and also turns into height."
+    },
+    {
+      "id": "falling-block-pulley-spin",
+      "type": "numeric",
+      "prompt": "A light string is wrapped around a pulley that is a uniform solid disk of mass $4.0\\ \\text{kg}$ and radius $0.10\\ \\text{m}$, turning on a frictionless horizontal axle. A $2.0\\ \\text{kg}$ block hangs from the free end of the string. The block is released from rest, and the string neither stretches nor slips on the pulley. Air resistance is negligible. What is the pulley's angular speed after the block has fallen $1.5\\ \\text{m}$, in rad/s?",
+      "answer": 38.3,
+      "unit": "rad/s",
+      "tolerance": 0.02,
+      "explanation": "The axle is frictionless and the string does not slip, so mechanical energy is conserved. The block loses $mgh = (2.0)(9.8)(1.5) = 29.4\\ \\text{J}$ of potential energy. The string moves with the pulley's rim, so $v = R\\omega$. The block gets $\\frac{1}{2}mv^2 = \\frac{1}{2}(2.0)v^2 = 1.0v^2$ and the pulley gets $\\frac{1}{2}\\left(\\frac{1}{2}MR^2\\right)\\left(\\frac{v}{R}\\right)^2 = \\frac{1}{4}Mv^2 = 1.0v^2$. So $29.4 = 2.0v^2$, $v^2 = 14.7\\ \\text{m}^2/\\text{s}^2$, and $v = 3.83\\ \\text{m/s}$. The pulley's angular speed is $\\omega = \\frac{v}{R} = \\frac{3.834}{0.10} = 38.3\\ \\text{rad/s}$. If you found $54.2\\ \\text{rad/s}$, you gave all $29.4\\ \\text{J}$ to the block ($v = \\sqrt{2gh} = 5.42\\ \\text{m/s}$) and forgot that the spinning pulley takes half of it here."
+    },
+    {
+      "id": "platform-throw-spin",
+      "type": "numeric",
+      "prompt": "A student stands at rest on a platform that can turn freely about a vertical frictionless axle. The student and platform together have a moment of inertia of $3.0\\ \\text{kg·m}^2$ about the axle. The student throws a $0.50\\ \\text{kg}$ ball horizontally at $8.0\\ \\text{m/s}$ (measured relative to the ground). The ball's path is perpendicular to the line from the axle and passes $0.60\\ \\text{m}$ from the axle. Treat the ball as a particle. What is the platform's angular speed just after the throw, in rad/s?",
+      "answer": 0.8,
+      "unit": "rad/s",
+      "tolerance": 0.02,
+      "explanation": "The axle is frictionless and vertical, and gravity and the axle's forces have no torque about the axle, so the angular momentum of the student, platform, and ball about the axle is conserved. It starts at zero. Just after the throw, the ball's angular momentum about the axle is $mvr_\\perp = (0.50)(8.0)(0.60) = 2.4\\ \\text{kg·m}^2/\\text{s}$. The student and platform must have an equal amount in the opposite direction: $I\\omega = 2.4$, so $\\omega = \\frac{2.4}{3.0} = 0.80\\ \\text{rad/s}$, turning the opposite way to the ball's motion around the axle. Linear momentum is not the right tool here, because the axle pushes on the platform during the throw; the axle force has no torque about the axle, which is why angular momentum about the axle works."
+    },
+    {
+      "id": "probe-escape-energy",
+      "type": "mc",
+      "prompt": "A 200 kg probe is in a circular orbit of radius $1.0 \\times 10^7\\ \\text{m}$ around a planet of mass $3.0 \\times 10^{24}\\ \\text{kg}$. Treat the planet as fixed, ignore all other bodies, and take the gravitational potential energy to be zero at infinite separation. What is the least energy the probe's engines must add to its mechanical energy so that it can escape to an infinite distance?",
+      "choices": [
+        "$6.00 \\times 10^9\\ \\text{J}$",
+        "$2.00 \\times 10^9\\ \\text{J}$",
+        "$4.00 \\times 10^9\\ \\text{J}$",
+        "$3.43 \\times 10^8\\ \\text{J}$"
+      ],
+      "answer": 1,
+      "explanation": "First find $\\frac{GMm}{r} = \\frac{(6.67 \\times 10^{-11})(3.0 \\times 10^{24})(200)}{1.0 \\times 10^7} = \\frac{4.00 \\times 10^{16}}{1.0 \\times 10^7} = 4.00 \\times 10^9\\ \\text{J}$. In the circular orbit $U = -4.00 \\times 10^9\\ \\text{J}$ and $K = \\frac{GMm}{2r} = 2.00 \\times 10^9\\ \\text{J}$, so $E = -2.00 \\times 10^9\\ \\text{J}$. To just reach infinity, the probe needs $E = 0$ (zero potential energy and, at the least, zero kinetic energy there). So the engines must add $0 - (-2.00 \\times 10^9) = 2.00 \\times 10^9\\ \\text{J}$.",
+      "whyWrong": {
+        "0": "This adds the sizes of the potential and kinetic energies, $4.00 \\times 10^9 + 2.00 \\times 10^9$. The probe's existing kinetic energy helps it escape; it is not an extra cost.",
+        "2": "This is the size of the potential energy, the energy needed to escape from rest at that distance. The probe is already moving with $2.00 \\times 10^9\\ \\text{J}$ of kinetic energy, so it needs only the difference.",
+        "3": "This is $\\frac{1}{2}m(\\Delta v)^2$, using the speed increase from the orbital speed, $4.47\\ \\text{km/s}$, to the escape speed, $6.33\\ \\text{km/s}$. Kinetic energy is not linear in speed, so the energy added is $\\frac{1}{2}m(v_{\\text{esc}}^2 - v^2)$, not $\\frac{1}{2}m(v_{\\text{esc}} - v)^2$."
+      }
+    },
+    {
+      "id": "planet-mass-from-speed-period",
+      "type": "numeric",
+      "prompt": "A small moon moves in a circular orbit around a planet at a constant speed of $1.5 \\times 10^3\\ \\text{m/s}$, and it takes $2.0 \\times 10^6\\ \\text{s}$ to go around once. The orbit radius is not given. The moon's mass is much smaller than the planet's. Use $G = 6.67 \\times 10^{-11}\\ \\text{N·m}^2/\\text{kg}^2$. What is the planet's mass, in kg?",
+      "answer": 1.61e+25,
+      "unit": "kg",
+      "tolerance": 0.02,
+      "explanation": "The moon goes once around a circle of radius $r$ in time $T$, so $v = \\frac{2\\pi r}{T}$ and $r = \\frac{vT}{2\\pi} = \\frac{(1.5 \\times 10^3)(2.0 \\times 10^6)}{2\\pi} = \\frac{3.0 \\times 10^9}{6.283} = 4.77 \\times 10^8\\ \\text{m}$. Gravity supplies the centripetal force: $\\frac{GMm}{r^2} = \\frac{mv^2}{r}$, so $M = \\frac{v^2 r}{G} = \\frac{(2.25 \\times 10^6)(4.775 \\times 10^8)}{6.67 \\times 10^{-11}} = \\frac{1.074 \\times 10^{15}}{6.67 \\times 10^{-11}} = 1.61 \\times 10^{25}\\ \\text{kg}$. In one formula, $M = \\frac{v^3T}{2\\pi G}$. The moon's own mass cancels, which is why it is not needed. If you found about $1.01 \\times 10^{26}\\ \\text{kg}$, you used $r = vT$ and forgot the $2\\pi$."
+    },
+    {
+      "id": "rolling-cylinder-spin-share",
+      "type": "mc",
+      "prompt": "A uniform solid cylinder rolls without slipping across a level floor. Its total kinetic energy is $60\\ \\text{J}$. How much of that is rotational kinetic energy about the cylinder's own center?",
+      "choices": [
+        "$30\\ \\text{J}$",
+        "$40\\ \\text{J}$",
+        "$60\\ \\text{J}$",
+        "$20\\ \\text{J}$"
+      ],
+      "answer": 3,
+      "explanation": "Rolling without slipping means $\\omega = \\frac{v}{R}$. The rotational part about the center is $\\frac{1}{2}\\left(\\frac{1}{2}MR^2\\right)\\left(\\frac{v}{R}\\right)^2 = \\frac{1}{4}Mv^2$, and the translational part is $\\frac{1}{2}Mv^2$. The total is $\\frac{3}{4}Mv^2$, so the rotational share is $\\frac{1/4}{3/4} = \\frac{1}{3}$, or in general $\\frac{\\beta}{1 + \\beta}$ with $\\beta = \\frac{1}{2}$. That is $\\frac{1}{3}(60) = 20\\ \\text{J}$, leaving $40\\ \\text{J}$ translational.",
+      "whyWrong": {
+        "0": "An even split holds only for $\\beta = 1$, a hoop with all its mass at the rim. A solid cylinder has $I = \\frac{1}{2}MR^2$, so its spin carries half as much energy as its translation.",
+        "1": "This is the translational kinetic energy of the center, $\\frac{1}{2}Mv^2 = \\frac{2}{3}(60)$. The rotational part is the remaining third.",
+        "2": "Treating the motion as pure rotation about the contact point does give the whole $60\\ \\text{J}$ as $\\frac{1}{2}I_P\\omega^2$ with $I_P = \\frac{3}{2}MR^2$. But the question asks for the rotation about the cylinder's own center, which is only part of that."
+      }
+    },
+    {
+      "id": "particle-angular-momentum-vector",
+      "type": "mc",
+      "prompt": "A $2.0\\ \\text{kg}$ particle is at position $\\vec{r} = (3.0\\,\\hat{i} + 4.0\\,\\hat{j})\\ \\text{m}$ relative to the origin and has velocity $\\vec{v} = 5.0\\,\\hat{i}\\ \\text{m/s}$. The unit vectors form a right-handed set, with $\\hat{i} \\times \\hat{j} = \\hat{k}$. What is the particle's angular momentum about the origin?",
+      "choices": [
+        "$+40\\,\\hat{k}\\ \\text{kg·m}^2/\\text{s}$",
+        "$-30\\,\\hat{k}\\ \\text{kg·m}^2/\\text{s}$",
+        "$-40\\,\\hat{k}\\ \\text{kg·m}^2/\\text{s}$",
+        "$+50\\,\\hat{k}\\ \\text{kg·m}^2/\\text{s}$"
+      ],
+      "answer": 2,
+      "explanation": "The momentum is $\\vec{p} = m\\vec{v} = (2.0)(5.0)\\,\\hat{i} = 10\\,\\hat{i}\\ \\text{kg·m/s}$. Then $\\vec{L} = \\vec{r} \\times \\vec{p} = (3.0\\,\\hat{i} + 4.0\\,\\hat{j}) \\times 10\\,\\hat{i} = 30(\\hat{i} \\times \\hat{i}) + 40(\\hat{j} \\times \\hat{i})$. Since $\\hat{i} \\times \\hat{i} = 0$ and $\\hat{j} \\times \\hat{i} = -\\hat{k}$, $\\vec{L} = -40\\,\\hat{k}\\ \\text{kg·m}^2/\\text{s}$. As a check on the size, the particle moves along the line $y = 4.0\\ \\text{m}$, so its perpendicular distance from the origin is $4.0\\ \\text{m}$ and $L = pr_\\perp = (10)(4.0) = 40$. Its motion in the $+x$ direction above the origin is clockwise seen from $+z$, which is the $-\\hat{k}$ direction.",
+      "whyWrong": {
+        "0": "The size is right, but the order of the cross product matters: $\\hat{j} \\times \\hat{i} = -\\hat{k}$. A particle moving in the $+x$ direction above the origin circles it clockwise as seen from $+z$, which is $-\\hat{k}$.",
+        "1": "This uses the $x$ coordinate, $3.0\\ \\text{m}$, as the lever arm. The part of $\\vec{r}$ parallel to $\\vec{p}$ contributes nothing; the lever arm is the perpendicular distance from the origin to the line of motion, the $y$ coordinate, $4.0\\ \\text{m}$.",
+        "3": "This multiplies the full distance $\\vert\\vec{r}\\vert = 5.0\\ \\text{m}$ by $p$. That would only be right if $\\vec{r}$ were perpendicular to $\\vec{p}$. Here $L = rp\\sin\\phi = (5.0)(10)(0.80) = 40$, and the direction is $-\\hat{k}$."
+      }
+    },
+    {
+      "id": "angle-growing-torque",
+      "type": "numeric",
+      "prompt": "A wheel with moment of inertia $0.50\\ \\text{kg·m}^2$ about a frictionless axle starts at rest. A motor applies a torque about the axle that grows with the angle turned, $\\tau = 4.0 + 6.0\\,\\theta$, with $\\tau$ in N·m and $\\theta$ in rad measured from the starting position. No other torque acts. What is the wheel's angular speed after it has turned through $2.0\\ \\text{rad}$, in rad/s?",
+      "answer": 8.94,
+      "unit": "rad/s",
+      "tolerance": 0.02,
+      "explanation": "The torque changes with angle, so the work is an integral: $W = \\int_0^{2.0} (4.0 + 6.0\\,\\theta)\\,d\\theta = \\left[4.0\\,\\theta + 3.0\\,\\theta^2\\right]_0^{2.0} = 8.0 + 12 = 20\\ \\text{J}$. This is the only torque, so the work equals the change in rotational kinetic energy: $\\frac{1}{2}I\\omega^2 = 20$, so $\\omega = \\sqrt{\\frac{2(20)}{0.50}} = \\sqrt{80} = 8.94\\ \\text{rad/s}$. If you found $11.3\\ \\text{rad/s}$, you multiplied the final torque, $16\\ \\text{N·m}$, by $2.0\\ \\text{rad}$ ($32\\ \\text{J}$). If you found $5.66\\ \\text{rad/s}$, you used the starting torque, $4.0\\ \\text{N·m}$ ($8.0\\ \\text{J}$). Because the torque grows linearly with angle, the work is the average torque, $10\\ \\text{N·m}$, times the angle."
+    },
+    {
+      "id": "time-varying-torque-energy",
+      "type": "numeric",
+      "prompt": "A grinding wheel with moment of inertia $0.40\\ \\text{kg·m}^2$ about its frictionless axle is at rest. Starting at $t = 0$, a torque $\\tau = 3.0\\,t^2$ acts on it about the axle, with $\\tau$ in N·m and $t$ in s. No other torque acts. What is the wheel's rotational kinetic energy at $t = 2.0\\ \\text{s}$, in J?",
+      "answer": 80,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "The torque changes with time, so use the angular impulse: $\\Delta L = \\int_0^{2.0} 3.0\\,t^2\\,dt = \\left[t^3\\right]_0^{2.0} = 8.0\\ \\text{kg·m}^2/\\text{s}$. The wheel starts at rest, so $L = 8.0\\ \\text{kg·m}^2/\\text{s}$ and $\\omega = \\frac{L}{I} = \\frac{8.0}{0.40} = 20\\ \\text{rad/s}$. Then $K = \\frac{1}{2}I\\omega^2 = \\frac{1}{2}(0.40)(20)^2 = 80\\ \\text{J}$, or directly $K = \\frac{L^2}{2I} = \\frac{64}{0.80} = 80\\ \\text{J}$. If you found $720\\ \\text{J}$, you used the final torque, $12\\ \\text{N·m}$, for the whole $2.0\\ \\text{s}$ ($\\Delta L = 24$, $\\omega = 60\\ \\text{rad/s}$). The torque is small at first, so the average torque over the interval is only a third of the final value."
+    },
+    {
+      "id": "child-walks-inward-energy",
+      "type": "numeric",
+      "prompt": "A merry-go-round is a uniform solid disk of mass $120\\ \\text{kg}$ and radius $2.0\\ \\text{m}$ that turns freely about a vertical frictionless axle at its center. It spins at $1.0\\ \\text{rad/s}$ with a $60\\ \\text{kg}$ child standing at its rim. The child then walks along the platform to a spot $0.50\\ \\text{m}$ from the axle. Treat the child as a point. By how much does the total kinetic energy of the merry-go-round and child increase, in J?",
+      "answer": 212,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "The axle is frictionless, and gravity and the axle forces have no torque about the axle, so the angular momentum of the merry-go-round plus child about the axle is conserved. The disk has $I_d = \\frac{1}{2}(120)(2.0)^2 = 240\\ \\text{kg·m}^2$. At the rim the child adds $(60)(2.0)^2 = 240$, so $I_i = 480\\ \\text{kg·m}^2$ and $L = (480)(1.0) = 480\\ \\text{kg·m}^2/\\text{s}$. At $0.50\\ \\text{m}$ the child adds $(60)(0.50)^2 = 15$, so $I_f = 255\\ \\text{kg·m}^2$ and $\\omega_f = \\frac{480}{255} = 1.88\\ \\text{rad/s}$. The kinetic energy is $K = \\frac{L^2}{2I}$: $K_i = \\frac{480^2}{2(480)} = 240\\ \\text{J}$ and $K_f = \\frac{480^2}{2(255)} = \\frac{230400}{510} = 451.8\\ \\text{J}$. The increase is $451.8 - 240 = 212\\ \\text{J}$. It comes from the child's muscles: to walk inward the child has to pull against the platform, which is supplying the centripetal force, and that work becomes kinetic energy. If you found zero, you assumed kinetic energy is conserved because angular momentum is."
+    },
+    {
+      "id": "tapered-rod-energy",
+      "type": "numeric",
+      "prompt": "A thin rod $2.0\\ \\text{m}$ long rotates in a horizontal plane at $2.0\\ \\text{rad/s}$ about a fixed vertical axis through one end. The rod is not uniform: its mass per unit length grows with the distance $x$ from that end as $\\lambda = (3.0\\ \\text{kg/m}^2)\\,x$. What is the rod's rotational kinetic energy, in J?",
+      "answer": 24,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "A piece of the rod of length $dx$ at distance $x$ from the axis has mass $dm = \\lambda\\,dx = 3.0\\,x\\,dx$. The moment of inertia is $I = \\int x^2\\,dm = \\int_0^{2.0} 3.0\\,x^3\\,dx = \\left[\\frac{3.0\\,x^4}{4}\\right]_0^{2.0} = \\frac{3.0(16)}{4} = 12\\ \\text{kg·m}^2$. Then $K = \\frac{1}{2}I\\omega^2 = \\frac{1}{2}(12)(2.0)^2 = 24\\ \\text{J}$. For comparison, the rod's mass is $M = \\int_0^{2.0} 3.0\\,x\\,dx = \\left[1.5\\,x^2\\right]_0^{2.0} = 6.0\\ \\text{kg}$. If you found $16\\ \\text{J}$, you used the uniform rod result $\\frac{1}{3}ML^2 = \\frac{1}{3}(6.0)(4.0) = 8.0\\ \\text{kg·m}^2$. This rod has more of its mass near the far end, so its moment of inertia is larger, $\\frac{1}{2}ML^2$."
+    },
+    {
+      "id": "ellipse-closest-speed",
+      "type": "numeric",
+      "prompt": "A satellite moves in an elliptical orbit around a planet for which $GM = 6.4 \\times 10^{14}\\ \\text{m}^3/\\text{s}^2$. Its closest distance from the planet's center is $1.5 \\times 10^7\\ \\text{m}$ and its farthest distance from the planet's center is $4.5 \\times 10^7\\ \\text{m}$. Only the planet's gravity acts, and the planet stays fixed. What is the satellite's speed at its closest point, in m/s?",
+      "answer": 8000,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "Two conservation laws give two equations. Gravity has no torque about the planet's center, so angular momentum is conserved, and at the closest and farthest points the velocity is perpendicular to the radius: $v_1r_1 = v_2r_2$, so $v_2 = v_1\\frac{1.5 \\times 10^7}{4.5 \\times 10^7} = \\frac{v_1}{3}$. Mechanical energy is conserved (per unit mass): $\\frac{1}{2}v_1^2 - \\frac{GM}{r_1} = \\frac{1}{2}v_2^2 - \\frac{GM}{r_2}$. Substituting, $\\frac{1}{2}v_1^2\\left(1 - \\frac{1}{9}\\right) = GM\\left(\\frac{1}{r_1} - \\frac{1}{3r_1}\\right)$, so $\\frac{4}{9}v_1^2 = \\frac{2}{3}\\frac{GM}{r_1}$ and $v_1^2 = \\frac{3}{2}\\frac{GM}{r_1} = 1.5\\cdot\\frac{6.4 \\times 10^{14}}{1.5 \\times 10^7} = 6.4 \\times 10^7\\ \\text{m}^2/\\text{s}^2$. So $v_1 = 8.0 \\times 10^3\\ \\text{m/s}$, and the speed at the farthest point is $\\frac{8000}{3} = 2.67 \\times 10^3\\ \\text{m/s}$. If you found $6.53 \\times 10^3\\ \\text{m/s}$, you used the circular orbit speed $\\sqrt{\\frac{GM}{r_1}}$. The satellite moves faster than that at its closest point, which is why it swings out to a larger distance."
+    },
+    {
+      "id": "constant-power-torque",
+      "type": "mc",
+      "prompt": "A motor delivers a constant power $P$ to a wheel that starts from rest and turns on a frictionless axle, with moment of inertia $I$ about that axle. No other torque acts. For times $t > 0$ after the motor starts, how does the torque from the motor depend on $t$?",
+      "choices": [
+        "It is constant",
+        "It grows in proportion to $\\sqrt{t}$",
+        "It falls in proportion to $\\frac{1}{\\sqrt{t}}$",
+        "It falls in proportion to $\\frac{1}{t}$"
+      ],
+      "answer": 2,
+      "explanation": "Constant power means the work done by time $t$ is $Pt$, and it all becomes rotational kinetic energy: $\\frac{1}{2}I\\omega^2 = Pt$, so $\\omega = \\sqrt{\\frac{2Pt}{I}}$. Power is torque times angular speed, so $\\tau = \\frac{P}{\\omega} = \\frac{P}{\\sqrt{2Pt/I}} = \\sqrt{\\frac{PI}{2t}}$, which falls as $\\frac{1}{\\sqrt{t}}$. Check with $\\tau = I\\frac{d\\omega}{dt}$: $\\frac{d\\omega}{dt} = \\frac{1}{2}\\sqrt{\\frac{2P}{I}}\\,t^{-1/2}$, so $\\tau = \\sqrt{\\frac{PI}{2}}\\,t^{-1/2}$, the same. The formula gives an unlimited torque at $t = 0$, which no real motor can supply, so a real motor runs at its torque limit at first and only reaches constant power once it is turning.",
+      "whyWrong": {
+        "0": "A constant torque gives a constant angular acceleration, so $\\omega$ grows in proportion to $t$ and the power $\\tau\\omega$ grows too. Holding the power constant requires the torque to drop as the wheel speeds up.",
+        "1": "That is how the angular speed grows, $\\omega \\propto \\sqrt{t}$. The torque is $\\frac{P}{\\omega}$, so it does the opposite and falls as $\\frac{1}{\\sqrt{t}}$.",
+        "3": "This would follow if $\\omega$ grew in proportion to $t$. With constant power, the kinetic energy, not the angular speed, grows in proportion to $t$, so $\\omega \\propto \\sqrt{t}$ and $\\tau \\propto \\frac{1}{\\sqrt{t}}$."
+      }
     }
   ]
 }

@@ -72,6 +72,276 @@
         "2": "This is the center of mass velocity, which both carts would share if they stuck together. In an elastic collision they separate as fast as they approached, 4.0 m/s apart.",
         "3": "A does stop, but its 6.0 kg·m/s is not all that B ends with. B started with $-2.0\\ \\text{kg·m/s}$ of its own, so B ends with $6.0 - 2.0 = 4.0\\ \\text{kg·m/s}$. A speed of 6.0 m/s would also give 18 J of kinetic energy from 8 J."
       }
+    },
+    {
+      "id": "equal-push-masses",
+      "type": "mc",
+      "prompt": "A 1.0 kg puck and a 4.0 kg puck both start at rest on level, frictionless ice. Each is pushed by the same constant horizontal force for the same 0.50 s, and no other horizontal force acts. How do their momenta and kinetic energies compare just after the pushes end?",
+      "choices": [
+        "Their momenta are equal, and the 4.0 kg puck has 4 times the kinetic energy.",
+        "The 4.0 kg puck has 4 times the momentum, and their kinetic energies are equal.",
+        "Their momenta are equal, and the 1.0 kg puck has 4 times the kinetic energy.",
+        "Their momenta are equal, and their kinetic energies are equal."
+      ],
+      "answer": 2,
+      "explanation": "Each puck gets the impulse $J = F\\,\\Delta t$, and the force and the time are the same for both, so both get the same change in momentum. Both started at rest, so their final momenta are equal: $p_1 = p_4 = p$. Kinetic energy in terms of momentum is $K = \\frac{p^2}{2m}$, so with equal $p$ the kinetic energy goes as $\\frac{1}{m}$: $\\frac{K_1}{K_4} = \\frac{4.0\\ \\text{kg}}{1.0\\ \\text{kg}} = 4$. The lighter puck ends 4 times as fast, so during the push it covers 4 times the distance, and the same force does 4 times the work on it.",
+      "whyWrong": {
+        "0": "The momenta are equal, but the energy ratio is upside down. With the same $p$, $K = \\frac{p^2}{2m}$ is smaller for the larger mass, so the 4.0 kg puck has one fourth the kinetic energy of the 1.0 kg puck, not 4 times.",
+        "1": "Momentum change equals impulse, $F\\,\\Delta t$, which does not depend on mass. Equal force for equal time gives equal momentum, whatever the masses. Equal kinetic energies would come from the same force over the same distance instead.",
+        "3": "The momenta are equal, but equal momentum does not mean equal kinetic energy. The 1.0 kg puck moves 4 times as fast, and $\\frac{1}{2}mv^2$ with one fourth the mass and 4 times the speed is 4 times as large."
+      }
+    },
+    {
+      "id": "oblique-wall-bounce",
+      "type": "mc",
+      "prompt": "A 0.40 kg ball moving at $5.0\\ \\text{m/s}$ strikes a smooth (frictionless) vertical wall. Its path makes a $30°$ angle with the wall's surface. It bounces off at the same speed, again at $30°$ to the wall, like a reflection in a mirror. Which describes the impulse the wall gives the ball?",
+      "choices": [
+        "Zero, because the ball's speed does not change",
+        "$2.0\\ \\text{N·s}$, perpendicular to the wall and pointing away from it",
+        "$4.0\\ \\text{N·s}$, perpendicular to the wall and pointing away from it",
+        "$3.5\\ \\text{N·s}$, parallel to the wall"
+      ],
+      "answer": 1,
+      "explanation": "Split the velocity into parts along and across the wall. Across the wall: $v_\\perp = (5.0)\\sin 30° = 2.5\\ \\text{m/s}$, toward the wall before and away from it after. Along the wall: $v_\\parallel = (5.0)\\cos 30° = 4.33\\ \\text{m/s}$, the same before and after, because a smooth wall can only push straight out. So only the perpendicular momentum changes: $J = m\\,\\Delta v_\\perp = (0.40)(2.5 - (-2.5)) = (0.40)(5.0) = 2.0\\ \\text{N·s}$, pointing away from the wall. Impulse is a vector, the change in momentum, so it can be large even when the speed is unchanged.",
+      "whyWrong": {
+        "0": "The speed is the same, but the direction is not, and momentum is a vector. The perpendicular part goes from $-2.5$ to $+2.5\\ \\text{m/s}$, which takes an impulse.",
+        "2": "This is $2mv = 2(0.40)(5.0)$, which would be right for a head on bounce. Here only the 2.5 m/s part of the velocity across the wall reverses, so the impulse is $2(0.40)(2.5) = 2.0\\ \\text{N·s}$.",
+        "3": "This is $2(0.40)(4.33) = 3.46\\ \\text{N·s}$, from reversing the part of the velocity along the wall. That part does not change: a smooth wall exerts no force along its surface, so it cannot give any impulse in that direction."
+      }
+    },
+    {
+      "id": "momentum-graph-slope",
+      "type": "mc",
+      "prompt": "A cart moves along a straight track. A graph of its momentum against time is a straight line from $+6.0\\ \\text{kg·m/s}$ at $t = 0$ to $-2.0\\ \\text{kg·m/s}$ at $t = 4.0\\ \\text{s}$. What is the net force on the cart at $t = 3.0\\ \\text{s}$, the instant its momentum is zero?",
+      "choices": [
+        "$-2.0\\ \\text{N}$",
+        "$0$, because the cart is momentarily at rest",
+        "$+2.0\\ \\text{N}$",
+        "$-0.50\\ \\text{N}$"
+      ],
+      "answer": 0,
+      "explanation": "Net force is the rate of change of momentum, $F_{\\text{net}} = \\frac{dp}{dt}$, which is the slope of the momentum graph. The line is straight, so the slope is the same at every instant: $\\frac{-2.0 - 6.0}{4.0 - 0} = \\frac{-8.0}{4.0} = -2.0\\ \\text{N}$. Check the time of zero momentum: $p = 6.0 - 2.0t = 0$ at $t = 3.0\\ \\text{s}$. At that instant the cart is at rest, but its momentum is still changing at $-2.0\\ \\text{kg·m/s}$ each second, so the net force is $-2.0\\ \\text{N}$, the same as at any other time.",
+      "whyWrong": {
+        "1": "Force depends on how fast momentum is changing, not on its value. Zero momentum with a nonzero slope is like a ball at the top of its flight: at rest for an instant, with gravity still acting.",
+        "2": "This has the right size but the wrong sign. The momentum is decreasing, from $+6.0$ to $-2.0\\ \\text{kg·m/s}$, so the slope and the net force are negative.",
+        "3": "This is $\\frac{\\Delta t}{\\Delta p} = \\frac{4.0}{-8.0}$, the slope upside down. Force is momentum change per unit time, $\\frac{\\Delta p}{\\Delta t}$."
+      }
+    },
+    {
+      "id": "shell-bursts-midair",
+      "type": "mc",
+      "prompt": "A firework shell is moving horizontally at the top of its arc when it bursts into many fragments that fly off in different directions. Ignore air resistance, and count every fragment, however small. From the burst until the first fragment reaches the ground, how does the center of mass of all the fragments move?",
+      "choices": [
+        "It stops at the burst point and then falls straight down.",
+        "It moves in a straight horizontal line at the shell's speed.",
+        "It follows the same parabola the shell would have followed with no burst.",
+        "It falls with an acceleration greater than $g$, because the burst pushes the fragments outward."
+      ],
+      "answer": 2,
+      "explanation": "The forces of the burst act between parts of the system, so they come in Newton's third law pairs and cancel in the total. The only external force is gravity, $Mg$, so $Ma_{\\text{cm}} = Mg$ and $a_{\\text{cm}} = g$ downward. The burst also cannot change the total momentum, so just after it the center of mass has the shell's horizontal velocity. Starting with that velocity and accelerating at $g$, the center of mass follows the shell's original parabola. This lasts only until a fragment hits the ground, because then the ground pushes on the system.",
+      "whyWrong": {
+        "0": "Stopping would mean the total horizontal momentum dropped to zero. The burst's forces are internal and cancel, so the horizontal momentum, and the center of mass's horizontal velocity, stay as they were.",
+        "1": "Gravity still acts on every fragment. The burst does not cancel it, so the center of mass keeps accelerating downward at $g$ and curves down.",
+        "3": "The outward pushes act in pairs between fragments, equal and opposite, so they add to zero. The only net external force is gravity, which gives $a_{\\text{cm}} = g$, not more."
+      }
+    },
+    {
+      "id": "equal-kinetic-energy",
+      "type": "mc",
+      "prompt": "A 2.0 kg cart and an 8.0 kg cart have the same kinetic energy. What is the ratio of the 8.0 kg cart's momentum to the 2.0 kg cart's momentum, $\\frac{p_8}{p_2}$?",
+      "choices": [
+        "$\\frac{1}{2}$",
+        "$1$",
+        "$4$",
+        "$2$"
+      ],
+      "answer": 3,
+      "explanation": "From $K = \\frac{p^2}{2m}$, the size of the momentum is $p = \\sqrt{2mK}$. With the same $K$, $\\frac{p_8}{p_2} = \\sqrt{\\frac{8.0}{2.0}} = \\sqrt{4} = 2$. As a check with speeds: equal energy means $\\frac{1}{2}(8.0)v_8^2 = \\frac{1}{2}(2.0)v_2^2$, so $v_8 = \\frac{1}{2}v_2$. Then $\\frac{p_8}{p_2} = \\frac{(8.0)(\\frac{1}{2}v_2)}{(2.0)v_2} = 2$.",
+      "whyWrong": {
+        "0": "This is the ratio of the speeds, $\\frac{v_8}{v_2} = \\frac{1}{2}$. Momentum also includes the mass, which is 4 times larger, so $p_8$ is $4 \\times \\frac{1}{2} = 2$ times $p_2$.",
+        "1": "Equal momenta would give unequal kinetic energies, since $K = \\frac{p^2}{2m}$ would be 4 times smaller for the heavy cart. Equal energy and equal momentum cannot both hold for different masses.",
+        "2": "This is the mass ratio, which would be the momentum ratio only at equal speeds. At equal kinetic energy the heavy cart moves at half the speed, so its momentum is only twice as large."
+      }
+    },
+    {
+      "id": "truck-car-collision",
+      "type": "mc",
+      "prompt": "A truck with 8 times the mass of a car collides head on with the car. Consider only the short time the two are in contact, and ignore any impulse from the road during it. Which quantity must have the same size for the truck and the car?",
+      "choices": [
+        "The change in velocity",
+        "The change in momentum",
+        "The change in kinetic energy",
+        "The average acceleration"
+      ],
+      "answer": 1,
+      "explanation": "By Newton's third law, at every instant the truck pushes on the car exactly as hard as the car pushes on the truck, in the opposite direction. The forces act for the same contact time, so the impulses $\\int F\\,dt$ are equal in size and opposite in direction. Impulse equals change in momentum, so $\\vert\\Delta p_{\\text{truck}}\\vert = \\vert\\Delta p_{\\text{car}}\\vert$. That is the reason the total momentum is conserved. The car, with one eighth the mass, gets 8 times the change in velocity from the same change in momentum.",
+      "whyWrong": {
+        "0": "Equal changes in momentum, $m\\,\\Delta v$, mean the change in velocity is inversely proportional to mass. The car's $\\Delta v$ is 8 times the truck's.",
+        "2": "The change in kinetic energy equals the work done on each vehicle, force times the distance it moves during contact. The forces are equal, but the two vehicles generally move different distances while touching, so their kinetic energy changes are generally different.",
+        "3": "The forces are equal, so by $a = \\frac{F}{m}$ the car's acceleration is 8 times the truck's. This is why the people in the smaller vehicle are in more danger."
+      }
+    },
+    {
+      "id": "bat-trapezoid-force",
+      "type": "numeric",
+      "prompt": "A 0.16 kg ball moves at $25\\ \\text{m/s}$ in the $-x$ direction when a bat hits it. The bat's force on the ball points in the $+x$ direction. It rises steadily from 0 to 2000 N over the first 1.0 ms, stays at 2000 N for the next 3.0 ms, then falls steadily to 0 over the last 1.0 ms. Treat the bat's force as the only force on the ball during the contact, and treat the motion as one dimensional. What is the ball's velocity just after the hit, in m/s? Use $+x$ as positive.",
+      "answer": 25,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "The impulse is the area under the force versus time graph, a trapezoid. The flat middle part gives $(2000\\ \\text{N})(0.0030\\ \\text{s}) = 6.0\\ \\text{N·s}$. Each sloped part is a triangle, $\\frac{1}{2}(2000\\ \\text{N})(0.0010\\ \\text{s}) = 1.0\\ \\text{N·s}$, and there are two, for $2.0\\ \\text{N·s}$. So $J = 6.0 + 2.0 = +8.0\\ \\text{N·s}$. The starting momentum is $p_i = (0.16)(-25) = -4.0\\ \\text{kg·m/s}$, so $p_f = p_i + J = -4.0 + 8.0 = +4.0\\ \\text{kg·m/s}$ and $v_f = \\frac{4.0}{0.16} = +25\\ \\text{m/s}$. The ball leaves in the $+x$ direction at the speed it arrived with. The average force over the 5.0 ms is $\\frac{8.0}{0.0050} = 1600\\ \\text{N}$. If you found 50 m/s, you left out the starting momentum. If you found 37.5 m/s, you used the peak force for the whole 5.0 ms, $(2000)(0.0050) = 10\\ \\text{N·s}$, which counts the sloped parts as full height."
+    },
+    {
+      "id": "cubic-momentum",
+      "type": "numeric",
+      "prompt": "An object moves along the $x$ axis, and its momentum is $p(t) = (2.0)t^3 - (6.0)t$, with $p$ in kg·m/s and $t$ in s. What is the net force on the object at the first time after $t = 0$ that it is momentarily at rest, in N?",
+      "answer": 12,
+      "unit": "N",
+      "tolerance": 0.02,
+      "explanation": "First find when the object is at rest, which is when its momentum is zero: $2.0t^3 - 6.0t = 2.0t(t^2 - 3.0) = 0$. The root after $t = 0$ is $t^2 = 3.0$, so $t = \\sqrt{3.0} = 1.73\\ \\text{s}$. The net force is the rate of change of momentum: $F = \\frac{dp}{dt} = 6.0t^2 - 6.0$. At $t^2 = 3.0$: $F = (6.0)(3.0) - 6.0 = 18 - 6.0 = +12\\ \\text{N}$. The object is at rest for an instant, but the force on it is not zero. If you found 0, you set the force equal to the momentum at that instant instead of its derivative. If you found $-6.0\\ \\text{N}$, you evaluated the force at $t = 0$, the other time the momentum is zero."
+    },
+    {
+      "id": "three-piece-breakup",
+      "type": "mc",
+      "prompt": "A 4.0 kg object floats at rest in deep space, far from any other mass. An internal spring mechanism breaks it into three pieces. A 1.0 kg piece moves off at $12\\ \\text{m/s}$ in the $+x$ direction, and a 2.0 kg piece moves off at $4.5\\ \\text{m/s}$ in the $+y$ direction. The third piece has a mass of 1.0 kg. What is its speed?",
+      "choices": [
+        "$21\\ \\text{m/s}$",
+        "$15\\ \\text{m/s}$",
+        "$3.75\\ \\text{m/s}$",
+        "$12.8\\ \\text{m/s}$"
+      ],
+      "answer": 1,
+      "explanation": "No external force acts, and the object starts at rest, so the total momentum is zero before and after, in each direction separately. The first piece has $p_x = (1.0)(12) = 12\\ \\text{kg·m/s}$, and the second has $p_y = (2.0)(4.5) = 9.0\\ \\text{kg·m/s}$. The third piece must cancel both: $p_{3x} = -12\\ \\text{kg·m/s}$ and $p_{3y} = -9.0\\ \\text{kg·m/s}$. Its momentum has size $\\sqrt{12^2 + 9.0^2} = \\sqrt{144 + 81} = \\sqrt{225} = 15\\ \\text{kg·m/s}$, so its speed is $\\frac{15}{1.0} = 15\\ \\text{m/s}$, pointing down and to the left.",
+      "whyWrong": {
+        "0": "This adds the two momenta as numbers, $12 + 9.0 = 21\\ \\text{kg·m/s}$. They point in perpendicular directions, so they add as vectors, by the Pythagorean theorem.",
+        "2": "This divides the 15 kg·m/s by the original 4.0 kg. The momentum belongs to the third piece alone, so divide by its own mass, 1.0 kg.",
+        "3": "This combines the velocities, $\\sqrt{12^2 + 4.5^2} = 12.8$, instead of the momenta. The 2.0 kg piece carries $(2.0)(4.5) = 9.0\\ \\text{kg·m/s}$, not 4.5, because momentum includes mass."
+      }
+    },
+    {
+      "id": "latch-heavy-cart",
+      "type": "mc",
+      "prompt": "A cart of mass $m$ rolls at speed $v$ along a level, frictionless track into a cart of mass $3m$ that is at rest. The carts latch together. What fraction of the original kinetic energy is lost in the collision?",
+      "choices": [
+        "$\\frac{3}{4}$",
+        "$\\frac{1}{4}$",
+        "$\\frac{1}{2}$",
+        "$0$, because momentum is conserved"
+      ],
+      "answer": 0,
+      "explanation": "Momentum is conserved during the collision: $mv = (m + 3m)v_f$, so $v_f = \\frac{v}{4}$. Before, $K_i = \\frac{1}{2}mv^2$. After, $K_f = \\frac{1}{2}(4m)\\left(\\frac{v}{4}\\right)^2 = \\frac{1}{2}(4m)\\frac{v^2}{16} = \\frac{1}{8}mv^2$, which is $\\frac{1}{4}K_i$. The fraction lost is $1 - \\frac{1}{4} = \\frac{3}{4}$. In general, when a moving object sticks to one at rest, the fraction lost is $\\frac{m_2}{m_1 + m_2}$, here $\\frac{3m}{4m}$.",
+      "whyWrong": {
+        "1": "One fourth is the fraction of the kinetic energy that remains, $\\frac{K_f}{K_i}$. The question asks for the fraction lost, $1 - \\frac{1}{4}$.",
+        "2": "One half would be lost only if the carts had equal masses, where $v_f = \\frac{v}{2}$ and $K_f = \\frac{1}{2}K_i$. With a target 3 times heavier, the shared speed is $\\frac{v}{4}$ and more is lost.",
+        "3": "Momentum is conserved, but kinetic energy is a separate quantity. When the carts latch, the collision is perfectly inelastic, and kinetic energy goes into deformation, heat, and sound."
+      }
+    },
+    {
+      "id": "bearing-stream",
+      "type": "numeric",
+      "prompt": "A machine fires steel balls horizontally at a fixed vertical plate, 20 balls each second. Each ball has a mass of 0.010 kg, strikes the plate head on at $5.0\\ \\text{m/s}$, and bounces straight back at $3.0\\ \\text{m/s}$. Averaged over many hits, what is the size of the horizontal force the balls exert on the plate, in N?",
+      "answer": 1.6,
+      "unit": "N",
+      "tolerance": 0.02,
+      "explanation": "Take toward the plate as positive. Each ball's momentum changes from $(0.010)(+5.0) = +0.050\\ \\text{kg·m/s}$ to $(0.010)(-3.0) = -0.030\\ \\text{kg·m/s}$, so the plate gives each ball an impulse of $-0.030 - 0.050 = -0.080\\ \\text{N·s}$. In one second, 20 balls hit, so the plate delivers $(20)(0.080) = 1.6\\ \\text{N·s}$ each second, which is an average force of 1.6 N on the balls, directed away from the plate. By Newton's third law, the balls push on the plate with an average force of 1.6 N toward it. If you found 0.40 N, you subtracted the speeds, $5.0 - 3.0$, instead of the velocities, which have opposite signs. If you found 1.0 N, you treated the balls as stopping at the plate."
+    },
+    {
+      "id": "elastic-energy-share",
+      "type": "mc",
+      "prompt": "On a level, frictionless air track, a 1.0 kg glider moving at speed $v$ hits a 4.0 kg glider at rest, head on. The collision is elastic. What fraction of the 1.0 kg glider's starting kinetic energy does the 4.0 kg glider have after the collision?",
+      "choices": [
+        "$\\frac{4}{25}$",
+        "$\\frac{4}{5}$",
+        "$\\frac{9}{25}$",
+        "$\\frac{16}{25}$"
+      ],
+      "answer": 3,
+      "explanation": "The center of mass velocity is $v_{\\text{cm}} = \\frac{(1.0)v + (4.0)(0)}{5.0} = \\frac{v}{5}$. In an elastic collision $v_f = 2v_{\\text{cm}} - v_i$, so the 4.0 kg glider leaves at $2\\left(\\frac{v}{5}\\right) - 0 = \\frac{2v}{5}$, and the 1.0 kg glider at $\\frac{2v}{5} - v = -\\frac{3v}{5}$. The target's kinetic energy is $\\frac{1}{2}(4.0)\\left(\\frac{2v}{5}\\right)^2 = \\frac{1}{2}(4.0)\\frac{4v^2}{25} = \\frac{8v^2}{25}$. The starting energy is $\\frac{1}{2}(1.0)v^2 = \\frac{v^2}{2}$. The fraction is $\\frac{8/25}{1/2} = \\frac{16}{25} = 0.64$. Check: the 1.0 kg glider keeps $\\frac{1}{2}(1.0)\\frac{9v^2}{25}$, which is $\\frac{9}{25}$ of the start, and $\\frac{16}{25} + \\frac{9}{25} = 1$, as an elastic collision requires.",
+      "whyWrong": {
+        "0": "This gives the 4.0 kg glider the center of mass speed $\\frac{v}{5}$, which is its speed only if the gliders stick. In an elastic collision it leaves at twice that, $\\frac{2v}{5}$, with 4 times the energy.",
+        "1": "This is the target's share of the total mass. Kinetic energy is not divided in proportion to mass; it follows from the final velocities, which come from momentum and $e = 1$.",
+        "2": "This is the fraction the 1.0 kg glider keeps as it bounces back at $\\frac{3v}{5}$. The 4.0 kg glider gets the rest, $1 - \\frac{9}{25} = \\frac{16}{25}$."
+      }
+    },
+    {
+      "id": "catch-up-bounce",
+      "type": "mc",
+      "prompt": "On a level, frictionless track, cart A (2.0 kg) moving at $+3.0\\ \\text{m/s}$ catches up with cart B (1.0 kg) moving at $+1.0\\ \\text{m/s}$. The coefficient of restitution for the collision is $e = 0.50$. What is cart B's velocity after the collision?",
+      "choices": [
+        "$+3.0\\ \\text{m/s}$",
+        "$+3.7\\ \\text{m/s}$",
+        "$+2.3\\ \\text{m/s}$",
+        "$+2.0\\ \\text{m/s}$"
+      ],
+      "answer": 0,
+      "explanation": "Momentum: $(2.0)(3.0) + (1.0)(1.0) = 7.0\\ \\text{kg·m/s}$, so $2.0\\,v_{Af} + 1.0\\,v_{Bf} = 7.0$. Restitution: the closing speed is $3.0 - 1.0 = 2.0\\ \\text{m/s}$, so the separating speed is $(0.50)(2.0) = 1.0\\ \\text{m/s}$, which gives $v_{Bf} - v_{Af} = 1.0$. Substitute $v_{Bf} = v_{Af} + 1.0$: $2.0\\,v_{Af} + v_{Af} + 1.0 = 7.0$, so $3.0\\,v_{Af} = 6.0$, $v_{Af} = +2.0\\ \\text{m/s}$, and $v_{Bf} = +3.0\\ \\text{m/s}$. Check: the kinetic energy goes from $\\frac{1}{2}(2.0)(3.0)^2 + \\frac{1}{2}(1.0)(1.0)^2 = 9.0 + 0.50 = 9.5\\ \\text{J}$ to $\\frac{1}{2}(2.0)(2.0)^2 + \\frac{1}{2}(1.0)(3.0)^2 = 4.0 + 4.5 = 8.5\\ \\text{J}$, a loss of 1.0 J, as expected for $e < 1$.",
+      "whyWrong": {
+        "1": "This is the elastic result, $v_{Bf} = 2v_{\\text{cm}} - v_{Bi} = 2\\left(\\frac{7.0}{3.0}\\right) - 1.0 = 3.67\\ \\text{m/s}$. With $e = 0.50$ the carts separate at only half their closing speed, so B gains less.",
+        "2": "This is the center of mass velocity, $\\frac{7.0}{3.0} = 2.33\\ \\text{m/s}$, which both carts would share if they stuck together ($e = 0$). With $e = 0.50$ they still separate at 1.0 m/s.",
+        "3": "This is cart A's velocity after the collision. B, in front, must end up faster than A by the separating speed of 1.0 m/s."
+      }
+    },
+    {
+      "id": "pushed-spring-pair",
+      "type": "numeric",
+      "prompt": "Puck A (1.0 kg) and puck B (2.0 kg) are joined by a light spring and rest on level, frictionless ice. Starting at $t = 0$, a hand pushes only on puck A with a constant horizontal force of 6.0 N in the $+x$ direction, and the spring flexes as the pucks move. At $t = 2.0\\ \\text{s}$, puck A is moving at $+7.0\\ \\text{m/s}$. What is puck B's velocity at that instant, in m/s? The spring's stiffness is not needed.",
+      "answer": 2.5,
+      "unit": "m/s",
+      "tolerance": 0.02,
+      "explanation": "Take both pucks and the spring as the system. The spring force is internal, the ice gives no horizontal force, and the only horizontal external force is the hand's. Its impulse over 2.0 s is $J = (6.0\\ \\text{N})(2.0\\ \\text{s}) = 12\\ \\text{N·s}$, and the system started at rest, so its total momentum at $t = 2.0\\ \\text{s}$ is $12\\ \\text{kg·m/s}$. Then $(1.0)(7.0) + (2.0)v_B = 12$, so $v_B = \\frac{12 - 7.0}{2.0} = +2.5\\ \\text{m/s}$. The center of mass moves at $\\frac{12}{3.0} = 4.0\\ \\text{m/s}$, exactly as if the 6.0 N pushed a single 3.0 kg puck for 2.0 s; the spring only makes the pucks swing back and forth around it. If you found $-3.5\\ \\text{m/s}$, you assumed the total momentum stayed zero, but the hand is outside the system and adds momentum."
+    },
+    {
+      "id": "floor-bounce-force",
+      "type": "numeric",
+      "prompt": "A 0.20 kg ball is dropped from rest 2.5 m above a hard floor. The coefficient of restitution between the ball and the floor is 0.60, and the ball is in contact with the floor for 0.010 s. Ignore air resistance and treat the ball as a point. What is the size of the average force the floor exerts on the ball during the contact, in N? Use $g = 9.8\\ \\text{m/s}^2$.",
+      "answer": 226,
+      "unit": "N",
+      "tolerance": 0.005,
+      "explanation": "Speed just before contact, from free fall: $v_1 = \\sqrt{2gh} = \\sqrt{2(9.8)(2.5)} = \\sqrt{49} = 7.0\\ \\text{m/s}$, downward. The floor stays at rest, so the rebound speed is $v_2 = e\\,v_1 = (0.60)(7.0) = 4.2\\ \\text{m/s}$, upward. Take up as positive: $\\Delta p = (0.20)(4.2) - (0.20)(-7.0) = 0.84 + 1.40 = 2.24\\ \\text{kg·m/s}$. During the contact two forces act, the floor's push $N$ up and gravity $mg = (0.20)(9.8) = 1.96\\ \\text{N}$ down, so the net impulse is $(N_{\\text{avg}} - mg)\\,\\Delta t = \\Delta p$. Then $N_{\\text{avg}} = \\frac{2.24}{0.010} + 1.96 = 224 + 1.96 = 226\\ \\text{N}$. Gravity is small next to the floor's push during a quick bounce, but it does act. If you found 140 N, you treated the ball as stopping at the floor; if you found 56 N, you subtracted the speeds instead of the signed velocities."
+    },
+    {
+      "id": "variable-density-rod",
+      "type": "numeric",
+      "prompt": "A thin rod lies along the $x$ axis from $x = 0$ to $x = 2.0\\ \\text{m}$. Its mass per unit length is $\\lambda(x) = 3.0 + 6.0x$, with $\\lambda$ in kg/m and $x$ in m, so it gets heavier toward the far end. Where is the rod's center of mass, in m from $x = 0$?",
+      "answer": 1.222,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Cut the rod into pieces of length $dx$, each with mass $dm = \\lambda\\,dx$. Total mass: $M = \\int_0^{2.0} (3.0 + 6.0x)\\,dx = \\left[3.0x + 3.0x^2\\right]_0^{2.0} = 6.0 + 12 = 18\\ \\text{kg}$. First moment: $\\int_0^{2.0} x(3.0 + 6.0x)\\,dx = \\left[1.5x^2 + 2.0x^3\\right]_0^{2.0} = 6.0 + 16 = 22\\ \\text{kg·m}$. So $x_{\\text{cm}} = \\frac{22}{18} = 1.22\\ \\text{m}$. This is past the midpoint at 1.0 m, as it should be, because more of the mass is near the far end. If you found 1.0 m, you treated the rod as uniform. If you found 1.33 m, you used $\\lambda = 6.0x$ alone and dropped the constant part."
+    },
+    {
+      "id": "drag-stop-distance",
+      "type": "numeric",
+      "prompt": "A 0.50 kg block is launched at $3.0\\ \\text{m/s}$ along a level surface. The only horizontal force on it is a drag force $F = -bv$, where $v$ is its velocity and $b = 0.75\\ \\text{N·s/m}$. The block slows forever and never quite stops. How far does it travel in total, in m?",
+      "answer": 2,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "Use impulse over the whole motion. The total impulse is $J = \\int_0^\\infty F\\,dt = -b\\int_0^\\infty v\\,dt$, and $\\int v\\,dt$ is the total distance $d$, so $J = -bd$. The block goes from $3.0\\ \\text{m/s}$ to (as $t \\to \\infty$) zero, so $\\Delta p = 0 - (0.50)(3.0) = -1.5\\ \\text{kg·m/s}$. Setting $-bd = -1.5$ gives $d = \\frac{1.5}{0.75} = 2.0\\ \\text{m}$. The same result comes from solving $m\\frac{dv}{dt} = -bv$: $v = v_0 e^{-bt/m}$, and $\\int_0^\\infty v_0 e^{-bt/m}\\,dt = \\frac{m v_0}{b} = \\frac{(0.50)(3.0)}{0.75} = 2.0\\ \\text{m}$. The time is infinite, but the distance is finite, because the speed dies away exponentially."
+    },
+    {
+      "id": "two-cart-spring-squeeze",
+      "type": "numeric",
+      "prompt": "On a level, frictionless track, cart A (1.0 kg) moves at $+5.0\\ \\text{m/s}$ and cart B (2.0 kg) moves at $-1.0\\ \\text{m/s}$, toward each other. Cart B carries a light spring with $k = 600\\ \\text{N/m}$ on the end facing A. The carts meet at the spring, which squeezes and then pushes them apart, and the carts never touch directly. What is the spring's largest compression, in m?",
+      "answer": 0.2,
+      "unit": "m",
+      "tolerance": 0.02,
+      "explanation": "The spring is internal and the track gives no horizontal force, so momentum is conserved: $p = (1.0)(5.0) + (2.0)(-1.0) = 3.0\\ \\text{kg·m/s}$. The spring is most compressed when the carts stop closing in, which is when they share one velocity, the center of mass velocity $v_{\\text{cm}} = \\frac{3.0}{3.0} = 1.0\\ \\text{m/s}$. Kinetic energy before: $\\frac{1}{2}(1.0)(5.0)^2 + \\frac{1}{2}(2.0)(1.0)^2 = 12.5 + 1.0 = 13.5\\ \\text{J}$. At the shared velocity: $\\frac{1}{2}(3.0)(1.0)^2 = 1.5\\ \\text{J}$. The light spring stores the difference, $13.5 - 1.5 = 12\\ \\text{J}$, so $\\frac{1}{2}(600)x^2 = 12$, $x^2 = \\frac{24}{600} = 0.040\\ \\text{m}^2$, and $x = 0.20\\ \\text{m}$. If you found 0.21 m, you put all 13.5 J into the spring; the carts are still moving at maximum compression, so the 1.5 J of center of mass motion cannot be stored."
+    },
+    {
+      "id": "sticky-pucks-2d",
+      "type": "numeric",
+      "prompt": "On a level, frictionless air table, a 1.5 kg puck moving at $4.0\\ \\text{m/s}$ in the $+x$ direction collides with a 0.50 kg puck moving at $6.0\\ \\text{m/s}$ in the $+y$ direction. The pucks stick together. How much kinetic energy is lost in the collision, in J?",
+      "answer": 9.75,
+      "unit": "J",
+      "tolerance": 0.02,
+      "explanation": "Each component of momentum is conserved separately. $p_x = (1.5)(4.0) = 6.0\\ \\text{kg·m/s}$ and $p_y = (0.50)(6.0) = 3.0\\ \\text{kg·m/s}$. The stuck pair has mass 2.0 kg and momentum of size $p = \\sqrt{6.0^2 + 3.0^2} = \\sqrt{45}\\ \\text{kg·m/s}$, so its kinetic energy is $K_f = \\frac{p^2}{2M} = \\frac{45}{2(2.0)} = 11.25\\ \\text{J}$ (its speed is $\\frac{\\sqrt{45}}{2.0} = 3.35\\ \\text{m/s}$). Before: $K_i = \\frac{1}{2}(1.5)(4.0)^2 + \\frac{1}{2}(0.50)(6.0)^2 = 12 + 9.0 = 21\\ \\text{J}$. Lost: $21 - 11.25 = 9.75\\ \\text{J}$. If you found 0.75 J, you added the momenta as numbers, $6.0 + 3.0 = 9.0\\ \\text{kg·m/s}$, which gives $K_f = \\frac{81}{4.0} = 20.25\\ \\text{J}$; perpendicular momenta add as vectors."
+    },
+    {
+      "id": "ramp-force-stop",
+      "type": "numeric",
+      "prompt": "A 2.0 kg block slides at $+5.0\\ \\text{m/s}$ on a level, frictionless surface. Starting at $t = 0$, a horizontal force $F(t) = -ct$ acts on it, with $c = 10\\ \\text{N/s}$, and no other horizontal force acts. At what time is the block momentarily at rest, in s?",
+      "answer": 1.414,
+      "unit": "s",
+      "tolerance": 0.02,
+      "explanation": "The impulse from $t = 0$ to a time $t$ is $J = \\int_0^t (-ct')\\,dt' = -\\frac{ct^2}{2}$. The block stops when this cancels its starting momentum, $p_i = (2.0)(5.0) = 10\\ \\text{kg·m/s}$: $\\frac{(10)t^2}{2} = 10$, so $t^2 = 2.0\\ \\text{s}^2$ and $t = \\sqrt{2.0} = 1.41\\ \\text{s}$. Equivalently, $v(t) = 5.0 - \\frac{c}{2m}t^2 = 5.0 - 2.5t^2$, which is zero at $t = 1.41\\ \\text{s}$. If you found 1.0 s, you treated the force as a constant 10 N; it starts at zero and only reaches 10 N at $t = 1.0\\ \\text{s}$, so by then it has delivered just $5.0\\ \\text{N·s}$."
     }
   ]
 }
